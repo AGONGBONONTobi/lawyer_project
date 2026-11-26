@@ -1,9 +1,9 @@
 import { useRef, useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import { CalendarDays, Clock, Mail, MapPin, MessageSquare, Phone, Send } from "lucide-react";
-import Reservation from "./Reservation";
-
-const SMOOTH_EASE = [0.22, 1, 0.36, 1];
+import CalendlyEmbed from "./CalendlyEmbed";
+import { SPRING_PILL, revealProps, swapProps } from "../lib/motion";
+import { TextMaskReveal } from "./motion/MotionPrimitives";
 
 // ── Configuration EmailJS ─────────────────────────────────────────────────────
 // Identifiants EmailJS (avec valeurs par défaut pour fonctionner immédiatement en prod).
@@ -136,24 +136,28 @@ export default function Contact({ sectionRef }) {
   return (
     <section className="kuem-section" id="contact" ref={sectionRef}>
       <div className="kuem-hero-shell">
-        <div className="kuem-section-head">
+        <motion.div className="kuem-section-head" {...revealProps(Boolean(reduceMotion))}>
           <div>
             <span className="kuem-eyebrow">06 · PRENDRE RENDEZ-VOUS</span>
-            <h2 className="kuem-title">Réservez votre créneau en direct.</h2>
+            <TextMaskReveal as="h2" className="kuem-title">
+              Réservez votre créneau en direct.
+            </TextMaskReveal>
           </div>
 
           <span className="kuem-pill-badge is-outline">
             AGENDA EN LIGNE · 2 RUE MARIOTTE, 75017 PARIS &amp; VISIO
           </span>
-        </div>
+        </motion.div>
 
         <div className="kuem-contact-grid">
           <div className="kuem-contact-info">
             <div className="kuem-contact-pass-card">
               <div className="kuem-contact-pass-media">
                 <img
-                  src="/assets/img/cabinet-paris17-salon.jpg"
-                  alt="Salon d’accueil du cabinet à Paris 17e — 2 Rue Mariotte"
+                  src="/assets/img/moradeke-badirou-portrait.jpg"
+                  alt="Portrait de Maître Moradéké Badirou, avocate au Barreau de Paris"
+                  width="900"
+                  height="1200"
                   loading="lazy"
                 />
               </div>
@@ -250,11 +254,7 @@ export default function Contact({ sectionRef }) {
                         layoutId={reduceMotion ? undefined : "kuem-contact-tab-bg"}
                         className="kuem-contact-tab-bg"
                         aria-hidden="true"
-                        transition={
-                          reduceMotion
-                            ? { duration: 0 }
-                            : { type: "spring", stiffness: 380, damping: 32 }
-                        }
+                        transition={reduceMotion ? { duration: 0 } : SPRING_PILL}
                       />
                     )}
                     <span className="kuem-contact-tab-label">
@@ -273,14 +273,9 @@ export default function Contact({ sectionRef }) {
                   role="tabpanel"
                   id="contact-panel-bilan"
                   aria-labelledby="contact-tab-bilan"
-                  initial={reduceMotion ? false : { opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={reduceMotion ? undefined : { opacity: 0, y: -8 }}
-                  transition={
-                    reduceMotion ? { duration: 0 } : { duration: 0.22, ease: SMOOTH_EASE }
-                  }
+                  {...swapProps(Boolean(reduceMotion))}
                 >
-                  <Reservation />
+                  <CalendlyEmbed />
                 </motion.div>
               ) : (
                 <motion.div
@@ -288,12 +283,7 @@ export default function Contact({ sectionRef }) {
                   role="tabpanel"
                   id="contact-panel-demande"
                   aria-labelledby="contact-tab-demande"
-                  initial={reduceMotion ? false : { opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={reduceMotion ? undefined : { opacity: 0, y: -8 }}
-                  transition={
-                    reduceMotion ? { duration: 0 } : { duration: 0.22, ease: SMOOTH_EASE }
-                  }
+                  {...swapProps(Boolean(reduceMotion))}
                 >
                   <form className="contact-form kuem-contact-form" onSubmit={handleSubmit} noValidate>
                     <div className="form-row">
@@ -329,6 +319,11 @@ export default function Contact({ sectionRef }) {
                     <p className="form-note">
                       En envoyant ce formulaire, votre demande sera directement transmise à Maître
                       Badirou.
+                    </p>
+                    <p className="form-note">
+                      Vos données servent uniquement à traiter votre demande et ne sont jamais
+                      cédées. Sans suite, elles sont supprimées dans un délai maximal de 3 ans. En
+                      savoir plus : <a href="/confidentialite">politique de confidentialité</a>.
                     </p>
                     <button
                       type="submit"

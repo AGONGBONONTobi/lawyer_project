@@ -9,23 +9,21 @@ type NavItem = {
   matches: string[];
 };
 
-// « Titres de séjour » et « OQTF » partagent la section #sejour-oqtf :
-// seule la première porte l'état actif du scroll-spy.
 const NAV_ITEMS: NavItem[] = [
   { id: "nationalite", label: "Nationalité", href: "#nationalite", matches: ["nationalite"] },
   {
     id: "sejour",
     label: "Titres de séjour",
-    href: "#sejour-oqtf",
-    matches: ["sejour-oqtf", "employeurs", "competences"],
+    href: "#titres-sejour",
+    matches: ["titres-sejour", "employeurs", "competences"],
   },
-  { id: "oqtf", label: "OQTF", href: "#sejour-oqtf", matches: [] },
+  { id: "oqtf", label: "OQTF", href: "#sejour-oqtf", matches: ["sejour-oqtf"] },
   { id: "honoraires", label: "Honoraires", href: "#honoraires", matches: ["honoraires"] },
   {
     id: "presentation",
     label: "Le cabinet",
     href: "#presentation",
-    matches: ["presentation", "faq"],
+    matches: ["presentation"],
   },
 ];
 
@@ -115,7 +113,7 @@ export function AnimatedNavFramer({ activeSection }: { activeSection?: string | 
                         transition={
                           reduceMotion
                             ? { duration: 0 }
-                            : { type: "spring", stiffness: 380, damping: 32 }
+                            : { type: "spring", stiffness: 400, damping: 33, mass: 0.85 }
                         }
                       />
                     )}

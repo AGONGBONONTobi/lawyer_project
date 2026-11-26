@@ -17,6 +17,11 @@ import { supabase, isSupabaseConfigured } from "./supabase";
 /** Marqueur des informations que le cabinet doit encore fournir. */
 export const A_COMPLETER = /\[à compléter[^\]]*\]/gi;
 
+// TODO (validation Maître Badirou avant mise en ligne) :
+//  - « EI » ajouté près du nom (art. R526-27 C. com.) car les données indiquent un exercice
+//    individuel : à confirmer.
+//  - Placeholders VISIBLES à compléter : SIRET, n° de TVA intracommunautaire, numéro de toque,
+//    coordonnées de l'assureur. Ne rien inventer.
 export const PAGES_PAR_DEFAUT = {
   "mentions-legales": {
     slug: "mentions-legales",
@@ -25,7 +30,7 @@ export const PAGES_PAR_DEFAUT = {
     sections: [
       {
         titre: "Éditeur du site",
-        corps: `Le présent site est édité par **Maître Moradéké Badirou**, avocate au Barreau de Paris, exerçant à titre individuel.
+        corps: `Le présent site est édité par **Maître Moradéké Badirou, EI** (entrepreneur individuel), avocate au Barreau de Paris, exerçant à titre individuel.
 
 - **Adresse professionnelle** : 2 Rue Mariotte, 75017 Paris
 - **Téléphone** : [06 71 42 96 95](tel:0671429695)

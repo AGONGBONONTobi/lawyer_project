@@ -48,7 +48,7 @@ Pourquoi : c'est le seul pattern où chaque photo « prend la place » de la pr�
 Dans le style : 35mm Kodak Portra 400, lumière dorée, grain léger, pas de texte, aucun cliché juridique (balance, marteau, menottes).
 
 1. **Chapitre Urgence & Séjour (nouvelle, 4:5 portrait puis recadrage 16:9)** : « Candid 35mm Kodak Portra 400 photograph, golden hour, a man in his forties in a navy jacket standing on the steps of a Paris metro entrance, Batignolles, holding a phone and a folded paper, calm and focused expression, face lit by warm light, haussmannian buildings behind, shallow depth of field, no text, no logos »
-2. **Chapitre Réforme 2026 (nouvelle, 16:9)** : « 35mm Kodak Portra 400, late afternoon golden light, a mixed group of three adults of different origins sitting at a zinc table of a Paris café terrace, reading a letter together, natural smiles, Place des Batignolles, warm tones, no text »
+2. **Chapitre Réforme 2026 (nouvelle, 16:9)** : « 35mm Kodak Portra 400, late afternoon golden light, three friends in their thirties and forties, in ordinary everyday Paris clothes (jeans, coats, knit sweaters), sitting at a zinc table of a Paris café terrace, reading a letter together, natural smiles, Place des Batignolles, warm tones, no text »
 3. **Chapitre Votre histoire (recadrage de l'existant)** : on garde la photo actuelle, recadrée en 16:9.
    La troisième nouvelle est réservée à une alternative hero si la photo du parc ne tient pas dans le cadre mobile : « 35mm Kodak Portra 400, golden hour, a grandmother and an adult granddaughter walking arm in arm along the Parc Monceau path, Paris, warm backlight, faces visible, no text ».
 

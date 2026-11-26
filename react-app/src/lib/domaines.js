@@ -24,6 +24,7 @@ export const DOMAINES_PAR_DEFAUT = [
       "Contentieux judiciaire et médiation",
     ],
     img: "/assets/img/droit-commerce.jpg",
+    alt: "Porte en bois sculpté surmontée de l’inscription « Tribunal de commerce ».",
   },
   {
     slug: "famille",
@@ -35,6 +36,7 @@ export const DOMAINES_PAR_DEFAUT = [
       "Protection face aux violences conjugales",
     ],
     img: "/assets/img/droit-famille-paris-2k.jpg",
+    alt: "Une mère assise dans un fauteuil serre son jeune enfant contre elle, dans un salon lumineux aux grandes fenêtres.",
   },
   {
     slug: "droit-etrangers",
@@ -45,7 +47,9 @@ export const DOMAINES_PAR_DEFAUT = [
       "Recours contre OQTF et refus de visa",
       "Procédures de naturalisation",
     ],
-    img: "/assets/img/tribunal-administratif.jpg",
+    // Photo lumineuse du cabinet Paris 17e (zéro tribunal, conforme RIN).
+    img: "/assets/img/cabinet-paris17-salon.jpg",
+    alt: "Salon lumineux d’un cabinet d’avocat parisien baigné de lumière naturelle, bureau en chêne et grandes fenêtres haussmanniennes.",
   },
 ];
 

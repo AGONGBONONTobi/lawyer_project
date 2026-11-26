@@ -1,6 +1,7 @@
+import { useRef } from "react";
 import { motion, useReducedMotion } from "motion/react";
-
-const SMOOTH_EASE = [0.22, 1, 0.36, 1];
+import { TIMING, revealProps, useScrollParallax } from "../lib/motion";
+import { CurtainReveal, TextMaskReveal } from "./motion/MotionPrimitives";
 
 const CABINET_BADGES = [
   { label: "Barreau de Paris", sub: "CAPA 2022 · Serment février 2024" },
@@ -10,39 +11,32 @@ const CABINET_BADGES = [
 ];
 
 export default function Presentation({ sectionRef }) {
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = Boolean(useReducedMotion());
+  const portraitRef = useRef(null);
+  useScrollParallax(portraitRef, { distance: 3.2, disabled: reduceMotion });
 
   return (
     <section className="kuem-section" id="presentation" ref={sectionRef}>
       <div className="kuem-hero-shell">
         <div className="kuem-cabinet-card">
-          <motion.figure
-            className="kuem-cabinet-photo"
-            initial={reduceMotion ? false : { opacity: 0, scale: 0.96 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.55, ease: SMOOTH_EASE }}
-          >
-            <img
-              src="/assets/img/moradeke-badirou-portrait.jpg"
-              alt="Portrait de Maître Moradéké Badirou, avocate au Barreau de Paris"
-              width="640"
-              height="853"
-              loading="lazy"
-            />
-          </motion.figure>
+          <figure className="kuem-cabinet-photo">
+            <CurtainReveal className="md-curtain-fill">
+              <img
+                ref={portraitRef}
+                src="/assets/img/moradeke-badirou-portrait.jpg"
+                alt="Portrait de Maître Moradéké Badirou, avocate au Barreau de Paris"
+                width="640"
+                height="853"
+                loading="lazy"
+              />
+            </CurtainReveal>
+          </figure>
 
-          <motion.div
-            className="kuem-cabinet-body"
-            initial={reduceMotion ? false : { opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.5, delay: 0.08, ease: SMOOTH_EASE }}
-          >
+          <motion.div className="kuem-cabinet-body" {...revealProps(reduceMotion, { delay: 0.06 })}>
             <span className="kuem-eyebrow">04 · LE CABINET · MAÎTRE MORADÉKÉ BADIROU</span>
-            <h2 className="kuem-title">
+            <TextMaskReveal as="h2" className="kuem-title">
               Défendre avec rigueur, conseiller avec clarté.
-            </h2>
+            </TextMaskReveal>
             <p className="kuem-cabinet-lead">
               Chaque dossier est suivi personnellement par Maître Moradéké Badirou, du premier
               bilan jusqu’à la décision.
@@ -53,10 +47,12 @@ export default function Presentation({ sectionRef }) {
                 <motion.div
                   key={b.label}
                   className="kuem-cabinet-pill"
-                  initial={reduceMotion ? false : { opacity: 0, y: 12 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.38, delay: 0.1 + i * 0.05, ease: SMOOTH_EASE }}
+                  {...revealProps(reduceMotion, {
+                    delay: 0.08 + i * TIMING.stagger,
+                    y: 14,
+                    duration: TIMING.item,
+                  })}
+                  whileHover={reduceMotion ? undefined : { y: -3 }}
                 >
                   <strong>{b.label}</strong>
                   <span>{b.sub}</span>

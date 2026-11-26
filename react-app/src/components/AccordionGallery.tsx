@@ -8,6 +8,8 @@ export interface AccordionGalleryItem {
   label?: string;
   link?: string;
   alt?: string;
+  /** Aplat typographique à la place de la photo (ex. « Art. 21-13-2 »). */
+  flat?: string;
 }
 
 export interface AccordionGalleryProps {
@@ -295,13 +297,19 @@ const AccordionGallery = ({
                   willChange: 'transform, filter'
                 }}
               >
-                <img
-                  src={item.image}
-                  alt={item.alt || item.label || ''}
-                  loading="lazy"
-                  draggable={false}
-                  className="block h-full w-full select-none object-cover [-webkit-user-drag:none]"
-                />
+                {item.flat ? (
+                  <span className="kuem-ag-flat" aria-hidden="true">
+                    {item.flat}
+                  </span>
+                ) : (
+                  <img
+                    src={item.image}
+                    alt={item.alt || item.label || ''}
+                    loading="lazy"
+                    draggable={false}
+                    className="block h-full w-full select-none object-cover [-webkit-user-drag:none]"
+                  />
+                )}
               </span>
               <span
                 className="pointer-events-none absolute inset-0"

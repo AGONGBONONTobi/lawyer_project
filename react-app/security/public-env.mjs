@@ -1,7 +1,7 @@
 // Tout VITE_* est public dans un bundle Vite. Ne jamais y placer de secret.
 const ALLOWED = new Set([
   "VITE_SUPABASE_URL", "VITE_SUPABASE_ANON_KEY", "VITE_EMAILJS_SERVICE_ID",
-  "VITE_EMAILJS_TEMPLATE_ID", "VITE_EMAILJS_PUBLIC_KEY",
+  "VITE_EMAILJS_TEMPLATE_ID", "VITE_EMAILJS_PUBLIC_KEY", "VITE_CALENDLY_URL",
 ]);
 
 export function validatePublicEnvironment(env) {
@@ -21,6 +21,14 @@ export function validatePublicEnvironment(env) {
       try { url = new URL(value); } catch { throw new Error("URL Supabase invalide."); }
       const local = ["localhost", "127.0.0.1", "[::1]"].includes(url.hostname);
       if (url.username || url.password || (!local && url.protocol !== "https:")) throw new Error("URL Supabase : HTTPS requis hors développement local.");
+    }
+    if (name === "VITE_CALENDLY_URL") {
+      let url;
+      try { url = new URL(value); } catch { throw new Error("URL Calendly invalide."); }
+      const host = url.hostname.toLowerCase();
+      if (url.protocol !== "https:" || (host !== "calendly.com" && !host.endsWith(".calendly.com"))) {
+        throw new Error("URL Calendly : HTTPS sur calendly.com requis.");
+      }
     }
   }
 }

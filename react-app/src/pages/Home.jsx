@@ -1,5 +1,6 @@
 import { useMemo, useRef } from "react";
 import { AnimatedNavFramer } from "../components/ui/navigation-menu";
+import ScrollProgressBar from "../components/ScrollProgressBar";
 import Hero from "../components/Hero";
 import ScrollStoryShowcase from "../components/ScrollStoryShowcase";
 import Presentation from "../components/Presentation";
@@ -11,7 +12,7 @@ import Footer from "../components/Footer";
 import MobileBar from "../components/MobileBar";
 import BackToTop from "../components/BackToTop";
 import { useScrollEffects } from "../hooks/useScrollEffects";
-import { NationalityPaths, SejourOQTF, Employers } from "../components/Nationalite";
+import { NationalityPaths, SejourOQTF, TitresSejour, Employers } from "../components/Nationalite";
 import PageMeta from "../components/PageMeta";
 import { useScrollSpy } from "../hooks/useScrollSpy";
 
@@ -21,6 +22,7 @@ export default function Home() {
   const heroSectionRef = useRef(null);
   const nationalitySectionRef = useRef(null);
   const sejourSectionRef = useRef(null);
+  const titresSectionRef = useRef(null);
   const employersSectionRef = useRef(null);
   const competencesSectionRef = useRef(null);
   const honorairesSectionRef = useRef(null);
@@ -33,6 +35,7 @@ export default function Home() {
     () => [
       heroSectionRef,
       sejourSectionRef,
+      titresSectionRef,
       nationalitySectionRef,
       employersSectionRef,
       competencesSectionRef,
@@ -53,12 +56,14 @@ export default function Home() {
       />
       <a className="skip-link" href="#main">Aller au contenu</a>
 
+      <ScrollProgressBar />
       <AnimatedNavFramer activeSection={activeSection} />
 
       <main id="main">
         <Hero sectionRef={heroSectionRef} />
         <ScrollStoryShowcase />
         <SejourOQTF sectionRef={sejourSectionRef} />
+        <TitresSejour sectionRef={titresSectionRef} />
         <NationalityPaths sectionRef={nationalitySectionRef} />
         <Employers sectionRef={employersSectionRef} />
         <Competences sectionRef={competencesSectionRef} />

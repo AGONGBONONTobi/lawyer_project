@@ -3,66 +3,76 @@ import { Link } from "react-router-dom";
 import {
   motion,
   AnimatePresence,
-  useScroll,
-  useTransform,
   useReducedMotion,
 } from "motion/react";
 import {
   ArrowUpRight,
   Briefcase,
   FileClock,
-  Gavel,
   Phone,
-  Scale,
-  ShieldAlert,
+  Plus,
   ShieldCheck,
   Users,
 } from "lucide-react";
 import AccordionGallery from "./AccordionGallery";
 import { VOIES } from "../lib/nationalite";
-
-const SMOOTH_EASE = [0.22, 1, 0.36, 1];
+import {
+  MOTION_EASE as SMOOTH_EASE,
+  SPRING_PILL,
+  directionSwapProps,
+  revealProps,
+  useScrollParallax,
+} from "../lib/motion";
+import {
+  CurtainReveal,
+  ScrollScaleMonolith,
+  TextMaskReveal,
+} from "./motion/MotionPrimitives";
 
 const VOIES_GALLERY_ASSETS = [
   {
     shortTab: "Filiation",
     image: "/assets/img/voie-01-filiation.jpg",
-    alt: "Filiation française et histoire familiale à Paris — Filiation (Art. 18 C. civ.)",
+    alt: "Un homme âgé et une femme souriants marchent bras dessus bras dessous le long d’un quai bordé d’immeubles haussmanniens.",
   },
   {
     shortTab: "Possession d’état",
-    image: "/assets/img/voies-jardin-tuileries-2k.jpg",
-    alt: "Promeneurs au Jardin des Tuileries — Possession d’état de Français (Art. 21-13 C. civ.)",
+    image: "/assets/img/voie-possession-rue-2k.jpg",
+    alt: "Un couple de personnes âgées traverse un passage piéton devant une brasserie à terrasse, dans la lumière de fin de journée.",
   },
   {
     shortTab: "Réintégration",
-    image: "/assets/img/honoraires-parc-paris-2k.jpg",
-    alt: "Familles et amis dans un parc parisien — Réintégration dans la nationalité française (Art. 24-1 · 24-2 C. civ.)",
+    image: "/assets/img/voie-reintegration-parc-2k.jpg",
+    alt: "Des personnes assises sur des chaises au bord d’un grand bassin dans un jardin public, pendant que des familles se promènent sur l’allée.",
   },
   {
     shortTab: "Ascendant",
     image: "/assets/img/voie-04-ascendant.jpg",
-    alt: "Ascendant de Français résidant à Paris — Ascendant de Français (Art. 21-13-1 C. civ.)",
+    alt: "Un grand-père assis sur une chaise de jardin tient la main d’une petite fille qui rit, sous de grands arbres.",
   },
   {
     shortTab: "Frère ou sœur",
-    image: "/assets/img/p18-brasserie-arbres.jpg",
-    alt: "Brasserie parisienne arborée — Frère ou sœur de Français (Art. 21-13-2 C. civ.)",
+    image: "",
+    // Aplat typographique en attendant une vraie photo « frère et sœur adultes ».
+    flat: true,
+    alt: "",
   },
   {
     shortTab: "Mariage",
     image: "/assets/img/voie-06-mariage.jpg",
-    alt: "Couple marié à Paris — Conjoint de Français (Art. 21-2 C. civ.)",
+    alt: "Un couple sourit et marche bras dessus bras dessous sous une galerie à colonnes.",
   },
   {
     shortTab: "Enfant adopté",
-    image: "/assets/img/paris-quais-seine.jpg",
-    alt: "Quais de la Seine à Paris — Enfant adopté ou recueilli (Art. 21-12 C. civ.)",
+    image: "",
+    // Aplat typographique : génération « mère et fils sur un quai » reportée.
+    flat: true,
+    alt: "",
   },
   {
     shortTab: "Naturalisation",
     image: "/assets/img/u10-facade-balcons.jpg",
-    alt: "Façade haussmannienne parisienne — Naturalisation par décret (Art. 21-15 C. civ.)",
+    alt: "Façade d’un immeuble haussmannien avec balcons en fer forgé, vue d’en bas.",
   },
 ];
 
@@ -97,9 +107,9 @@ const SEJOUR_SITUATIONS = [
   {
     num: "03",
     title: "Salarié & Statut",
-    badge: "Étudiant → Salarié · Passeport Talent",
+    badge: "Étudiant → Salarié · Carte de séjour talent",
     detail:
-      "Passage du statut étudiant à salarié, Passeport Talent, autorisation de travail et contrat.",
+      "Passage du statut étudiant à salarié, carte de séjour talent, autorisation de travail et contrat.",
     variant: "gallery",
     ctaHref: "#employeurs",
     ctaLabel: "Offre employeurs",
@@ -112,85 +122,48 @@ const SEJOUR_SITUATIONS = [
     title: "Carte de résident",
     badge: "10 ans · Résidence longue",
     detail:
-      "Accès à la carte de résident 10 ans, vérification des conditions de séjour régulier et d’intégration.",
+      "Accès à la carte de résident 10 ans, vérification des conditions de séjour régulier et d’intégration. Une première carte exige notamment le niveau B1 de français et l’examen civique (dispense à partir de 65 ans).",
     variant: "forest",
     ctaHref: "#contact",
     Icon: ShieldCheck,
   },
 ];
 
+// Délais de recours contre l'OQTF — droit en vigueur depuis la loi n° 2024-42 (juillet 2024).
+// Sources et points à valider : design/exploration/a-valider-maitre-badirou.md
 const OQTF_DELAIS = [
   {
     id: "48h",
     delai: "48H",
-    titre: "OQTF sans délai / assignation",
+    titre: "Placement en rétention",
     sous: "Délai impératif · 48 heures",
     procedure:
-      "Requête en annulation à effet suspensif jugée en urgence par un magistrat désigné dès la notification en main propre, en retenue ou au centre de rétention.",
-    juridiction:
-      "Tribunal administratif territorialement compétent · Juge unique statuant en urgence",
+      "Recours devant le tribunal administratif dans les 48 heures en cas de placement en rétention.",
+    juridiction: "Tribunal administratif compétent",
     action:
       "Photographiez l’arrêté complet (recto/verso et mention d’heure de remise) et appelez le cabinet sans attendre.",
-    procedureNotes: [
-      { t: "Requête en annulation", d: "vous demandez au juge d’annuler la décision." },
-      { t: "Effet suspensif", d: "tant que le juge n’a pas statué, vous ne pouvez pas être éloigné." },
-      { t: "Statuer", d: "rendre sa décision." },
-      { t: "Magistrat désigné", d: "un juge du tribunal administratif chargé de ces dossiers urgents." },
-    ],
-    juridictionNotes: [
-      { t: "Tribunal administratif", d: "la juridiction qui examine les recours contre les décisions de l’administration, ici celles de la préfecture." },
-      { t: "Juge unique", d: "un seul juge examine votre dossier." },
-    ],
-    actionNotes: [{ t: "Arrêté", d: "la décision écrite de la préfecture." }],
   },
   {
-    id: "15j",
-    delai: "15 JOURS",
-    titre: "Recours procédure accélérée",
-    sous: "Délai contentieux · 15 jours",
+    id: "7j",
+    delai: "7 JOURS",
+    titre: "Assignation ou détention",
+    sous: "Délai de recours · 7 jours",
     procedure:
-      "Recours contentieux en procédure accélérée contre l’OQTF (avec ou sans délai de départ volontaire selon le motif préfectoral).",
-    juridiction:
-      "Tribunal administratif compétent · Formation à juge unique (audiencement rapide)",
+      "Recours devant le tribunal administratif dans les 7 jours en cas d’assignation à résidence ou de détention ; le jugement intervient en 15 jours.",
+    juridiction: "Tribunal administratif compétent · Juge unique",
     action:
       "Transmettez immédiatement l’arrêté, l’enveloppe postale ou avis de passage et vos justificatifs d’attaches.",
-    procedureNotes: [
-      { t: "Recours contentieux", d: "vous contestez la décision devant un juge." },
-      { t: "Procédure accélérée", d: "le dossier est jugé selon une procédure plus rapide que la procédure ordinaire." },
-      { t: "Délai de départ volontaire", d: "le délai laissé pour quitter le territoire de vous-même." },
-    ],
-    juridictionNotes: [
-      { t: "Juge unique", d: "un seul juge examine votre dossier." },
-      { t: "Audiencement rapide", d: "la date de l’audience est fixée rapidement." },
-    ],
-    actionNotes: [
-      { t: "Arrêté", d: "la décision écrite de la préfecture." },
-      { t: "Justificatifs d’attaches", d: "les preuves de vos liens personnels et familiaux en France." },
-    ],
   },
   {
-    id: "30j",
-    delai: "30 JOURS",
-    titre: "Tribunal administratif",
-    sous: "Délai de droit commun · 30 jours",
+    id: "1m",
+    delai: "1 MOIS",
+    titre: "Cas général",
+    sous: "Délai de recours · 1 mois",
     procedure:
-      "Requête au fond visant l’annulation du refus de titre de séjour et de l’obligation de quitter le territoire, étayée par vos pièces.",
-    juridiction:
-      "Tribunal administratif compétent · Formation collégiale (instruction écrite puis audience)",
+      "Recours devant le tribunal administratif dans le mois dans le cas général ; le jugement intervient en 6 mois.",
+    juridiction: "Tribunal administratif compétent · Formation collégiale",
     action:
       "Rassemblez récépissés, preuves de résidence, contrat de travail ou liens familiaux pour préparer le mémoire.",
-    procedureNotes: [
-      { t: "Requête au fond", d: "le juge examine le fond du dossier, pas seulement l’urgence." },
-      { t: "Annulation", d: "vous demandez au juge d’annuler la décision." },
-    ],
-    juridictionNotes: [
-      { t: "Formation collégiale", d: "plusieurs juges examinent le dossier et décident ensemble." },
-      { t: "Instruction écrite", d: "les parties échangent des documents écrits avant l’audience." },
-    ],
-    actionNotes: [
-      { t: "Récépissé", d: "le document remis en préfecture qui prouve le dépôt de votre demande." },
-      { t: "Mémoire", d: "le document écrit qui expose vos arguments au juge." },
-    ],
   },
 ];
 
@@ -208,9 +181,13 @@ function Gloss({ notes }) {
 }
 
 export function NationalityPaths({ sectionRef }) {
-  const reduceMotion = useReducedMotion();
-  const [activeIndex, setActiveIndex] = useState(0);
+  const reduceMotion = Boolean(useReducedMotion());
+  const [[activeIndex, dir], setActiveState] = useState([0, 1]);
   const activeVoie = VOIES[activeIndex] || VOIES[0];
+
+  function selectVoie(next) {
+    setActiveState(([prev]) => [next, next >= prev ? 1 : -1]);
+  }
 
   const galleryItems = VOIES.map((voie, i) => {
     const asset = VOIES_GALLERY_ASSETS[i] || VOIES_GALLERY_ASSETS[0];
@@ -218,6 +195,7 @@ export function NationalityPaths({ sectionRef }) {
       image: asset.image,
       label: `${String(i + 1).padStart(2, "0")} · ${asset.shortTab} — ${voie.article}`,
       alt: asset.alt,
+      flat: asset.flat ? voie.article.replace(" C. civ.", "") : undefined,
       link: `/nationalite#${voie.id}`,
     };
   });
@@ -228,7 +206,9 @@ export function NationalityPaths({ sectionRef }) {
         <div className="kuem-section-head">
           <div>
             <span className="kuem-eyebrow">02 · LES 8 VOIES DU CODE CIVIL</span>
-            <h2 className="kuem-title">Trouvez votre porte d’entrée.</h2>
+            <TextMaskReveal as="h2" className="kuem-title">
+              Trouvez votre porte d’entrée.
+            </TextMaskReveal>
           </div>
 
           <div className="kuem-reforme-pills" id="naturalisation">
@@ -242,11 +222,11 @@ export function NationalityPaths({ sectionRef }) {
           <AccordionGallery
             items={galleryItems}
             activeIndex={activeIndex}
-            onActiveChange={setActiveIndex}
+            onActiveChange={selectVoie}
             defaultIndex={0}
-            accentColor="#F4E676"
-            overlayColor="#1B312A"
-            textColor="#FAF8F4"
+            accentColor="var(--warm-sun)"
+            overlayColor="var(--forest)"
+            textColor="var(--ivoire)"
             height={460}
             gap={10}
             radius={24}
@@ -274,7 +254,7 @@ export function NationalityPaths({ sectionRef }) {
                   type="button"
                   role="tab"
                   aria-selected={isSelected}
-                  onClick={() => setActiveIndex(i)}
+                  onClick={() => selectVoie(i)}
                   className={`kuem-voie-pill-tab ${isSelected ? "is-selected" : ""}`}
                 >
                   {isSelected && (
@@ -282,11 +262,7 @@ export function NationalityPaths({ sectionRef }) {
                       layoutId={reduceMotion ? undefined : "kuem-voie-chip-highlight"}
                       className="kuem-voie-pill-tab-bg"
                       aria-hidden="true"
-                      transition={
-                        reduceMotion
-                          ? { duration: 0 }
-                          : { type: "spring", stiffness: 380, damping: 32 }
-                      }
+                      transition={reduceMotion ? { duration: 0 } : SPRING_PILL}
                     />
                   )}
                   <span className="kuem-voie-pill-num">{String(i + 1).padStart(2, "0")}</span>
@@ -300,10 +276,7 @@ export function NationalityPaths({ sectionRef }) {
             <motion.div
               key={activeVoie.id}
               className="kuem-reading-grid"
-              initial={reduceMotion ? false : { opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={reduceMotion ? undefined : { opacity: 0, y: -8 }}
-              transition={reduceMotion ? { duration: 0 } : { duration: 0.24, ease: SMOOTH_EASE }}
+              {...directionSwapProps(reduceMotion, dir)}
             >
               <div className="kuem-reading-copy">
                 <div className="kuem-voie-detail-top">
@@ -367,165 +340,221 @@ export function NationalityPaths({ sectionRef }) {
   );
 }
 
+const OQTF_PILLS = [
+  { id: "48h", short: "Rétention" },
+  { id: "7j", short: "Assignation ou détention" },
+  { id: "1m", short: "Cas général" },
+];
+
+// Glossaire « En clair » fusionné (chaque terme n'apparaît qu'une fois).
+const OQTF_GLOSSAIRE = [
+  { t: "Recours", d: "vous demandez au juge d’annuler la décision." },
+  {
+    t: "Effet suspensif",
+    d: "tant que le délai de recours court, puis tant que le tribunal saisi n’a pas jugé, la mesure d’éloignement ne peut pas être exécutée.",
+  },
+  { t: "Tribunal administratif", d: "la juridiction qui examine les recours contre les décisions de l’administration, ici celles de la préfecture." },
+  { t: "Juge unique", d: "un seul juge examine votre dossier." },
+  { t: "Formation collégiale", d: "plusieurs juges examinent le dossier et décident ensemble." },
+  { t: "Arrêté", d: "la décision écrite de la préfecture." },
+  { t: "Justificatifs d’attaches", d: "les preuves de vos liens personnels et familiaux en France." },
+  { t: "Récépissé", d: "le document remis en préfecture qui prouve le dépôt de votre demande." },
+  { t: "Mémoire", d: "le document écrit qui expose vos arguments au juge." },
+];
+
+const OQTF_STEPS = [
+  "Photographiez l’arrêté complet (recto/verso et mention d’heure de remise).",
+  "Repérez la mention qui figure sur l’arrêté.",
+  "Appelez le cabinet sans attendre.",
+];
+
 export function SejourOQTF({ sectionRef }) {
-  const [activeDelaiIdx, setActiveDelaiIdx] = useState(0);
-  const blockRef = useRef(null);
+  const reduceMotion = Boolean(useReducedMotion());
+  const [[activeIdx, dir], setActiveState] = useState([0, 1]);
+  const [glossOpen, setGlossOpen] = useState(false);
   const tabRefs = useRef([]);
-  const reduceMotion = useReducedMotion();
 
-  const { scrollYProgress } = useScroll({
-    target: blockRef,
-    offset: ["start end", "center center"],
-  });
-
-  const blockScale = useTransform(scrollYProgress, [0, 1], [0.97, 1]);
-  const activeDelai = OQTF_DELAIS[activeDelaiIdx] || OQTF_DELAIS[0];
-
-  function handleDelaiKeyDown(idx, event) {
-    if (event.key === "ArrowRight" || event.key === "ArrowDown") {
-      event.preventDefault();
-      const next = (idx + 1) % OQTF_DELAIS.length;
-      setActiveDelaiIdx(next);
-      tabRefs.current[next]?.focus();
-    } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
-      event.preventDefault();
-      const prev = (idx - 1 + OQTF_DELAIS.length) % OQTF_DELAIS.length;
-      setActiveDelaiIdx(prev);
-      tabRefs.current[prev]?.focus();
-    }
+  function selectDelai(next) {
+    setActiveState(([prev]) => [next, next >= prev ? 1 : -1]);
   }
 
+  function onKeyDown(idx, event) {
+    const last = OQTF_DELAIS.length - 1;
+    let next = null;
+    if (event.key === "ArrowRight" || event.key === "ArrowDown") next = idx === last ? 0 : idx + 1;
+    else if (event.key === "ArrowLeft" || event.key === "ArrowUp") next = idx === 0 ? last : idx - 1;
+    else if (event.key === "Home") next = 0;
+    else if (event.key === "End") next = last;
+    if (next === null) return;
+    event.preventDefault();
+    selectDelai(next);
+    tabRefs.current[next]?.focus();
+  }
+
+  const activeCol = OQTF_DELAIS[activeIdx] || OQTF_DELAIS[0];
+
   return (
-    <section className="kuem-section" id="sejour-oqtf" ref={sectionRef}>
+    <section className="kuem-section oqtf2" id="sejour-oqtf" ref={sectionRef}>
       <div className="kuem-hero-shell">
-        <motion.div
-          ref={blockRef}
-          className="kuem-oqtf-monolith"
-          style={reduceMotion ? undefined : { scale: blockScale }}
-        >
-          {/* Photographie cinématographique assombrie teintée vert forêt profond #1B312A */}
+        <ScrollScaleMonolith>
+          <div className="oqtf2-monolith">
           <img
             src="/assets/img/oqtf-paris-crepuscule-2k.jpg"
             alt=""
             aria-hidden="true"
             loading="lazy"
-            className="kuem-oqtf-bg-photo"
+            decoding="async"
+            className="oqtf2-bg-photo"
           />
-          <div className="kuem-oqtf-scrim" aria-hidden="true" />
+          <div className="oqtf2-scrim" aria-hidden="true" />
 
-          <div className="kuem-oqtf-top">
-            <span className="kuem-oqtf-eyebrow">01 · URGENCE OQTF &amp; SÉJOUR</span>
-            <span className="kuem-oqtf-eyebrow">COMPTE À REBOURS DÈS NOTIFICATION</span>
-          </div>
+          <div className="oqtf2-grid">
+            <div className="oqtf2-left">
+              <span className="oqtf2-label">01 · URGENCE OQTF</span>
+              <TextMaskReveal as="h2" className="oqtf2-title">
+                Vous avez reçu une OQTF ?
+              </TextMaskReveal>
 
-          <h2 className="kuem-oqtf-title">
-            Un recours OQTF se joue à l’heure près.
-          </h2>
+              <div className="oqtf2-cta-group">
+                <a href="tel:0671429695" className="oqtf2-call">
+                  <Phone size={18} aria-hidden="true" /> Appeler le 06 71 42 96 95
+                </a>
+                <a href="#contact" className="oqtf2-textlink">
+                  ou prendre rendez-vous
+                </a>
+              </div>
 
-          {/* 3 délais interactifs avec indicateur Spring layoutId */}
-          <div
-            className="kuem-oqtf-delais"
-            role="tablist"
-            aria-label="Délais légaux OQTF"
-          >
-            {OQTF_DELAIS.map((col, idx) => {
-              const isActive = idx === activeDelaiIdx;
-              return (
+              <ol className="oqtf2-steps" role="list">
+                {OQTF_STEPS.map((step, idx) => (
+                  <li key={step} className="oqtf2-step-tile">
+                    <span className="oqtf2-step-num" aria-hidden="true">
+                      {String(idx + 1).padStart(2, "0")}
+                    </span>
+                    <span className="oqtf2-step-copy">{step}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+
+            <div className="oqtf2-right">
+              <div className="oqtf2-pills" role="tablist" aria-label="Situation de recours">
+                {OQTF_DELAIS.map((col, idx) => {
+                  const isActive = idx === activeIdx;
+                  const pill = OQTF_PILLS[idx];
+                  return (
+                    <button
+                      key={col.id}
+                      id={`oqtf-tab-${col.id}`}
+                      ref={(el) => {
+                        tabRefs.current[idx] = el;
+                      }}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      aria-controls={`oqtf-panel-${col.id}`}
+                      tabIndex={isActive ? 0 : -1}
+                      onClick={() => selectDelai(idx)}
+                      onKeyDown={(e) => onKeyDown(idx, e)}
+                      className={`oqtf2-pill ${isActive ? "is-active" : ""}`}
+                    >
+                      {isActive && (
+                        <motion.span
+                          layoutId={reduceMotion ? undefined : "oqtf2-pill-active"}
+                          className="oqtf2-pill-active-bg"
+                          aria-hidden="true"
+                          transition={reduceMotion ? { duration: 0 } : SPRING_PILL}
+                        />
+                      )}
+                      <span className="oqtf2-pill-label">
+                        {pill.short} · {col.delai}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="oqtf2-card">
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.div
+                    key={activeCol.id}
+                    id={`oqtf-panel-${activeCol.id}`}
+                    role="tabpanel"
+                    aria-labelledby={`oqtf-tab-${activeCol.id}`}
+                    tabIndex={0}
+                    className="oqtf2-panel"
+                    {...directionSwapProps(reduceMotion, dir)}
+                  >
+                    <p className="oqtf2-big" aria-hidden="true">
+                      {activeCol.delai}
+                    </p>
+                    <h3 className="oqtf2-case">{activeCol.titre}</h3>
+                    <p className="oqtf2-text">{activeCol.procedure}</p>
+                    <p className="oqtf2-text oqtf2-juridiction">{activeCol.juridiction}</p>
+                    {activeCol.id !== "48h" && (
+                      <p className="oqtf2-text oqtf2-action">{activeCol.action}</p>
+                    )}
+                  </motion.div>
+                </AnimatePresence>
+              </div>
+
+              <p className="oqtf2-notice">
+                <strong>Ces délais sont très courts et dépendent de votre situation :</strong>{" "}
+                vérifiez la mention qui figure sur l’arrêté. Régime particulier pour les personnes
+                déboutées de l’asile : à vérifier au rendez-vous.
+              </p>
+
+              <div className="oqtf2-gloss-wrap">
                 <button
-                  key={col.id}
-                  id={`oqtf-tab-${col.id}`}
-                  ref={(el) => {
-                    tabRefs.current[idx] = el;
-                  }}
                   type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  tabIndex={isActive ? 0 : -1}
-                  onClick={() => setActiveDelaiIdx(idx)}
-                  onKeyDown={(e) => handleDelaiKeyDown(idx, e)}
-                  className={`kuem-oqtf-card ${isActive ? "is-active" : ""}`}
+                  aria-expanded={glossOpen}
+                  aria-controls="oqtf-glossaire-panel"
+                  onClick={() => setGlossOpen((prev) => !prev)}
+                  className={`oqtf2-gloss-trigger ${glossOpen ? "is-open" : ""}`}
                 >
-                  {isActive && (
-                    <motion.span
-                      layoutId={reduceMotion ? undefined : "kuem-oqtf-active-ring"}
-                      className="kuem-oqtf-active-bg"
-                      aria-hidden="true"
-                      transition={
-                        reduceMotion
-                          ? { duration: 0 }
-                          : { type: "spring", stiffness: 360, damping: 32 }
-                      }
-                    />
-                  )}
-                  <span className="kuem-oqtf-num">{col.delai}</span>
-                  <strong className="kuem-oqtf-card-title">{col.titre}</strong>
-                  <span className="kuem-oqtf-card-sub">{col.sous}</span>
+                  <span>En clair</span>
+                  <span className="oqtf2-gloss-orb" aria-hidden="true">
+                    <Plus size={16} strokeWidth={2.25} className="oqtf2-gloss-icon" />
+                  </span>
                 </button>
-              );
-            })}
-          </div>
-
-          {/* Panneau détaillé animé (AnimatePresence) : Procédure, Juridiction, Action immédiate */}
-          <div
-            className="kuem-oqtf-panel-wrap"
-            role="tabpanel"
-            aria-labelledby={`oqtf-tab-${activeDelai.id}`}
-          >
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeDelai.id}
-                className="kuem-oqtf-detail-panel"
-                initial={reduceMotion ? false : { opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={reduceMotion ? undefined : { opacity: 0, y: -8 }}
-                transition={
-                  reduceMotion ? { duration: 0 } : { duration: 0.24, ease: SMOOTH_EASE }
-                }
-              >
-                <div className="kuem-oqtf-detail-grid">
-                  <div className="kuem-oqtf-detail-col">
-                    <span className="kuem-oqtf-detail-label">
-                      <Scale size={14} aria-hidden="true" /> Procédure
-                    </span>
-                    <p>{activeDelai.procedure}</p>
-                    <Gloss notes={activeDelai.procedureNotes} />
-                  </div>
-                  <div className="kuem-oqtf-detail-col">
-                    <span className="kuem-oqtf-detail-label">
-                      <Gavel size={14} aria-hidden="true" /> Juridiction
-                    </span>
-                    <p>{activeDelai.juridiction}</p>
-                    <Gloss notes={activeDelai.juridictionNotes} />
-                  </div>
-                  <div className="kuem-oqtf-detail-col is-urgent">
-                    <span className="kuem-oqtf-detail-label">
-                      <ShieldAlert size={14} aria-hidden="true" /> Action immédiate
-                    </span>
-                    <p>{activeDelai.action}</p>
-                    <Gloss notes={activeDelai.actionNotes} />
+                <div
+                  id="oqtf-glossaire-panel"
+                  className={`oqtf2-gloss-panel oqtf2-gloss-grid ${glossOpen ? "is-open" : ""}`}
+                  aria-hidden={!glossOpen}
+                >
+                  <div className="oqtf2-gloss-grid-inner">
+                    <div className="oqtf2-gloss-inner">
+                      <Gloss notes={OQTF_GLOSSAIRE} />
+                    </div>
                   </div>
                 </div>
-
-                <div className="kuem-oqtf-call-row">
-                  <a href="tel:0671429695" className="kuem-cta-pill is-sun">
-                    <Phone size={16} aria-hidden="true" /> Appeler directement · 06 71 42 96 95
-                  </a>
-                  <a href="#contact" className="kuem-cta-pill is-forest-ghost">
-                    Transmettre ma décision <ArrowUpRight size={16} aria-hidden="true" />
-                  </a>
-                </div>
-              </motion.div>
-            </AnimatePresence>
+              </div>
+            </div>
           </div>
-        </motion.div>
+          </div>
+        </ScrollScaleMonolith>
+      </div>
+    </section>
+  );
+}
 
-        {/* Zone 1 : Bento Photo-Éditorial Asymétrique 12 colonnes (7+5 puis 5+7) */}
+export function TitresSejour({ sectionRef }) {
+  const reduceMotion = useReducedMotion();
+
+  return (
+    <section className="kuem-section titres2" id="titres-sejour" ref={sectionRef}>
+      <div className="kuem-hero-shell">
         <div className="kuem-sejour-block">
           <div className="kuem-sejour-head">
-            <span className="kuem-eyebrow">TITRES DE SÉJOUR · 4 SITUATIONS FRÉQUENTES</span>
+            <span className="kuem-eyebrow">TITRES DE SÉJOUR</span>
+            <TextMaskReveal as="h2" className="kuem-title">
+              Titres de séjour : 4 situations fréquentes.
+            </TextMaskReveal>
             <p className="kuem-sejour-hint">
               Accompagnement complet du dépôt en préfecture jusqu’au recours contentieux.
             </p>
+            <a href="#faq-sejour" className="kuem-faq-link">
+              Questions fréquentes sur le séjour <ArrowUpRight size={15} aria-hidden="true" />
+            </a>
           </div>
 
           <div className="kuem-sejour-bento-grid">
@@ -622,54 +651,58 @@ export function SejourOQTF({ sectionRef }) {
 }
 
 export function Employers({ sectionRef }) {
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = Boolean(useReducedMotion());
+  const photoRef = useRef(null);
+  useScrollParallax(photoRef, { distance: 3, disabled: reduceMotion });
 
   return (
     <section className="kuem-section kuem-employers-section" id="employeurs" ref={sectionRef}>
       <div className="kuem-hero-shell">
-        <motion.div
-          className="kuem-employers-b2b"
-          initial={reduceMotion ? false : { opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.18 }}
-          transition={
-            reduceMotion ? { duration: 0 } : { duration: 0.48, ease: SMOOTH_EASE }
-          }
-        >
-          <div className="kuem-employers-copy">
-            <span className="kuem-eyebrow kuem-employers-eyebrow">EMPLOYEURS &amp; DRH</span>
-            <h2 className="kuem-employers-title">
-              Recrutement d’un diplômé étranger : sécurisez le passage étudiant → salarié.
-            </h2>
+        <ScrollScaleMonolith>
+          <motion.div
+            className="kuem-employers-b2b"
+            {...revealProps(reduceMotion)}
+          >
+            <div className="kuem-employers-copy">
+              <span className="kuem-eyebrow kuem-employers-eyebrow">EMPLOYEURS &amp; DRH</span>
+              <TextMaskReveal as="h2" className="kuem-employers-title">
+                Recrutement d’un diplômé étranger : sécurisez le passage étudiant → salarié.
+              </TextMaskReveal>
 
-            <div className="kuem-employers-rates">
-              <div className="kuem-emp-rate-card">
-                <strong className="kuem-emp-rate-price">300 € HT</strong>
-                <span className="kuem-emp-rate-label">Audit avant embauche (déduit)</span>
+              <div className="kuem-employers-rates">
+                <div className="kuem-emp-rate-card">
+                  <strong className="kuem-emp-rate-price">300 € HT</strong>
+                  <span className="kuem-emp-rate-label">Audit avant embauche (déduit)</span>
+                </div>
+
+                <div className="kuem-emp-rate-card is-sun-rate">
+                  <strong className="kuem-emp-rate-price">1 500 € HT</strong>
+                  <span className="kuem-emp-rate-label">Forfait changement de statut</span>
+                </div>
               </div>
 
-              <div className="kuem-emp-rate-card is-sun-rate">
-                <strong className="kuem-emp-rate-price">1 500 € HT</strong>
-                <span className="kuem-emp-rate-label">Forfait changement de statut</span>
+              <div className="kuem-employers-actions">
+                <a href="#contact" className="kuem-cta-pill kuem-employers-cta">
+                  Planifier un audit RH <ArrowUpRight size={16} aria-hidden="true" />
+                </a>
               </div>
             </div>
 
-            <div className="kuem-employers-actions">
-              <a href="#contact" className="kuem-cta-pill kuem-employers-cta">
-                Planifier un audit RH <ArrowUpRight size={16} aria-hidden="true" />
-              </a>
+            <div className="kuem-employers-media">
+              <CurtainReveal className="md-curtain-fill">
+                <img
+                  ref={photoRef}
+                  src="/assets/img/employeurs-rh-paris-2k.jpg"
+                  alt="Responsable RH et jeune diplômé lors d’un entretien dans un bureau parisien lumineux"
+                  width="1600"
+                  height="1067"
+                  loading="lazy"
+                  className="kuem-employers-photo"
+                />
+              </CurtainReveal>
             </div>
-          </div>
-
-          <div className="kuem-employers-media">
-            <img
-              src="/assets/img/employeurs-rh-paris-2k.jpg"
-              alt="Responsable RH et jeune diplômé lors d’un entretien dans un bureau parisien lumineux"
-              loading="lazy"
-              className="kuem-employers-photo"
-            />
-          </div>
-        </motion.div>
+          </motion.div>
+        </ScrollScaleMonolith>
       </div>
     </section>
   );

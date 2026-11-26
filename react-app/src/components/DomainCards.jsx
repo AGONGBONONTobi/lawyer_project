@@ -8,7 +8,15 @@ const SMOOTH_EASE = [0.22, 1, 0.36, 1];
 const IMAGE_POSITIONS = {
   commercial: "center 24%",
   famille: "58% 32%",
-  "droit-etrangers": "center 52%",
+  "droit-etrangers": "center 45%",
+  etrangers: "center 45%",
+};
+
+const IMAGE_ALTS = {
+  "/assets/img/notre-dame.jpg":
+    "Façade occidentale d’une grande cathédrale gothique, avec sa rosace et ses deux tours, sous un ciel clair.",
+  "/assets/img/cabinet-paris17-salon.jpg":
+    "Salon lumineux d’un cabinet d’avocat parisien baigné de lumière naturelle, bureau en chêne et grandes fenêtres haussmanniennes.",
 };
 
 function getDomainImagePosition(domain) {
@@ -44,8 +52,18 @@ export default function DomainCards({ dossiers }) {
   const activeDomain = liste[safeIndex] || liste[0];
   const activeSlug = activeDomain.slug ?? activeDomain.id ?? String(safeIndex);
   const fallbackImg =
-    DOMAINES_PAR_DEFAUT[safeIndex]?.img || DOMAINES_PAR_DEFAUT[0].img;
-  const activeImg = activeDomain.img || fallbackImg;
+    DOMAINES_PAR_DEFAUT[safeIndex]?.img || DOMAINES_PAR_DEFAUT[2].img;
+  const activeFlat = activeDomain.flat || null;
+  const activeImg = activeFlat ? null : activeDomain.img || fallbackImg;
+  // Les lignes Supabase n'ont pas de champ alt : on retombe sur celui des valeurs par défaut
+  // (par slug ou par fichier image), puis sur une description des photos connues.
+  const activeAlt =
+    activeDomain.alt ??
+    DOMAINES_PAR_DEFAUT.find(
+      (d) => d.slug === activeDomain.slug || (d.img && d.img === activeDomain.img)
+    )?.alt ??
+    IMAGE_ALTS[activeDomain.img] ??
+    "";
 
   return (
     <div className="kuem-domains-index-layout">
@@ -147,13 +165,19 @@ export default function DomainCards({ dossiers }) {
                   : { duration: 0.34, ease: SMOOTH_EASE }
               }
             >
-              <img
-                src={activeImg}
-                alt={`${activeDomain.domain}${activeDomain.subtitle ? ` — ${activeDomain.subtitle}` : ""}`}
-                loading="lazy"
-                style={{ objectPosition: getDomainImagePosition(activeDomain) }}
-                className="kuem-domain-stage-img"
-              />
+              {activeFlat ? (
+                <div className="kuem-domain-stage-flat" aria-hidden="true">
+                  <strong>{activeFlat}</strong>
+                </div>
+              ) : (
+                <img
+                  src={activeImg}
+                  alt={activeAlt}
+                  loading="lazy"
+                  style={{ objectPosition: getDomainImagePosition(activeDomain) }}
+                  className="kuem-domain-stage-img"
+                />
+              )}
             </motion.div>
           </AnimatePresence>
 

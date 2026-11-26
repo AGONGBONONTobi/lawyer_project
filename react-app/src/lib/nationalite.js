@@ -40,7 +40,7 @@ export const VOIES = [
     indexLabel: "Frère ou sœur de Français",
     article: "Art. 21-13-2 C. civ.",
     short: "Vous avez grandi et été scolarisé en France.",
-    text: "Une voie existe notamment pour les personnes majeures résidant régulièrement en France depuis l’âge de 6 ans et y ayant suivi la scolarité obligatoire. Le mode d’acquisition de la nationalité du frère ou de la sœur est déterminant.",
+    text: "Une voie existe notamment pour les personnes majeures résidant en France de façon habituelle et régulière depuis l’âge de 6 ans, y ayant suivi la scolarité obligatoire, et ayant un frère ou une sœur né en France et devenu français (art. 21-7 ou 21-11). Le mode d’acquisition de la nationalité du frère ou de la sœur est déterminant.",
     source: "https://www.service-public.gouv.fr/particuliers/vosdroits/F33800",
   },
   {
@@ -64,7 +64,7 @@ export const VOIES = [
     id: "decret",
     title: "Une vie construite en France",
     indexLabel: "Naturalisation par décret",
-    article: "Art. 21-15 C. civ.",
+    article: "Art. 21-15 et s. C. civ.",
     short: "Vous souhaitez préparer une naturalisation par décret.",
     text: "Résidence, insertion, ressources, maîtrise du français et assimilation sont notamment examinées. La durée habituelle de résidence est de 5 ans, avec des exceptions. Remplir les conditions ne garantit pas une décision favorable.",
     source: "https://www.service-public.gouv.fr/particuliers/vosdroits/F2213",

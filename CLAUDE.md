@@ -3,7 +3,7 @@
 Site vitrine et outils (diagnostic nationalité, agenda, back-office) d'une avocate en droit de la nationalité française à Paris.
 
 ## Contexte du chantier
-- **Refonte totale validée par la cliente.** Le style visuel est libre tant qu'il porte la nouvelle image : la spécialiste de la nationalité française, signature « Devenez français – ou vérifiez si vous l'êtes déjà. »
+- **Refonte totale validée par la cliente.** Le style visuel est libre tant qu'il porte la nouvelle image : l'avocate en droit de la nationalité française et du séjour, signature « Devenez français – ou vérifiez si vous l'êtes déjà. » Ne jamais écrire « spécialiste » ni « spécialisée » sur le site : ces termes sont réservés aux titulaires d'un certificat de spécialisation (RIN art. 10.2).
 - **Sources du fond (contenu et positionnement)** : `new_direction/Feuille-de-route-Nadia-Badirou.docx`, `new_direction/kit autonomie.zip` (dossier « 2 - Site » : consignes, maquette, diagnostic, aperçus), `new_direction/maquette-site-badirou.html`. Ordre des sections, textes, prix, SEO et voies juridiques viennent de là ; la forme visuelle est à réinventer.
 - **Intangibles** : portrait réel de l'avocate, prix et articles du Code civil tels que validés, déontologie (RIN : pas de promesse de résultat, pas de faux avis ni de chiffres inventés, pas de domaine générique type « devenez-francais.fr »), parcours fonctionnels (diagnostic, agenda, back-office).
 - **Rien ne va en production avant la fin du chantier.** Travail en local, push uniquement sur la branche de travail dédiée (`dev`).

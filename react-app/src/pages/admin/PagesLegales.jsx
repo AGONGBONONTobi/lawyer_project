@@ -281,7 +281,7 @@ function EditeurPage({ page, onFermer, onEnregistre }) {
                     value={s.corps}
                     onChange={(e) => setSection(i, "corps", e.target.value)}
                     rows={Math.min(18, Math.max(5, s.corps.split("\n").length + 1))}
-                    className={`${champClass} mt-2 font-mono text-xs leading-relaxed`}
+                    className={`${champClass} mt-2 font-label text-xs leading-relaxed`}
                   />
 
                   <div className="mt-2 flex flex-wrap gap-3 text-xs">

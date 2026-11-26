@@ -36,7 +36,7 @@ function DisplayCard({
         <p className={cn("text-lg font-serif font-medium", titleClassName)}>{title}</p>
       </div>
       <p className="text-base italic leading-relaxed text-muted-ink mt-2 mb-2 line-clamp-4">"{description}"</p>
-      <p className="text-xs font-mono uppercase tracking-widest text-gold-light">{date}</p>
+      <p className="text-xs font-label uppercase tracking-widest text-gold-light">{date}</p>
     </div>
   );
 }

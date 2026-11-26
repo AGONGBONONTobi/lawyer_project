@@ -1,11 +1,12 @@
+import { useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { ArrowUpRight, CheckCircle2 } from "lucide-react";
-
-const SMOOTH_EASE = [0.22, 1, 0.36, 1];
+import { ArrowUpRight, CheckCircle2, Plus } from "lucide-react";
+import { TIMING, revealProps } from "../lib/motion";
+import { TextMaskReveal } from "./motion/MotionPrimitives";
 
 const BILAN_POINTS = [
   "Analyse de vos actes d’état civil et justificatifs",
-  "Vérification des 8 voies du Code civil (Art. 18 à 21-15)",
+  "Vérification des 8 voies du Code civil (Art. 18 à 24-2)",
   "Devis écrit préalable remis à l’issue de l’entretien",
 ];
 
@@ -15,60 +16,69 @@ const SEGMENTS_3X = [
   { step: "3/3 Dépôt", amount: "720 €" },
 ];
 
+const RECOURS_ETAPES = ["Analyse de la décision", "Recours préalable (RAPO)", "Requête tribunal"];
+
+function FeeDisclosure({ id, children }) {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <div className={`fees2-disclosure ${open ? "is-open" : ""}`}>
+      <button
+        type="button"
+        className="fees2-disclosure-btn"
+        aria-expanded={open}
+        aria-controls={id}
+        onClick={() => setOpen((v) => !v)}
+      >
+        <span>Ce qui est inclus</span>
+        <span className="fees2-disclosure-plus" aria-hidden="true">
+          <Plus size={15} strokeWidth={2.3} />
+        </span>
+      </button>
+      <div id={id} className="fees2-disclosure-panel" aria-hidden={!open}>
+        <div className="fees2-disclosure-inner">{children}</div>
+      </div>
+    </div>
+  );
+}
+
 export default function Honoraires({ sectionRef }) {
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = Boolean(useReducedMotion());
+
+  const cardMotion = (index) => ({
+    ...revealProps(reduceMotion, {
+      delay: index * TIMING.stagger,
+      duration: TIMING.item,
+    }),
+    whileHover: reduceMotion ? undefined : { y: -4 },
+  });
 
   return (
     <section className="kuem-section" id="honoraires" ref={sectionRef}>
-      <div className="kuem-hero-shell">
-        <div className="kuem-section-head">
+      <div className="fees2-shell">
+        <motion.div className="fees2-head" {...revealProps(reduceMotion)}>
           <div>
-            <span className="kuem-eyebrow">03 · HONORAIRES TRANSPARENTS</span>
-            <h2 className="kuem-title">3 prix clairs. Zéro surprise.</h2>
+            <span className="fees2-label">03 · HONORAIRES</span>
+            <TextMaskReveal as="h2" className="fees2-title">
+              3 prix clairs, annoncés à l’avance.
+            </TextMaskReveal>
+            <p className="fees2-sub">Le Bilan est déduit à 100 % du forfait.</p>
           </div>
+          <span className="fees2-francisation">+ 360 € TTC Francisation (300 € HT)</span>
+        </motion.div>
 
-          <span className="kuem-pill-badge is-outline">
-            + 360 € TTC Francisation (300 € HT)
-          </span>
-        </div>
-
-        {/* Diptyque Prestige asymétrique (5fr / 7fr) */}
-        <div className="kuem-fees-diptych">
-          {/* Gauche (5fr) : Carte Maîtresse Vert Forêt #1B312A */}
-          <motion.article
-            className="kuem-fee-master"
-            initial={reduceMotion ? false : { opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={
-              reduceMotion ? { duration: 0 } : { duration: 0.45, ease: SMOOTH_EASE }
-            }
-          >
-            <div className="kuem-fee-master-photo">
-              <img
-                src="/assets/img/cabinet-paris17-salon.jpg"
-                alt="Salon de consultation du cabinet de Maître Moradéké Badirou à Paris 17e"
-                loading="lazy"
-              />
-              <span className="kuem-fee-photo-tag">2 Rue Mariotte, Paris 17e &amp; Visio</span>
-            </div>
-
-            <div className="kuem-fee-top">
-              <span className="kuem-fee-num is-gold">01 · POINT D’ENTRÉE</span>
-              <span className="kuem-fee-badge is-gold-badge">100 % DÉDUIT DU FORFAIT</span>
-            </div>
-
-            <div className="kuem-fee-master-body">
-              <h3 className="kuem-fee-master-title">Bilan nationalité (1h)</h3>
-
-              <p className="kuem-fee-master-price">
-                150 € <span>TTC</span>
-              </p>
-
-              <p className="kuem-fee-master-lead">
-                1 heure pour tout clarifier — 100 % déduit du forfait
-              </p>
-
+        <div className="fees2-grid">
+          <motion.article className="fees2-card is-master" {...cardMotion(0)}>
+            <span className="fees2-card-label">POINT D’ENTRÉE</span>
+            <p className="fees2-price">
+              150 € <span>TTC</span>
+            </p>
+            <h3 className="fees2-card-title">Bilan nationalité (1h)</h3>
+            <p className="fees2-card-desc">1 heure pour tout clarifier.</p>
+            <a href="#contact" className="kuem-cta-pill is-sun fees2-cta">
+              Réserver mon Bilan <ArrowUpRight size={16} aria-hidden="true" />
+            </a>
+            <FeeDisclosure id="fees-panel-bilan">
               <ul className="kuem-fee-checklist">
                 {BILAN_POINTS.map((pt) => (
                   <li key={pt}>
@@ -77,108 +87,56 @@ export default function Honoraires({ sectionRef }) {
                   </li>
                 ))}
               </ul>
-            </div>
-
-            <a href="#contact" className="kuem-cta-pill is-sun kuem-fee-master-cta">
-              Réserver mon Bilan <ArrowUpRight size={16} aria-hidden="true" />
-            </a>
+            </FeeDisclosure>
           </motion.article>
 
-          {/* Droite (7fr) : 2 cartes architecturales empilées sur fond blanc pur #FFFFFF */}
-          <div className="kuem-fees-stack">
-            <motion.article
-              className="kuem-fee-arch-card"
-              initial={reduceMotion ? false : { opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={
-                reduceMotion
-                  ? { duration: 0 }
-                  : { duration: 0.45, delay: 0.08, ease: SMOOTH_EASE }
-              }
-            >
-              <div className="kuem-fee-top">
-                <span className="kuem-fee-num">02 · NATURALISATION</span>
-                <span className="kuem-fee-badge is-forest-soft">PAIEMENT EN 3× SANS FRAIS</span>
+          <motion.article className="fees2-card" {...cardMotion(1)}>
+            <span className="fees2-card-label">NATURALISATION</span>
+            <p className="fees2-price">
+              2 160 € <span>TTC</span>
+              <span className="fees2-ht">1 800 € HT</span>
+            </p>
+            <h3 className="fees2-card-title">Forfait naturalisation</h3>
+            <p className="fees2-card-desc">
+              Constitution complète, dépôt, suivi &amp; préparation d’entretien.
+            </p>
+            <p className="fees2-schedule">ou 3 × 720 € TTC, sans frais</p>
+            <a href="#contact" className="kuem-cta-pill is-dark-pill fees2-cta">
+              Préparer mon dossier <ArrowUpRight size={16} aria-hidden="true" />
+            </a>
+            <FeeDisclosure id="fees-panel-nat">
+              <div className="kuem-fee-segments" role="group" aria-label="Échéancier en 3 fois sans frais">
+                {SEGMENTS_3X.map((seg) => (
+                  <div key={seg.step} className="kuem-fee-segment">
+                    <span>{seg.step}</span>
+                    <strong>{seg.amount} TTC</strong>
+                  </div>
+                ))}
               </div>
+            </FeeDisclosure>
+          </motion.article>
 
-              <div className="kuem-fee-arch-split">
-                <div>
-                  <h3 className="kuem-fee-arch-title">Forfait naturalisation</h3>
-                  <p className="kuem-fee-arch-desc">
-                    Constitution complète, dépôt, suivi &amp; préparation d’entretien.
-                  </p>
-                </div>
-                <p className="kuem-fee-arch-price">
-                  2 160 € <span>TTC · 1 800 € HT</span>
-                </p>
+          <motion.article className="fees2-card" {...cardMotion(2)}>
+            <span className="fees2-card-label">CONTENTIEUX</span>
+            <p className="fees2-price">
+              Dès 1 800 € <span>TTC</span>
+              <span className="fees2-ht">1 500 € HT</span>
+            </p>
+            <h3 className="fees2-card-title">Recours refus / ajournement</h3>
+            <p className="fees2-card-desc">
+              Ajournement, irrecevabilité, refus de naturalisation ou de CNF.
+            </p>
+            <a href="#contact" className="kuem-cta-pill is-dark-pill fees2-cta">
+              Faire examiner ma décision <ArrowUpRight size={16} aria-hidden="true" />
+            </a>
+            <FeeDisclosure id="fees-panel-recours">
+              <div className="kuem-fee-recours-pills" role="group" aria-label="Étapes du recours">
+                {RECOURS_ETAPES.map((e) => (
+                  <span key={e}>{e}</span>
+                ))}
               </div>
-
-              {/* Barre visuelle 3× sans frais */}
-              <div className="kuem-fee-3x-meter" aria-label="Échéancier en 3 fois sans frais">
-                <div className="kuem-fee-3x-track" aria-hidden="true">
-                  <span />
-                  <span />
-                  <span />
-                </div>
-                <div className="kuem-fee-segments">
-                  {SEGMENTS_3X.map((seg) => (
-                    <div key={seg.step} className="kuem-fee-segment">
-                      <span>{seg.step}</span>
-                      <strong>{seg.amount} TTC</strong>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="kuem-fee-arch-footer">
-                <a href="#contact" className="kuem-cta-pill is-dark-pill">
-                  Préparer mon dossier <ArrowUpRight size={16} aria-hidden="true" />
-                </a>
-              </div>
-            </motion.article>
-
-            <motion.article
-              className="kuem-fee-arch-card"
-              initial={reduceMotion ? false : { opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={
-                reduceMotion
-                  ? { duration: 0 }
-                  : { duration: 0.45, delay: 0.14, ease: SMOOTH_EASE }
-              }
-            >
-              <div className="kuem-fee-top">
-                <span className="kuem-fee-num">03 · CONTENTIEUX</span>
-                <span className="kuem-fee-badge is-forest-soft">CONTENTIEUX &amp; RECOURS</span>
-              </div>
-
-              <div className="kuem-fee-arch-split">
-                <div>
-                  <h3 className="kuem-fee-arch-title">Recours refus / ajournement</h3>
-                  <p className="kuem-fee-arch-desc">
-                    Ajournement, irrecevabilité, refus de naturalisation ou de CNF.
-                  </p>
-                </div>
-                <p className="kuem-fee-arch-price">
-                  Dès 1 800 € <span>TTC · 1 500 € HT</span>
-                </p>
-              </div>
-
-              <div className="kuem-fee-recours-pills" aria-label="Étapes du recours">
-                <span>Analyse de la décision</span>
-                <span>Recours préalable (RAPO)</span>
-                <span>Requête tribunal</span>
-              </div>
-
-              <div className="kuem-fee-arch-footer">
-                <a href="#contact" className="kuem-cta-pill is-dark-pill">
-                  Faire examiner ma décision <ArrowUpRight size={16} aria-hidden="true" />
-                </a>
-              </div>
-            </motion.article>
-          </div>
+            </FeeDisclosure>
+          </motion.article>
         </div>
 
         <p className="kuem-rin-footnote">

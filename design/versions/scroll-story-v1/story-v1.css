@@ -1,0 +1,256 @@
+/* ── Chapitres : cartes sticky empilées ─────────────────────────────────── */
+.story-band {
+  padding: var(--shell-gutter) var(--shell-gutter) 0;
+}
+
+.story-stack {
+  width: min(var(--shell-max), 100%);
+  margin-inline: auto;
+}
+
+.story-card {
+  position: sticky;
+  top: var(--shell-gutter);
+  isolation: isolate;
+  overflow: hidden;
+  height: calc(100svh - 2 * var(--shell-gutter));
+  margin-bottom: calc(2 * var(--shell-gutter));
+  border-radius: var(--shell-radius);
+  background: var(--forest);
+  color: var(--ivoire);
+  scroll-margin-top: var(--shell-gutter);
+  transform-origin: 50% 0;
+  will-change: transform;
+}
+
+.story-card[data-last="true"] {
+  margin-bottom: 0;
+  will-change: auto;
+}
+
+.story-card-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* zoom ancré en bas à gauche : remonte les visages au-dessus du bloc de texte */
+  transform: scale(var(--sz, 1));
+  transform-origin: 0% 100%;
+}
+
+.story-card-gradient {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 70%;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    color-mix(in srgb, var(--forest) 55%, transparent) 28%,
+    color-mix(in srgb, var(--forest) 86%, transparent) 55%,
+    color-mix(in srgb, var(--forest) 93%, transparent) 100%
+  );
+  pointer-events: none;
+}
+
+.story-card-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background: var(--forest);
+  pointer-events: none;
+}
+
+.story-card-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  padding: calc(var(--header-h) + 40px) 48px 48px;
+  font-family: var(--font-body);
+}
+
+.story-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.story-card-eyebrow,
+.story-card-metric {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 16px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.story-card-eyebrow {
+  background: var(--forest);
+  color: var(--ivoire);
+}
+
+.story-card-metric {
+  background: var(--warm-sun);
+  color: var(--forest);
+}
+
+.story-card-bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  max-width: 560px;
+}
+
+.story-card-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.2vw, 3.75rem);
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  color: var(--ivoire);
+  text-wrap: balance;
+}
+
+.story-card-caption {
+  margin: 0;
+  font-size: clamp(1rem, 1.3vw, 1.125rem);
+  line-height: 1.5;
+  color: var(--ivoire);
+}
+
+.story-card .kuem-cta-pill {
+  min-height: 52px;
+}
+
+.story-card .kuem-cta-pill:focus-visible {
+  outline: 3px solid var(--warm-sun);
+  outline-offset: 3px;
+  box-shadow: none;
+}
+
+/* Index 01 · 02 · 03 : pilule fixe pendant la section */
+.story-index {
+  position: fixed;
+  z-index: 58;
+  right: 32px;
+  top: 50%;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px;
+  border-radius: 999px;
+  background: var(--forest);
+  box-shadow: 0 10px 30px color-mix(in srgb, var(--forest) 30%, transparent);
+  transform: translateY(-50%);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.story-index.is-visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.story-index-link {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: var(--ivoire);
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.story-index-link:hover {
+  background: var(--forest-soft);
+}
+
+.story-index-link.is-active {
+  background: var(--warm-sun);
+  color: var(--forest);
+}
+
+.story-index-link:focus-visible {
+  outline: 3px solid var(--warm-sun);
+  outline-offset: 3px;
+  box-shadow: none;
+}
+
+@media (max-width: 640px) {
+  .story-card {
+    margin-bottom: calc(10svh + 2 * var(--shell-gutter));
+  }
+
+  .story-card-img {
+    inset: auto 0 0 0;
+    height: 122%;
+    transform: none;
+  }
+
+  .story-card-gradient {
+    height: 76%;
+  }
+
+  .story-card-content {
+    padding: calc(var(--header-h) + 16px) 20px calc(var(--bar-h) + 28px);
+  }
+
+  .story-card-eyebrow,
+  .story-card-metric {
+    min-height: 32px;
+    padding: 0 12px;
+    font-size: 0.75rem;
+  }
+
+  .story-card-bottom {
+    gap: 12px;
+  }
+
+  .story-card-title {
+    font-size: 2rem;
+  }
+
+  /* L'eyebrow porte déjà le numéro : l'index est masqué sous 640 px */
+  .story-index {
+    display: none;
+  }
+}
+
+/* Mouvement réduit : ni sticky ni transformation, cartes en flux normal */
+@media (prefers-reduced-motion: reduce) {
+  .story-card,
+  .story-card[data-last="true"] {
+    position: relative;
+    top: auto;
+    height: auto;
+    min-height: 70svh;
+    margin-bottom: var(--shell-gutter);
+    transform: none !important;
+    will-change: auto;
+  }
+
+  .story-card-img {
+    inset: 0;
+    height: 100%;
+    transform: none;
+  }
+
+  .story-card-content {
+    min-height: 70svh;
+  }
+
+  .story-index,
