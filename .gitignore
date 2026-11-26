@@ -10,6 +10,17 @@ react-app/node_modules/
 react-app/.env*
 .env*
 
+# Fichiers personnels / locaux (outils IA, sessions)
+.claude/settings.local.json
+
+# Caches Python et TypeScript
+__pycache__/
+.pytest_cache/
+*.tsbuildinfo
+
+# Journaux
+*.log
+
 # Editor
 .vscode/
 .idea/

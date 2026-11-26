@@ -1,4 +1,5 @@
 import { Routes, Route, Navigate } from "react-router-dom";
+import { MotionConfig } from "motion/react";
 import IconSprite from "./components/IconSprite";
 import ScrollToTop from "./components/ScrollToTop";
 import Home from "./pages/Home";
@@ -15,7 +16,7 @@ import { RequireAuth } from "./pages/admin/AdminLayout";
 
 function App() {
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <IconSprite />
       <ScrollToTop />
       <Routes>
@@ -47,7 +48,7 @@ function App() {
         />
         <Route path="/admin" element={<Navigate to="/admin/agenda" replace />} />
       </Routes>
-    </>
+    </MotionConfig>
   );
 }
 

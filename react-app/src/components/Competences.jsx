@@ -1,19 +1,22 @@
-import Reveal from "./Reveal";
 import DomainCards from "./DomainCards";
 
 export default function Competences({ sectionRef }) {
   return (
-    <section className="section section-alt" id="competences" ref={sectionRef}>
-      <div className="container">
-        <Reveal as="div" className="section-head">
-          <p className="eyebrow">Autres domaines</p>
-          <h2>Le cabinet vous accompagne aussi.</h2>
-          <p className="section-intro">
-            Titres de séjour, vie familiale et activité professionnelle : le cabinet
-            continue de vous conseiller et de vous défendre dans ses autres domaines d’intervention.
+    <section className="kuem-section" id="competences" ref={sectionRef}>
+      <div className="kuem-hero-shell">
+        <div className="kuem-section-head">
+          <div>
+            <span className="kuem-eyebrow">AUTRES COMPÉTENCES DU CABINET</span>
+            <h2 className="kuem-title">
+              Droit commercial, famille &amp; droit des étrangers.
+            </h2>
+          </div>
+
+          <p className="kuem-sejour-hint">
+            Survolez ou sélectionnez un domaine pour afficher le détail.
           </p>
-        </Reveal>
-        
+        </div>
+
         <DomainCards />
       </div>
     </section>

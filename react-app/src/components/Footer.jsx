@@ -16,7 +16,10 @@ export default function Footer() {
               <span className="brand-role">Avocate — Barreau de Paris</span>
             </span>
           </a>
-          <p>Nationalité française, naturalisation et droit des étrangers. Chaque dossier suivi personnellement.</p>
+          <p>
+            Nationalité française, naturalisation et droit des étrangers. Chaque dossier suivi
+            personnellement.
+          </p>
         </div>
 
         <div className="footer-col">
@@ -34,6 +37,7 @@ export default function Footer() {
           <ul>
             <li><a href="https://www.tiktok.com/@maitre.badirou" target="_blank" rel="noreferrer">TikTok</a></li>
             <li><a href="https://www.linkedin.com/in/nadia-badirou/" target="_blank" rel="noreferrer">LinkedIn</a></li>
+            <li><a href="/#sejour-oqtf">Séjour &amp; OQTF</a></li>
             <li><a href="/#competences">Autres domaines</a></li>
           </ul>
         </div>
@@ -50,7 +54,13 @@ export default function Footer() {
 
       <div className="footer-bottom">
         <div className="container footer-bottom-inner">
-          <p>&copy; {year} Maître Moradéké Badirou — Avocate au Barreau de Paris.</p>
+          <div className="footer-legal-copy">
+            <p>&copy; {year} Maître Moradéké Badirou — Avocate au Barreau de Paris.</p>
+            <p className="footer-disclaimer">
+              Les informations présentées sur ce site sont fournies à titre indicatif et ne
+              constituent pas une consultation juridique.
+            </p>
+          </div>
           <span className="footer-legal-links">
             <Link to="/mentions-legales">Mentions légales</Link>
             <Link to="/confidentialite">Politique de confidentialité</Link>

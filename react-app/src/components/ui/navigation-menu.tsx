@@ -1,71 +1,195 @@
-import * as React from "react";
-import { Link } from "react-router-dom";
-import { motion, useScroll, useMotionValueEvent, useReducedMotion } from "motion/react";
-import { Menu, X } from "lucide-react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import type { KeyboardEvent as ReactKeyboardEvent } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 
-const NAV_ITEMS = [
-  { id: "nationalite", name: "Nationalité", href: "#nationalite" },
-  { id: "methode", name: "Méthode", href: "#methode" },
-  { id: "honoraires", name: "Honoraires", href: "#honoraires" },
-  { id: "presentation", name: "Le cabinet", href: "#presentation" },
-  { id: "faq", name: "FAQ", href: "#faq" },
+type NavItem = {
+  id: string;
+  label: string;
+  href: string;
+  matches: string[];
+};
+
+// « Titres de séjour » et « OQTF » partagent la section #sejour-oqtf :
+// seule la première porte l'état actif du scroll-spy.
+const NAV_ITEMS: NavItem[] = [
+  { id: "nationalite", label: "Nationalité", href: "#nationalite", matches: ["nationalite"] },
+  {
+    id: "sejour",
+    label: "Titres de séjour",
+    href: "#sejour-oqtf",
+    matches: ["sejour-oqtf", "employeurs", "competences"],
+  },
+  { id: "oqtf", label: "OQTF", href: "#sejour-oqtf", matches: [] },
+  { id: "honoraires", label: "Honoraires", href: "#honoraires", matches: ["honoraires"] },
+  {
+    id: "presentation",
+    label: "Le cabinet",
+    href: "#presentation",
+    matches: ["presentation", "faq"],
+  },
 ];
 
-export function AnimatedNavFramer({ activeSection }: { activeSection?: string }) {
-  const [isExpanded, setExpanded] = React.useState(true);
-  const [mobileOpen, setMobileOpen] = React.useState(false);
-  const { scrollY } = useScroll();
+const SCROLLED_AT = 32;
+
+export function AnimatedNavFramer({ activeSection }: { activeSection?: string | null }) {
   const reduceMotion = useReducedMotion();
-  const lastY = React.useRef(0);
-  const collapsedAt = React.useRef(0);
-  const navigation = React.useRef<HTMLElement>(null);
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+  const burgerRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
 
-  useMotionValueEvent(scrollY, "change", (latest) => {
-    const hasFocus = navigation.current?.contains(document.activeElement);
-    if (!hasFocus && !mobileOpen && isExpanded && latest > lastY.current && latest > 150) {
-      setExpanded(false);
-      collapsedAt.current = latest;
-    } else if (!isExpanded && (latest < 80 || (latest < lastY.current && collapsedAt.current - latest > 80))) {
-      setExpanded(true);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > SCROLLED_AT);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const closeMenu = useCallback((returnFocus: boolean) => {
+    setOpen(false);
+    if (returnFocus) burgerRef.current?.focus();
+  }, []);
+
+  // Échap ferme le menu et rend le focus au bouton burger.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") closeMenu(true);
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open, closeMenu]);
+
+  // À l'ouverture, le focus va au premier lien du menu.
+  useEffect(() => {
+    if (open) menuRef.current?.querySelector<HTMLElement>("a[href]")?.focus();
+  }, [open]);
+
+  // Focus piégé entre le bouton burger et les liens du menu ouvert.
+  const trapFocus = (event: ReactKeyboardEvent<HTMLElement>) => {
+    if (!open || event.key !== "Tab") return;
+    const focusables = [
+      burgerRef.current,
+      ...Array.from(menuRef.current?.querySelectorAll<HTMLElement>("a[href]") ?? []),
+    ].filter(Boolean) as HTMLElement[];
+    if (!focusables.length) return;
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    const current = document.activeElement;
+    if (event.shiftKey && current === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && current === last) {
+      event.preventDefault();
+      first.focus();
     }
-    lastY.current = latest;
-  });
+  };
 
-  React.useEffect(() => {
-    if (!mobileOpen) return;
-    const close = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setMobileOpen(false);
-        navigation.current?.querySelector<HTMLButtonElement>(".nav-mobile-toggle")?.focus();
-      }
-    };
-    const outside = (e: PointerEvent) => {
-      if (!navigation.current?.contains(e.target as Node)) setMobileOpen(false);
-    };
-    document.addEventListener("keydown", close);
-    document.addEventListener("pointerdown", outside);
-    return () => {
-      document.removeEventListener("keydown", close);
-      document.removeEventListener("pointerdown", outside);
-    };
-  }, [mobileOpen]);
-
-  return <div className="floating-nav-wrap">
-    <motion.nav ref={navigation} aria-label="Navigation principale"
-      className={`floating-nav ${isExpanded ? "is-expanded" : "is-collapsed"}`}
-      initial={reduceMotion ? false : { y: -80, opacity: 0 }}
-      animate={{ y: 0, opacity: 1, width: isExpanded ? "min(760px, calc(100vw - 32px))" : "48px" }}
-      transition={reduceMotion ? { duration: 0 } : { type: "spring", damping: 24, stiffness: 260 }}>
-      <div className="nav-expanded-content" inert={!isExpanded} aria-hidden={!isExpanded}>
-        <a href="#accueil" className="nav-brand" aria-label="Maître Badirou — Accueil">
-          <img src="/assets/img/moradeke-badirou-logo.png" alt="" width="28" height="28" />
+  return (
+    <header
+      className={`site-header ${scrolled ? "is-scrolled" : ""} ${open ? "is-open" : ""}`}
+      onKeyDown={trapFocus}
+    >
+      <div className="site-header-inner">
+        <a href="#accueil" className="site-logo" aria-label="Maître Moradéké Badirou — Accueil">
+          <span className="site-logo-letters">MB</span>
+          <span className="site-logo-dot" aria-hidden="true" />
         </a>
-        <div className="nav-desktop-links">{NAV_ITEMS.map(item => <a key={item.id} href={item.href} aria-current={activeSection === item.id ? "location" : undefined}>{item.name}</a>)}</div>
-        <Link className="nav-diagnostic" to="/diagnostic">Diagnostic gratuit <span aria-hidden="true">↗</span></Link>
-        <button className="nav-mobile-toggle" type="button" aria-label={mobileOpen ? "Fermer le menu" : "Ouvrir le menu"} aria-expanded={mobileOpen} aria-controls="mobile-navigation" onClick={() => setMobileOpen(open => !open)}>{mobileOpen ? <X size={20} /> : <Menu size={20} />}</button>
+
+        <nav aria-label="Navigation principale" className="site-nav">
+          <ul className="site-nav-links">
+            {NAV_ITEMS.map((item) => {
+              const isActive = Boolean(activeSection && item.matches.includes(activeSection));
+              return (
+                <li key={item.id}>
+                  <a
+                    href={item.href}
+                    className={`site-nav-link ${isActive ? "is-active" : ""}`}
+                    aria-current={isActive ? "location" : undefined}
+                  >
+                    {isActive && (
+                      <motion.span
+                        layoutId={reduceMotion ? undefined : "site-nav-active"}
+                        className="site-nav-active-bg"
+                        aria-hidden="true"
+                        transition={
+                          reduceMotion
+                            ? { duration: 0 }
+                            : { type: "spring", stiffness: 380, damping: 32 }
+                        }
+                      />
+                    )}
+                    <span className="site-nav-label">{item.label}</span>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+          <a href="#contact" className="site-nav-rdv">
+            Rendez-vous
+          </a>
+        </nav>
+
+        <div className="site-mobile-actions">
+          <a href="#sejour-oqtf" className="site-urgent">
+            Urgence OQTF
+          </a>
+          <button
+            ref={burgerRef}
+            type="button"
+            className="site-burger"
+            aria-expanded={open}
+            aria-controls={open ? "site-menu" : undefined}
+            aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
+            onClick={() => setOpen((value) => !value)}
+          >
+            <span className="site-burger-bars" aria-hidden="true" />
+          </button>
+        </div>
       </div>
-      {!isExpanded && <button className="nav-reopen" type="button" aria-label="Ouvrir la navigation" aria-expanded="false" onClick={() => { setExpanded(true); setMobileOpen(window.matchMedia("(max-width: 700px)").matches); }}><Menu size={20} /></button>}
-      {isExpanded && mobileOpen && <div className="nav-mobile-links" id="mobile-navigation">{NAV_ITEMS.map(item => <a key={item.id} href={item.href} onClick={() => setMobileOpen(false)}>{item.name}<span aria-hidden="true">↗</span></a>)}</div>}
-    </motion.nav>
-  </div>;
+
+      <AnimatePresence>
+        {open && (
+          <>
+            <motion.div
+              className="site-menu-backdrop"
+              aria-hidden="true"
+              onClick={() => closeMenu(false)}
+              initial={reduceMotion ? false : { opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: reduceMotion ? 0 : 0.18 }}
+            />
+            <motion.div
+              id="site-menu"
+              ref={menuRef}
+              className="site-menu"
+              initial={reduceMotion ? false : { opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: reduceMotion ? 0 : 0.2 }}
+            >
+              <nav aria-label="Menu mobile">
+                <ul>
+                  {NAV_ITEMS.map((item) => (
+                    <li key={item.id}>
+                      <a href={item.href} className="site-menu-link" onClick={() => closeMenu(false)}>
+                        {item.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+              <a href="#contact" className="site-menu-rdv" onClick={() => closeMenu(false)}>
+                Rendez-vous
+              </a>
+              <a href="tel:0671429695" className="site-menu-tel">
+                Appeler · 06 71 42 96 95
+              </a>
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
+    </header>
+  );
 }

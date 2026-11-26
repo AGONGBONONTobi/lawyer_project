@@ -1,62 +1,70 @@
-import Reveal from "./Reveal";
 import { Link } from "react-router-dom";
+import { motion, useReducedMotion } from "motion/react";
+
+const HERO_EASE = [0.22, 1, 0.36, 1];
 
 export default function Hero({ sectionRef }) {
+  const reduceMotion = useReducedMotion();
+
   return (
-    <section className="hero" id="accueil" ref={sectionRef}>
-      <div className="container hero-grid">
+    <section className="mbh-hero" id="accueil" ref={sectionRef} aria-label="Accueil">
+      <motion.div
+        className="mbh-card"
+        initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={reduceMotion ? { duration: 0 } : { duration: 0.55, ease: HERO_EASE }}
+      >
+        <div className="mbh-media">
+          <picture>
+          <source
+            type="image/webp"
+            srcSet="/assets/img/hero-parc-dor-2k-1600.webp 1600w, /assets/img/hero-parc-dor-2k-2400.webp 2400w"
+            sizes="100vw"
+          />
+          <img
+            src="/assets/img/hero-parc-dor-2k.jpg"
+            alt="Parisiens de toutes origines, familles et amis riant et marchant ensemble dans un parc parisien au soleil doré"
+            className="mbh-photo"
+            width="2752"
+            height="1536"
+            fetchPriority="high"
+            loading="eager"
+          />
+          </picture>
 
-        {/* ── Colonne gauche : texte ───────────────────────────── */}
-        <div className="hero-text">
-          <Reveal as="p" className="eyebrow">
-            Maître Moradéké Badirou · Barreau de Paris
-          </Reveal>
-
-          <Reveal as="h1" className="hero-title" delay="1">
-            Devenez français.<br /><em>Ou vérifiez si vous l’êtes déjà.</em>
-          </Reveal>
-
-          {/* Domaines — style liste verticale façon fashion hero */}
-          <Reveal as="p" className="hero-specialty" delay="2">
-            Avocate en droit des étrangers et de la nationalité
-          </Reveal>
-
-          {/* Description + CTA en bas */}
-          <Reveal as="div" className="hero-bottom" delay="3">
-            <p className="hero-lead">
-              Naturalisation, liens familiaux, nationalité à faire reconnaître.
-              Identifions la voie adaptée à votre histoire, avant de constituer votre dossier.
-            </p>
-            <div className="hero-actions">
-              <Link className="btn btn-primary" to="/diagnostic">
-                Faire mon diagnostic gratuit <span aria-hidden="true">↗</span>
-              </Link>
-              <a className="btn btn-outline" href="#contact">
-                Réserver un Bilan nationalité
-              </a>
-            </div>
-            <p className="hero-note">12 questions · Environ 3 minutes · Sans engagement</p>
-          </Reveal>
+          {/* Dégradé bas Forêt uniquement : aucun voile sur les visages */}
+          <div className="mbh-gradient" aria-hidden="true" />
         </div>
 
-        {/* ── Colonne droite : portrait ─────────────────────────── */}
-        <Reveal as="figure" delay="2" className="hero-photo">
-          <div className="hero-photo-frame">
-            <img
-              src="/assets/img/moradeke-badirou-portrait.jpg"
-              alt="Portrait de Maître Moradéké Badirou"
-              width="640"
-              height="853"
-              fetchPriority="high"
-            />
-            <span className="hero-photo-accent" aria-hidden="true" />
-          </div>
-          <figcaption>
-            Moradéké Badirou — Paris, 17<sup>e</sup>
-          </figcaption>
-        </Reveal>
+        <div className="mbh-content">
+          <p className="mbh-kicker">Maître Moradéké Badirou · Avocate en droit de la nationalité française et du séjour</p>
+          <h1 className="mbh-title">
+            Devenez français&nbsp;–<br className="mbh-br" /> ou vérifiez si vous l’êtes déjà.
+          </h1>
+          <p className="mbh-sub">Nationalité · Titres de séjour · Recours OQTF</p>
 
-      </div>
+          <div className="mbh-ctas">
+            <a className="mbh-cta mbh-cta-urgent" href="tel:0671429695">
+              OQTF reçue ? Appelez maintenant
+            </a>
+            <a className="mbh-cta mbh-cta-bilan" href="#contact">
+              Bilan 1h · 150 € TTC
+            </a>
+          </div>
+        </div>
+
+        {/* Coin bas-droit découpé : pastille Soleil vers le diagnostic gratuit */}
+        <div className="mbh-notch">
+          <Link className="mbh-diag" to="/diagnostic">
+            <span className="mbh-diag-label">Diagnostic gratuit</span>
+            <span className="mbh-diag-orb" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </span>
+          </Link>
+        </div>
+      </motion.div>
     </section>
   );
 }

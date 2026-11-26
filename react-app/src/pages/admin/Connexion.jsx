@@ -20,7 +20,12 @@ export default function Connexion() {
   const [envoi, setEnvoi] = useState(false);
 
   if (chargement) return null;
-  if (session) return <Navigate to={location.state?.from || "/admin/domaines"} replace />;
+  const rawFrom = location.state?.from;
+  const safeFrom =
+    typeof rawFrom === "string" && rawFrom.startsWith("/admin/") && !rawFrom.startsWith("//")
+      ? rawFrom
+      : "/admin/domaines";
+  if (session) return <Navigate to={safeFrom} replace />;
 
   async function soumettre(e) {
     e.preventDefault();
@@ -30,11 +35,7 @@ export default function Connexion() {
     const { error } = await supabase.auth.signInWithPassword({ email, password: motDePasse });
 
     if (error) {
-      setErreur(
-        error.message === "Invalid login credentials"
-          ? "Adresse e-mail ou mot de passe incorrect."
-          : error.message
-      );
+      setErreur("Adresse e-mail ou mot de passe incorrect.");
       setEnvoi(false);
     }
     // En cas de succès, `onAuthStateChange` met la session à jour et la

@@ -1,71 +1,96 @@
-/* Palette du cabinet : blanc, gris anthracite et bleu électrique. */
+/* Genre 01 — Cinéma-Vérité & Reportage Magnum à Paris (DESIGN.md v8) */
 :root {
-  /* Primitives — Gris anthracite, Blanc & Bleu électrique */
-  --slate-50: #ffffff;
-  --slate-100: #f4f6f8;    /* Blanc perle / gris très léger */
-  --slate-200: #e8ecf0;    /* Gris anthracite très clair */
-  --slate-300: #0052ff;    /* Bleu électrique principal (5.24:1 sur blanc) */
-  --slate-400: #003ecb;    /* Bleu électrique soutenu au survol (7.7:1 sur blanc) */
-  --blue-600: #2970ff;
-  --blue-700: #0052ff;
-  --blue-800: #16181d;     /* Gris anthracite profond */
-  --navy-ink: #16181d;     /* Gris anthracite (17.5:1 sur blanc) */
-  --slate-muted: #4c535d;  /* Gris acier / anthracite secondaire (7.7:1 sur blanc) */
+  /* ── Tokens canoniques DESIGN.md ──────────────────────────────────────────── */
+  --paper: #F7F5F0;              /* fond de page continu (papier journal satiné) */
+  --paper-2: #EFECE4;            /* marges, encadrés, colophon, pied de page */
+  --card: #FFFFFF;               /* agenda, diagnostic, dépêche OQTF, tableau honoraires */
+  --ink: #141413;                /* titres, texte, filets (16,4:1 sur --paper) */
+  --ink-2: #55524C;              /* légendes 35mm, articles du Code civil (6,8:1) */
+  --vermillion: #B8291E;         /* CTA, délais OQTF, crayon gras (5,4:1 sur --card) */
+  --vermillion-hover: #961F16;   /* survol / appui */
+  --vermillion-wash: #FDF2F0;    /* pied de dépêche OQTF, créneau actif */
+  --rule: 1px solid #141413;     /* filet presse */
+  --rule-soft: 1px solid #C8C3B8;/* filets internes */
 
-  /* Accents secondaires harmonisés en bleu électrique doux */
-  --patina-pale: #eef3ff;
-  --patina-ink: #0042cc;   /* Bleu électrique foncé pour lisibilité (7.6:1 sur #eef3ff) */
+  /* ── Rayons stricts (0px cadres/photos, 2px boutons/champs/agenda) ───────── */
+  --radius-frame: 0px;
+  --radius-ui: 2px;
+  --radius-xs: 2px;
+  --radius-sm: 2px;
+  --radius-md: 0px;
+  --radius-pill: 2px;
 
-  /* Sémantique fonctionnelle (contrastes validés WCAG AA / RGAA >= 4.5:1) */
-  --error-ink: #b3261e;
-  --error-bg: #fdeeed;
-  --error-border: #f0a39e;
-  --success-ink: #136c45;
-  --success-bg: #e6f4ea;
-  --success-border: #a8dab5;
+  /* ── Sémantique fonctionnelle (contrastes WCAG AA/AAA) ────────────────────── */
+  --muted-disabled: #6E6A63;     /* jours indisponibles sur blanc (5,3:1) */
+  --error-ink: #B8291E;
+  --error-bg: #FDF2F0;
+  --error-border: #D98A82;
+  --success-ink: #136C45;
+  --success-bg: #E6F4EA;
+  --success-border: #A8DAB5;
 
-  /* Usages */
-  --text: var(--navy-ink);
-  --parchment: var(--slate-50);
-  --parchment-warm: var(--slate-100);
-  --parchment-deep: var(--slate-200);
-  --ribbon: var(--slate-300);
-  --ribbon-dark: var(--slate-400);
-  --on-ribbon: #ffffff;
-  --ribbon-on-dark: #609bff; /* Bleu électrique lumineux sur anthracite sombre (6.5:1) */
-  --accent-ink: var(--blue-700);
-  --accent-rgb: 0 82 255;
-  --muted-ink: var(--slate-muted);
-  --line: #d4d8de;
-  --field-line: #626b75;
-  --ink-fixed: #16181d;
-  --paper-fixed: #ffffff;
-  --background: var(--parchment);
-  --foreground: var(--text);
-  --card: var(--parchment);
-  --card-foreground: var(--text);
-  --primary: var(--ribbon);
-  --primary-foreground: var(--on-ribbon);
-  --secondary: var(--slate-200);
-  --secondary-foreground: var(--text);
-  --muted: var(--slate-100);
-  --muted-foreground: var(--muted-ink);
-  --accent: var(--slate-200);
-  --accent-foreground: var(--text);
-  --border: var(--line);
-  --ring: var(--accent-ink);
+  /* ── Typographie ──────────────────────────────────────────────────────────── */
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 
-  /* Compatibilité des anciens composants */
-  --gold: var(--accent-ink);
-  --gold-light: var(--slate-200);
-  --gold-ink: var(--accent-ink);
-  --gold-pale: rgb(var(--accent-rgb) / .06);
-  --gold-border: rgb(var(--accent-rgb) / .24);
+  /* ── Alias de compatibilité (pages /diagnostic, /nationalite, /legal, /admin) */
+  --slate-50: var(--card);
+  --slate-100: var(--paper-2);
+  --slate-200: #E5E0D5;
+  --slate-300: var(--vermillion);
+  --slate-400: var(--vermillion-hover);
+  --blue-600: var(--vermillion);
+  --blue-700: var(--vermillion);
+  --blue-800: var(--ink);
+  --navy-ink: var(--ink);
+  --slate-muted: var(--ink-2);
+  --muted-on-dark: var(--ink-2);
+  --line-on-dark: #C8C3B8;
 
-  /* Panneau posé sur la photographie. */
-  --panel-bg: rgb(255 255 255 / .96);
-  --panel-border: rgb(212 216 222 / .85);
-  --button-bg: var(--ribbon);
-  --button-fg: var(--on-ribbon);
-  --button-bg-hover: var(--ribbon-dark);
+  --patina-pale: var(--vermillion-wash);
+  --patina-ink: var(--vermillion);
+
+  --text: var(--ink);
+  --parchment: var(--paper);
+  --parchment-warm: var(--paper-2);
+  --parchment-deep: var(--paper-2);
+  --ribbon: var(--vermillion);
+  --ribbon-dark: var(--vermillion-hover);
+  --on-ribbon: #FFFFFF;
+  --ribbon-on-dark: var(--vermillion);
+  --accent-ink: var(--vermillion);
+  --accent-rgb: 184 41 30;
+  --muted-ink: var(--ink-2);
+  --line: #C8C3B8;
+  --line-ink: #141413;
+  --field-line: #141413;
+  --ink-fixed: #141413;
+  --paper-fixed: #F7F5F0;
+
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card-foreground: var(--ink);
+  --primary: var(--vermillion);
+  --primary-foreground: #FFFFFF;
+  --secondary: var(--paper-2);
+  --secondary-foreground: var(--ink);
+  --muted: var(--paper-2);
+  --muted-foreground: var(--ink-2);
+  --accent: var(--paper-2);
+  --accent-foreground: var(--ink);
+  --border: #C8C3B8;
+  --ring: var(--vermillion);
+
+  --gold: var(--vermillion);
+  --gold-light: var(--paper-2);
+  --gold-ink: var(--vermillion);
+  --gold-pale: var(--vermillion-wash);
+  --gold-border: #C8C3B8;
+
+  --panel-bg: var(--card);
+  --panel-border: var(--ink);
+  --button-bg: var(--vermillion);
+  --button-fg: #FFFFFF;
+  --button-bg-hover: var(--vermillion-hover);
 }

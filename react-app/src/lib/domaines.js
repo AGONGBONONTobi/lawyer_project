@@ -34,7 +34,7 @@ export const DOMAINES_PAR_DEFAUT = [
       "Garde des enfants et pension alimentaire",
       "Protection face aux violences conjugales",
     ],
-    img: "/assets/img/droit-famille.jpg",
+    img: "/assets/img/droit-famille-paris-2k.jpg",
   },
   {
     slug: "droit-etrangers",

@@ -1,72 +1,78 @@
-import Reveal from "./Reveal";
+import { motion, useReducedMotion } from "motion/react";
+
+const SMOOTH_EASE = [0.22, 1, 0.36, 1];
+
+const CABINET_BADGES = [
+  { label: "Barreau de Paris", sub: "CAPA 2022 · Serment février 2024" },
+  { label: "EMLYON & M2 Cergy", sub: "Juriste Manager International · Droit européen" },
+  { label: "FR · EN · IT", sub: "Consultations en 3 langues" },
+  { label: "2 Rue Mariotte, Paris 17e", sub: "Au cabinet ou en visioconférence" },
+];
 
 export default function Presentation({ sectionRef }) {
+  const reduceMotion = useReducedMotion();
+
   return (
-    <section className="section" id="presentation" ref={sectionRef}>
-      <div className="container">
-        <Reveal as="div" className="section-head">
-          <p className="eyebrow">Le cabinet · Paris 17ᵉ</p>
-          <h2>Votre histoire, une stratégie à construire ensemble.</h2>
-        </Reveal>
+    <section className="kuem-section" id="presentation" ref={sectionRef}>
+      <div className="kuem-hero-shell">
+        <div className="kuem-cabinet-card">
+          <motion.figure
+            className="kuem-cabinet-photo"
+            initial={reduceMotion ? false : { opacity: 0, scale: 0.96 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.55, ease: SMOOTH_EASE }}
+          >
+            <img
+              src="/assets/img/moradeke-badirou-portrait.jpg"
+              alt="Portrait de Maître Moradéké Badirou, avocate au Barreau de Paris"
+              width="640"
+              height="853"
+              loading="lazy"
+            />
+          </motion.figure>
 
-        <div className="presentation-grid">
-          <Reveal as="div" className="presentation-text">
-            <blockquote className="pull-quote">
-              <p>« Défendre avec rigueur, conseiller avec clarté et agir avec détermination. »</p>
-            </blockquote>
-
-            <p className="lede">
-              Maître Badirou est titulaire d'un Master&nbsp;2 en Droit des Relations Internationales et Européennes à
-              l'Université de Cergy-Pontoise et d'un Mastère Spécialisé Juriste Manager International à l'EMLYON
-              Business School.
+          <motion.div
+            className="kuem-cabinet-body"
+            initial={reduceMotion ? false : { opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.5, delay: 0.08, ease: SMOOTH_EASE }}
+          >
+            <span className="kuem-eyebrow">04 · LE CABINET · MAÎTRE MORADÉKÉ BADIROU</span>
+            <h2 className="kuem-title">
+              Défendre avec rigueur, conseiller avec clarté.
+            </h2>
+            <p className="kuem-cabinet-lead">
+              Chaque dossier est suivi personnellement par Maître Moradéké Badirou, du premier
+              bilan jusqu’à la décision.
             </p>
 
-            <p>
-              Après plusieurs expériences auprès des directions juridiques de grandes entreprises, elle prête
-              serment au barreau de Paris en février 2024 et intègre un cabinet dans lequel elle conseille des
-              sociétés pharmaceutiques.
-            </p>
+            <div className="kuem-cabinet-pills">
+              {CABINET_BADGES.map((b, i) => (
+                <motion.div
+                  key={b.label}
+                  className="kuem-cabinet-pill"
+                  initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.38, delay: 0.1 + i * 0.05, ease: SMOOTH_EASE }}
+                >
+                  <strong>{b.label}</strong>
+                  <span>{b.sub}</span>
+                </motion.div>
+              ))}
+            </div>
 
-            <p>
-              Forte d'un parcours à la fois en entreprise, en cabinet et dans le secteur associatif, elle a
-              développé une capacité d'adaptation, une vision stratégique et un sens de l'écoute qui guident
-              aujourd'hui sa pratique d'avocate.
-            </p>
-
-            <p>
-              Elle accompagne les personnes qui souhaitent devenir françaises ou faire reconnaître
-              leur nationalité. Chaque dossier est suivi personnellement, avec une information
-              régulière sur les démarches et les décisions à prendre. Les rendez-vous sont possibles
-              en français, en anglais et en italien.
-            </p>
-          </Reveal>
-
-          <Reveal as="aside" className="fiche">
-            <p className="fiche-label">Formation</p>
-            {/* Du plus récent au plus ancien. Seul le CAPA est daté : si les
-                années des deux diplômes sont fournies, vérifier que l'ordre
-                ci-dessous correspond bien à la chronologie réelle. */}
-            <ul className="fiche-list">
-              <li>
-                <span>CAPA — Certificat d'aptitude à la profession d'avocat</span>
-                <small>2022</small>
-              </li>
-              <li>
-                <span>Mastère Spécialisé Juriste Manager International</span>
-                <small>EMLYON Business School</small>
-              </li>
-              <li>
-                <span>Master 2 Droit des Relations Internationales et Européennes</span>
-                <small>Université de Cergy-Pontoise</small>
-              </li>
-            </ul>
-            <p className="fiche-label">Langues</p>
-            <ul className="tag-row">
-              <li>Français</li>
-              <li>English</li>
-              <li>Italiano</li>
-            </ul>
-          </Reveal>
+            <div className="kuem-cabinet-actions">
+              <a href="#contact" className="kuem-cta-pill is-sun">
+                Réserver mon Bilan · 150 € TTC
+              </a>
+              <a href="tel:0671429695" className="kuem-cta-pill is-soft">
+                06 71 42 96 95
+              </a>
+            </div>
+          </motion.div>
         </div>
       </div>
     </section>
