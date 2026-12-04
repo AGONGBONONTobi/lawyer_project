@@ -82,43 +82,54 @@ export function AnimatedNavFramer({ activeSection }: AnimatedNavProps) {
 
   return (
     <header
-      className={`mpe-header mpe-header-polene ${scrolled ? "is-scrolled" : ""} ${open ? "is-open" : ""}`}
+      className={`mpe-header imk-header ${scrolled ? "is-scrolled" : ""} ${open ? "is-open" : ""}`}
       onKeyDown={trapFocus}
     >
-      <div className="mpe-header-inner">
-        <a href="#accueil" className="mpe-brand-polene" aria-label="Maître Moradéké Badirou — Accueil">
-          Moradéké Badirou
-        </a>
+      <div className="imk-header-inner">
+        <div className="imk-header-left">
+          <a href="#accueil" className="imk-brand" aria-label="Maître Moradéké Badirou — Accueil">
+            <strong>badirou<span className="imk-brand-dot">.</span></strong>
+            <span>Avocate · Barreau de Paris</span>
+          </a>
 
-        <nav aria-label="Navigation principale" className="mpe-nav">
-          <ul className="mpe-nav-links">
-            {NAV_ITEMS.map((item) => {
-              const isActive = Boolean(activeSection && item.matches.includes(activeSection));
-              return (
-                <li key={item.id}>
-                  <a
-                    href={item.href}
-                    className={`mpe-nav-link ${isActive ? "is-active" : ""}`}
-                    aria-current={isActive ? "location" : undefined}
-                  >
-                    {item.label}
-                    {isActive && (
-                      <motion.span
-                        layoutId="mpe-nav-underline"
-                        className="mpe-nav-underline"
-                        transition={SPRING_PILL}
-                        aria-hidden="true"
-                      />
-                    )}
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
-          <a href="#contact" className="mpe-nav-cta-polene">
+          <nav aria-label="Navigation principale" className="mpe-nav">
+            <ul className="mpe-nav-links">
+              {NAV_ITEMS.map((item) => {
+                const isActive = Boolean(activeSection && item.matches.includes(activeSection));
+                return (
+                  <li key={item.id}>
+                    <a
+                      href={item.href}
+                      className={`mpe-nav-link ${isActive ? "is-active" : ""}`}
+                      aria-current={isActive ? "location" : undefined}
+                    >
+                      {item.label}
+                      {isActive && (
+                        <motion.span
+                          layoutId="mpe-nav-underline"
+                          className="mpe-nav-underline"
+                          transition={SPRING_PILL}
+                          aria-hidden="true"
+                        />
+                      )}
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+        </div>
+
+        <div className="imk-header-right">
+          <span className="imk-langs" aria-label="Langues parlées">FR · EN · IT</span>
+          <a href="tel:0671429695" className="imk-header-tel">
+            <span className="imk-gold-dot" aria-hidden="true" />
+            06 71 42 96 95
+          </a>
+          <a href="#contact" className="imk-header-cta">
             Prendre rendez-vous
           </a>
-        </nav>
+        </div>
 
         <div className="mpe-mobile-actions">
           <a href="#sejour-oqtf" className="mpe-mobile-oqtf">

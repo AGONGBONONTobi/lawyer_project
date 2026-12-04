@@ -1,11 +1,14 @@
 import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
+import { ArrowDown, ArrowRight } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { MOTION_EASE } from "../lib/motion";
 import { HairlineDraw, Magnetic, TextMaskReveal } from "./motion/MotionPrimitives";
 
 /**
- * Hero — Direction B « Polène Paris × Norm Architects » (Soft Minimalism).
+ * Hero — Proposition 2 (inspirée de imk.ca, Awwwards 2026) :
+ * Grande photo plein écran du salon parisien 17e baigné de lumière naturelle,
+ * composition ancrée en bas (intro 3 lignes à gauche + titre monumental moderne à droite + point or),
+ * suivie d'un ruban Crème calme vers les 3 points d'entrée du cabinet.
  */
 export default function Hero({ sectionRef }) {
   const reduceMotion = Boolean(useReducedMotion());
@@ -14,58 +17,64 @@ export default function Hero({ sectionRef }) {
     reduceMotion
       ? {}
       : {
-          initial: { opacity: 0, y: 14 },
+          initial: { opacity: 0, y: 16 },
           animate: { opacity: 1, y: 0 },
-          transition: { duration: 0.6, delay, ease: MOTION_EASE },
+          transition: { duration: 0.62, delay, ease: MOTION_EASE },
         };
 
   return (
-    <section className="mpe-hero-polene" id="accueil" ref={sectionRef} aria-label="Accueil">
-      <div className="mpe-hero-polene-inner">
-        <div className="mpe-hero-polene-copy">
-          <motion.p className="mpe-hero-polene-kicker" {...fadeUp(0.05)}>
-            AVOCATE AU BARREAU DE PARIS · 17E
-          </motion.p>
+    <section className="imk-hero-wrap" id="accueil" ref={sectionRef} aria-label="Accueil">
+      <div className="imk-hero-stage">
+        <div className="imk-hero-inner">
+          <div className="imk-hero-bottom">
+            <motion.div className="imk-hero-left" {...fadeUp(0.18)}>
+              <p className="imk-hero-intro">
+                Maître Moradéké Badirou, avocate au Barreau de Paris. Nationalité française, titres
+                de séjour et défense OQTF — suivi personnel de A à Z.
+              </p>
+              <HairlineDraw className="imk-hero-left-rule" delay={0.34} immediate />
+              <div className="imk-hero-micro-actions">
+                <Magnetic strength={0.14}>
+                  <a href="#contact" className="imk-hero-btn">
+                    Bilan 1h · 150 € TTC
+                  </a>
+                </Magnetic>
+                <Link to="/diagnostic" className="imk-hero-diag">
+                  Diagnostic gratuit (3 min) <ArrowRight size={13} aria-hidden="true" />
+                </Link>
+              </div>
+            </motion.div>
 
-          <TextMaskReveal as="h1" className="mpe-hero-polene-title" delay={0.12} immediate>
-            Devenez français, ou vérifiez si vous l’êtes déjà.
-          </TextMaskReveal>
+            <div className="imk-hero-headline-col">
+              <TextMaskReveal as="h1" className="imk-hero-title" delay={0.08} immediate>
+                Devenez français, ou vérifiez si vous l’êtes déjà
+                <span className="imk-hero-dot">.</span>
+              </TextMaskReveal>
+            </div>
 
-          <motion.p className="mpe-hero-polene-lead" {...fadeUp(0.24)}>
-            Nationalité française, titres de séjour et recours OQTF. Maître Moradéké Badirou vous
-            écoute, constitue votre dossier et vous suit personnellement jusqu’à la décision, à
-            Paris 17e ou en visioconférence.
-          </motion.p>
-
-          <motion.div className="mpe-hero-polene-actions" {...fadeUp(0.34)}>
-            <Magnetic strength={0.14}>
-              <a className="mpe-btn-polene-primary" href="#contact">
-                Réserver mon Bilan · 150 € TTC
-              </a>
-            </Magnetic>
-            <a className="mpe-link-polene-line" href="tel:0671429695">
-              Urgence OQTF · 06 71 42 96 95
-            </a>
-            <Link className="mpe-link-polene-gold" to="/diagnostic">
-              <span>Diagnostic gratuit (3 min)</span>
-              <ArrowRight size={14} aria-hidden="true" />
-            </Link>
-          </motion.div>
+            <motion.a
+              href="#accompagnement"
+              className="imk-scroll-cue"
+              aria-label="Découvrir l’accompagnement du cabinet"
+              {...fadeUp(0.38)}
+            >
+              <ArrowDown size={18} strokeWidth={1.5} aria-hidden="true" />
+            </motion.a>
+          </div>
         </div>
+      </div>
 
-        <div className="mpe-hero-polene-foot-wrap">
-          <HairlineDraw className="mpe-hero-polene-rule" delay={0.4} immediate />
-          <nav className="mpe-hero-polene-foot" aria-label="Repères du cabinet">
-            <motion.a href="#accompagnement" {...fadeUp(0.42)}>
-              ACCOMPAGNEMENT DE A À Z
-            </motion.a>
-            <motion.a href="#nationalite" {...fadeUp(0.48)}>
-              8 VOIES DU CODE CIVIL &amp; RÉFORME 2026
-            </motion.a>
-            <motion.a href="#sejour-oqtf" {...fadeUp(0.54)}>
-              PARIS 17E &amp; VISIOCONFÉRENCE · FR · EN · IT
-            </motion.a>
-          </nav>
+      {/* Bandeau d'ancrage calme façon IMK.ca sur Crème #FDFAF5 */}
+      <div className="imk-intro-strip">
+        <div className="imk-intro-strip-inner">
+          <p className="imk-intro-strip-text">
+            Un cabinet indépendant à Paris 17e, consacré à la nationalité française, aux titres de
+            séjour et aux recours OQTF. Chaque dossier est traité directement par Maître Moradéké
+            Badirou, au cabinet ou en visioconférence.
+          </p>
+          <a href="#accompagnement" className="imk-underline-link">
+            Découvrir notre accompagnement
+          </a>
         </div>
       </div>
     </section>

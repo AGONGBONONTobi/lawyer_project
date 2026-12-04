@@ -204,13 +204,13 @@ export default function FAQ({ sectionRef }) {
   const regular = items.filter((i) => !i.urgent);
 
   return (
-    <section className="kuem-section faq2-section" id="faq" ref={sectionRef}>
+    <section className="imk-band faq2-section" id="faq" ref={sectionRef}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: FAQ_JSON_LD }} />
 
-      <div className="kuem-hero-shell faq2-shell">
+      <div className="imk-plate faq2-shell">
         <span id="faq-sejour" className="faq2-anchor" aria-hidden="true" />
         <div>
-          <span className="kuem-eyebrow">QUESTIONS FRÉQUENTES</span>
+          <span className="imk-eyebrow">QUESTIONS FRÉQUENTES</span>
           <h2 className="faq2-title">
             {n} question{n > 1 ? "s" : ""} {filter.title}
           </h2>
@@ -250,15 +250,12 @@ export default function FAQ({ sectionRef }) {
                 {...swapProps(reduceMotion)}
               >
                 {urgent && (
-                  <div className="faq2-item is-urgent">
-                    <span className="faq2-urgent-badge">
-                      <span className="faq2-urgent-dot" aria-hidden="true" />
-                      URGENCE
-                    </span>
-                    <h3 className="faq2-urgent-q">{urgent.question}</h3>
-                    <p className="faq2-urgent-a">{urgent.answer}</p>
-                    <a href="tel:0671429695" className="faq2-call">
-                      <Phone size={18} aria-hidden="true" /> Appeler le 06 71 42 96 95
+                  <div className="imk-faq-urgent">
+                    <span className="imk-eyebrow">URGENCE OQTF</span>
+                    <h3 className="imk-faq-urgent-q">{urgent.question}</h3>
+                    <p className="imk-faq-urgent-a">{urgent.answer}</p>
+                    <a href="tel:0671429695" className="imk-btn-ink">
+                      <Phone size={15} aria-hidden="true" /> Appeler le 06 71 42 96 95
                     </a>
                   </div>
                 )}

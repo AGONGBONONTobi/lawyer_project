@@ -5,6 +5,7 @@ import './index.css'
 import './tokens.css'
 import './direction.css'
 import './maison-editorial.css'
+import './imk-refonte.css'
 import App from './App.jsx'
 
 createRoot(document.getElementById('root')).render(
