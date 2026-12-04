@@ -2,8 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import * as AccordionPrimitive from "@radix-ui/react-accordion";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowUpRight, Phone, Plus } from "lucide-react";
-import { SPRING_PILL, revealProps, swapProps } from "../lib/motion";
-import { TextMaskReveal } from "./motion/MotionPrimitives";
+import { swapProps } from "../lib/motion";
 
 const CONFIRM = " Selon votre situation, le cabinet confirme au rendez-vous.";
 
@@ -210,12 +209,12 @@ export default function FAQ({ sectionRef }) {
 
       <div className="kuem-hero-shell faq2-shell">
         <span id="faq-sejour" className="faq2-anchor" aria-hidden="true" />
-        <motion.div {...revealProps(reduceMotion)}>
-          <span className="kuem-eyebrow">05 · QUESTIONS FRÉQUENTES</span>
-          <TextMaskReveal as="h2" className="faq2-title">
+        <div>
+          <span className="kuem-eyebrow">QUESTIONS FRÉQUENTES</span>
+          <h2 className="faq2-title">
             {n} question{n > 1 ? "s" : ""} {filter.title}
-          </TextMaskReveal>
-        </motion.div>
+          </h2>
+        </div>
 
         <div className="faq2-filters" role="group" aria-label="Filtrer les questions par thème">
           {FAQ_FILTERS.map((tab) => {
@@ -230,10 +229,10 @@ export default function FAQ({ sectionRef }) {
               >
                 {isSelected && (
                   <motion.span
-                    layoutId={reduceMotion ? undefined : "faq2-filter-active"}
-                    className="faq2-filter-active-bg"
+                    layoutId="faq-active-tab"
+                    className="mpe-21-tab-bg"
+                    transition={{ type: "spring", stiffness: 400, damping: 33, mass: 0.85 }}
                     aria-hidden="true"
-                    transition={reduceMotion ? { duration: 0 } : SPRING_PILL}
                   />
                 )}
                 <span className="faq2-filter-label">{tab.label}</span>
@@ -300,8 +299,8 @@ export default function FAQ({ sectionRef }) {
           <aside className="faq2-bilan" aria-label="Prendre rendez-vous">
             <div className="faq2-bilan-media">
               <img
-                src="/assets/img/cabinet-paris17-salon.jpg"
-                alt="Salon lumineux du cabinet de Maître Moradéké Badirou à Paris 17e"
+                src="/assets/img/hero-palais-justice.jpg"
+                alt="Colonnade en pierre du Palais de Justice de Paris"
                 width="1600"
                 height="1067"
                 loading="lazy"
@@ -314,8 +313,8 @@ export default function FAQ({ sectionRef }) {
               <span className="faq2-bilan-badge">Paris 17e · Visio · FR / EN / IT</span>
               <h3 className="faq2-bilan-title">Une situation particulière ?</h3>
               <p className="faq2-bilan-desc">
-                Analyse complète de votre parcours et devis écrit préalable — 100 % déduit du
-                forfait.
+                Nous faisons le point sur votre dossier pendant une heure, avec devis écrit
+                préalable. Le bilan est déduit du forfait si vous confiez la procédure au cabinet.
               </p>
               <a href="#contact" className="faq2-bilan-cta">
                 Bilan 150 € TTC <ArrowUpRight size={18} aria-hidden="true" />

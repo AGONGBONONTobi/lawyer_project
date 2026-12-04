@@ -2,8 +2,7 @@ import { useRef, useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import { CalendarDays, Clock, Mail, MapPin, MessageSquare, Phone, Send } from "lucide-react";
 import CalendlyEmbed from "./CalendlyEmbed";
-import { SPRING_PILL, revealProps, swapProps } from "../lib/motion";
-import { TextMaskReveal } from "./motion/MotionPrimitives";
+import { swapProps } from "../lib/motion";
 
 // ── Configuration EmailJS ─────────────────────────────────────────────────────
 // Identifiants EmailJS (avec valeurs par défaut pour fonctionner immédiatement en prod).
@@ -136,28 +135,26 @@ export default function Contact({ sectionRef }) {
   return (
     <section className="kuem-section" id="contact" ref={sectionRef}>
       <div className="kuem-hero-shell">
-        <motion.div className="kuem-section-head" {...revealProps(Boolean(reduceMotion))}>
+        <div className="kuem-section-head">
           <div>
-            <span className="kuem-eyebrow">06 · PRENDRE RENDEZ-VOUS</span>
-            <TextMaskReveal as="h2" className="kuem-title">
-              Réservez votre créneau en direct.
-            </TextMaskReveal>
+            <span className="kuem-eyebrow">RENDEZ-VOUS</span>
+            <h2 className="kuem-title">Réservez votre créneau en direct.</h2>
           </div>
 
           <span className="kuem-pill-badge is-outline">
             AGENDA EN LIGNE · 2 RUE MARIOTTE, 75017 PARIS &amp; VISIO
           </span>
-        </motion.div>
+        </div>
 
         <div className="kuem-contact-grid">
           <div className="kuem-contact-info">
             <div className="kuem-contact-pass-card">
               <div className="kuem-contact-pass-media">
                 <img
-                  src="/assets/img/moradeke-badirou-portrait.jpg"
-                  alt="Portrait de Maître Moradéké Badirou, avocate au Barreau de Paris"
-                  width="900"
-                  height="1200"
+                  src="/assets/img/cabinet-paris17-salon.jpg"
+                  alt="Salon lumineux du cabinet de Maître Moradéké Badirou, 2 rue Mariotte à Paris 17e"
+                  width="1600"
+                  height="1067"
                   loading="lazy"
                 />
               </div>
@@ -166,7 +163,7 @@ export default function Contact({ sectionRef }) {
                   <span>BILAN NATIONALITÉ (1H)</span>
                   <strong>150 € TTC</strong>
                 </div>
-                <p>Intégralement déduit du forfait si vous confiez le dossier au cabinet.</p>
+                <p>Déduit du forfait si vous confiez le dossier au cabinet.</p>
               </div>
             </div>
 
@@ -221,11 +218,11 @@ export default function Contact({ sectionRef }) {
 
           <div className="kuem-contact-agenda-card">
             <div className="kuem-agenda-ribbon">
-              <span>PASSEPORT DE RENDEZ-VOUS</span>
+              <span>PRENDRE RENDEZ-VOUS</span>
               <span>CABINET PARIS 17E OU VISIO</span>
             </div>
 
-            {/* Switcher à 2 onglets animés (layoutId) */}
+            {/* Switcher plat à 2 onglets soulignés (21st.dev layoutId) */}
             <div
               className="kuem-contact-tabs"
               role="tablist"
@@ -249,18 +246,18 @@ export default function Contact({ sectionRef }) {
                     onKeyDown={(e) => handleTabKeyDown(idx, e)}
                     className={`kuem-contact-tab ${isSelected ? "is-selected" : ""}`}
                   >
-                    {isSelected && (
-                      <motion.span
-                        layoutId={reduceMotion ? undefined : "kuem-contact-tab-bg"}
-                        className="kuem-contact-tab-bg"
-                        aria-hidden="true"
-                        transition={reduceMotion ? { duration: 0 } : SPRING_PILL}
-                      />
-                    )}
                     <span className="kuem-contact-tab-label">
                       <TabIcon size={15} aria-hidden="true" />
                       {tab.label}
                     </span>
+                    {isSelected && (
+                      <motion.span
+                        layoutId="contact-active-tab"
+                        className="mpe-oqtf-bar"
+                        transition={{ type: "spring", stiffness: 400, damping: 33, mass: 0.85 }}
+                        aria-hidden="true"
+                      />
+                    )}
                   </button>
                 );
               })}

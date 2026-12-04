@@ -75,19 +75,19 @@ export function CurtainReveal({ children, className = "", delay = 0 }) {
     <motion.div
       ref={ref}
       className={`md-curtain ${className}`}
-      initial={{ clipPath: "inset(10% 0% 0% 0% round 24px)", opacity: 0.6 }}
+      initial={{ clipPath: "inset(10% 0% 0% 0%)", opacity: 0.65 }}
       animate={
         isInView
-          ? { clipPath: "inset(0% 0% 0% 0% round 24px)", opacity: 1 }
-          : { clipPath: "inset(10% 0% 0% 0% round 24px)", opacity: 0.6 }
+          ? { clipPath: "inset(0% 0% 0% 0%)", opacity: 1 }
+          : { clipPath: "inset(10% 0% 0% 0%)", opacity: 0.65 }
       }
       transition={{ duration: 0.78, delay, ease: MOTION_EASE }}
     >
       <motion.div
         className="md-curtain-inner"
-        initial={{ scale: 1.12 }}
-        animate={isInView ? { scale: 1 } : { scale: 1.12 }}
-        transition={{ duration: 0.98, delay, ease: MOTION_EASE }}
+        initial={{ scale: 1.07 }}
+        animate={isInView ? { scale: 1 } : { scale: 1.07 }}
+        transition={{ duration: 0.96, delay, ease: MOTION_EASE }}
       >
         {children}
       </motion.div>
@@ -96,10 +96,56 @@ export function CurtainReveal({ children, className = "", delay = 0 }) {
 }
 
 /**
- * 3. SpotlightCard (style React Bits / Aceternity SpotlightCard adapté DA Kümmerlein)
- * Halo lumineux doux qui suit le curseur en 60 fps (`useMotionValue`, 0 re-render React)
- * + micro-élévation Spring au survol.
- * `tone="dark"` -> halo Soleil doré subtil ; `tone="light"` -> halo Vert Forêt doux.
+ * 2b. HairlineDraw — Filet Or Champagne qui se trace de gauche à droite au scroll.
+ */
+export function HairlineDraw({ className = "", delay = 0.12, immediate = false }) {
+  const reduceMotion = Boolean(useReducedMotion());
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, amount: "some" });
+
+  if (reduceMotion) {
+    return <div className={className} aria-hidden="true" />;
+  }
+
+  const visible = immediate || isInView;
+  return (
+    <motion.div
+      ref={ref}
+      className={className}
+      aria-hidden="true"
+      initial={{ scaleX: 0 }}
+      animate={visible ? { scaleX: 1 } : { scaleX: 0 }}
+      style={{ transformOrigin: "left center" }}
+      transition={{ duration: 0.72, delay, ease: MOTION_EASE }}
+    />
+  );
+}
+
+/**
+ * 2c. ScrollGoldBar — Fil de lecture 2px Or Champagne en haut d'écran (GPU scaleX).
+ */
+export function ScrollGoldBar() {
+  const reduceMotion = Boolean(useReducedMotion());
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 220,
+    damping: 32,
+    restDelta: 0.001,
+  });
+
+  if (reduceMotion) return null;
+
+  return (
+    <motion.div
+      className="mpe-scroll-gold-bar"
+      aria-hidden="true"
+      style={{ scaleX }}
+    />
+  );
+}
+
+/**
+ * 3. SpotlightCard (Maison Parisienne — reflet champagne ultra-subtil 60 fps, 0 re-render)
  */
 export function SpotlightCard({
   children,
@@ -115,10 +161,10 @@ export function SpotlightCard({
 
   const glowColor =
     tone === "dark"
-      ? "rgba(244, 230, 118, 0.14)"
-      : "rgba(27, 49, 42, 0.065)";
+      ? "rgba(217, 197, 178, 0.14)"
+      : "rgba(184, 151, 90, 0.11)";
 
-  const background = useMotionTemplate`radial-gradient(360px circle at ${mouseX}px ${mouseY}px, ${glowColor}, transparent 72%)`;
+  const background = useMotionTemplate`radial-gradient(380px circle at ${mouseX}px ${mouseY}px, ${glowColor}, transparent 72%)`;
 
   function handleMouseMove(e) {
     if (reduceMotion) return;
@@ -139,10 +185,10 @@ export function SpotlightCard({
       className={`md-spotlight-card ${className}`}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      initial={reduceMotion ? false : { opacity: 0, y: 22 }}
+      initial={reduceMotion ? false : { opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={VIEWPORT_ONCE}
-      whileHover={reduceMotion ? undefined : { y: -4 }}
+      whileHover={reduceMotion ? undefined : { y: -2 }}
       transition={
         reduceMotion
           ? { duration: 0 }

@@ -14,20 +14,9 @@ import {
   ShieldCheck,
   Users,
 } from "lucide-react";
-import AccordionGallery from "./AccordionGallery";
 import { VOIES } from "../lib/nationalite";
-import {
-  MOTION_EASE as SMOOTH_EASE,
-  SPRING_PILL,
-  directionSwapProps,
-  revealProps,
-  useScrollParallax,
-} from "../lib/motion";
-import {
-  CurtainReveal,
-  ScrollScaleMonolith,
-  TextMaskReveal,
-} from "./motion/MotionPrimitives";
+import { SPRING_PILL, swapProps } from "../lib/motion";
+import { SpotlightCard, TextMaskReveal } from "./motion/MotionPrimitives";
 
 const VOIES_GALLERY_ASSETS = [
   {
@@ -52,10 +41,8 @@ const VOIES_GALLERY_ASSETS = [
   },
   {
     shortTab: "Frère ou sœur",
-    image: "",
-    // Aplat typographique en attendant une vraie photo « frère et sœur adultes ».
-    flat: true,
-    alt: "",
+    image: "/assets/img/chapitre-sejour-cafe-2k.jpg",
+    alt: "Un frère et une sœur adultes discutent avec le sourire devant un café parisien baigné de soleil.",
   },
   {
     shortTab: "Mariage",
@@ -64,10 +51,8 @@ const VOIES_GALLERY_ASSETS = [
   },
   {
     shortTab: "Enfant adopté",
-    image: "",
-    // Aplat typographique : génération « mère et fils sur un quai » reportée.
-    flat: true,
-    alt: "",
+    image: "/assets/img/droit-famille-paris-2k.jpg",
+    alt: "Une mère tient tendrement son enfant dans les bras dans un salon haussmannien lumineux.",
   },
   {
     shortTab: "Naturalisation",
@@ -182,30 +167,16 @@ function Gloss({ notes }) {
 
 export function NationalityPaths({ sectionRef }) {
   const reduceMotion = Boolean(useReducedMotion());
-  const [[activeIndex, dir], setActiveState] = useState([0, 1]);
+  const [activeIndex, setActiveIndex] = useState(0);
   const activeVoie = VOIES[activeIndex] || VOIES[0];
-
-  function selectVoie(next) {
-    setActiveState(([prev]) => [next, next >= prev ? 1 : -1]);
-  }
-
-  const galleryItems = VOIES.map((voie, i) => {
-    const asset = VOIES_GALLERY_ASSETS[i] || VOIES_GALLERY_ASSETS[0];
-    return {
-      image: asset.image,
-      label: `${String(i + 1).padStart(2, "0")} · ${asset.shortTab} — ${voie.article}`,
-      alt: asset.alt,
-      flat: asset.flat ? voie.article.replace(" C. civ.", "") : undefined,
-      link: `/nationalite#${voie.id}`,
-    };
-  });
+  const activeAsset = VOIES_GALLERY_ASSETS[activeIndex] || VOIES_GALLERY_ASSETS[0];
 
   return (
-    <section className="kuem-section" id="nationalite" ref={sectionRef}>
+    <section className="kuem-section mpe-section-cream" id="nationalite" ref={sectionRef}>
       <div className="kuem-hero-shell">
         <div className="kuem-section-head">
           <div>
-            <span className="kuem-eyebrow">02 · LES 8 VOIES DU CODE CIVIL</span>
+            <span className="kuem-eyebrow">LES 8 VOIES DU CODE CIVIL</span>
             <TextMaskReveal as="h2" className="kuem-title">
               Trouvez votre porte d’entrée.
             </TextMaskReveal>
@@ -217,31 +188,10 @@ export function NationalityPaths({ sectionRef }) {
           </div>
         </div>
 
-        {/* Galerie Accordéon GSAP des 8 Voies (photos réelles 2K & Paris) */}
-        <div className="kuem-voies-gallery-wrap">
-          <AccordionGallery
-            items={galleryItems}
-            activeIndex={activeIndex}
-            onActiveChange={selectVoie}
-            defaultIndex={0}
-            accentColor="var(--warm-sun)"
-            overlayColor="var(--forest)"
-            textColor="var(--ivoire)"
-            height={460}
-            gap={10}
-            radius={24}
-            expandRatio={0.48}
-            trigger="hover"
-            grayscale={true}
-            showLabels={true}
-            className="kuem-accordion-gallery"
-          />
-        </div>
-
-        {/* Barre de lecture éditoriale synchronisée sous la galerie */}
-        <div className="kuem-voies-reading-bar">
+        {/* Index éditorial plat 5fr / 7fr : sommaire vertical des 8 voies + fiche nette #FFFFFF */}
+        <div className="mpe-voies-index">
           <div
-            className="kuem-voies-quick-pills"
+            className="mpe-voies-list"
             role="tablist"
             aria-label="Sélectionner l’une des 8 voies d’accès"
           >
@@ -254,30 +204,43 @@ export function NationalityPaths({ sectionRef }) {
                   type="button"
                   role="tab"
                   aria-selected={isSelected}
-                  onClick={() => selectVoie(i)}
-                  className={`kuem-voie-pill-tab ${isSelected ? "is-selected" : ""}`}
+                  onClick={() => setActiveIndex(i)}
+                  className={`mpe-voie-row ${isSelected ? "is-selected" : ""}`}
                 >
                   {isSelected && (
                     <motion.span
-                      layoutId={reduceMotion ? undefined : "kuem-voie-chip-highlight"}
-                      className="kuem-voie-pill-tab-bg"
+                      layoutId="voie-active-rail"
+                      className="mpe-voie-rail"
+                      transition={SPRING_PILL}
                       aria-hidden="true"
-                      transition={reduceMotion ? { duration: 0 } : SPRING_PILL}
                     />
                   )}
-                  <span className="kuem-voie-pill-num">{String(i + 1).padStart(2, "0")}</span>
-                  <span className="kuem-voie-pill-label">{asset.shortTab}</span>
+                  <span className="mpe-voie-num">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="mpe-voie-name">{asset.shortTab}</span>
+                  <span className="mpe-voie-art">{voie.article.replace(" C. civ.", "")}</span>
                 </button>
               );
             })}
           </div>
 
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={activeVoie.id}
-              className="kuem-reading-grid"
-              {...directionSwapProps(reduceMotion, dir)}
-            >
+          <div className="mpe-voies-detail">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeVoie.id}
+                className="kuem-reading-grid"
+                {...swapProps(reduceMotion)}
+              >
+                {activeAsset.image && (
+                  <figure className="mpe-voie-photo-frame">
+                    <img
+                      src={activeAsset.image}
+                      alt={activeAsset.alt}
+                      width="1200"
+                      height="750"
+                      loading="lazy"
+                    />
+                  </figure>
+                )}
               <div className="kuem-reading-copy">
                 <div className="kuem-voie-detail-top">
                   <span className="kuem-voie-cap">
@@ -334,6 +297,7 @@ export function NationalityPaths({ sectionRef }) {
               </div>
             </motion.div>
           </AnimatePresence>
+          </div>
         </div>
       </div>
     </section>
@@ -370,13 +334,9 @@ const OQTF_STEPS = [
 
 export function SejourOQTF({ sectionRef }) {
   const reduceMotion = Boolean(useReducedMotion());
-  const [[activeIdx, dir], setActiveState] = useState([0, 1]);
+  const [activeIdx, setActiveIdx] = useState(0);
   const [glossOpen, setGlossOpen] = useState(false);
   const tabRefs = useRef([]);
-
-  function selectDelai(next) {
-    setActiveState(([prev]) => [next, next >= prev ? 1 : -1]);
-  }
 
   function onKeyDown(idx, event) {
     const last = OQTF_DELAIS.length - 1;
@@ -387,37 +347,26 @@ export function SejourOQTF({ sectionRef }) {
     else if (event.key === "End") next = last;
     if (next === null) return;
     event.preventDefault();
-    selectDelai(next);
+    setActiveIdx(next);
     tabRefs.current[next]?.focus();
   }
 
   const activeCol = OQTF_DELAIS[activeIdx] || OQTF_DELAIS[0];
 
   return (
-    <section className="kuem-section oqtf2" id="sejour-oqtf" ref={sectionRef}>
+    <section className="kuem-section oqtf2 mpe-section-ink" id="sejour-oqtf" ref={sectionRef}>
       <div className="kuem-hero-shell">
-        <ScrollScaleMonolith>
-          <div className="oqtf2-monolith">
-          <img
-            src="/assets/img/oqtf-paris-crepuscule-2k.jpg"
-            alt=""
-            aria-hidden="true"
-            loading="lazy"
-            decoding="async"
-            className="oqtf2-bg-photo"
-          />
-          <div className="oqtf2-scrim" aria-hidden="true" />
-
+        <div className="oqtf2-monolith">
           <div className="oqtf2-grid">
             <div className="oqtf2-left">
-              <span className="oqtf2-label">01 · URGENCE OQTF</span>
+              <span className="oqtf2-label">URGENCE OQTF</span>
               <TextMaskReveal as="h2" className="oqtf2-title">
                 Vous avez reçu une OQTF ?
               </TextMaskReveal>
 
               <div className="oqtf2-cta-group">
                 <a href="tel:0671429695" className="oqtf2-call">
-                  <Phone size={18} aria-hidden="true" /> Appeler le 06 71 42 96 95
+                  <Phone size={17} aria-hidden="true" /> Appeler le 06 71 42 96 95
                 </a>
                 <a href="#contact" className="oqtf2-textlink">
                   ou prendre rendez-vous
@@ -453,21 +402,21 @@ export function SejourOQTF({ sectionRef }) {
                       aria-selected={isActive}
                       aria-controls={`oqtf-panel-${col.id}`}
                       tabIndex={isActive ? 0 : -1}
-                      onClick={() => selectDelai(idx)}
+                      onClick={() => setActiveIdx(idx)}
                       onKeyDown={(e) => onKeyDown(idx, e)}
                       className={`oqtf2-pill ${isActive ? "is-active" : ""}`}
                     >
-                      {isActive && (
-                        <motion.span
-                          layoutId={reduceMotion ? undefined : "oqtf2-pill-active"}
-                          className="oqtf2-pill-active-bg"
-                          aria-hidden="true"
-                          transition={reduceMotion ? { duration: 0 } : SPRING_PILL}
-                        />
-                      )}
                       <span className="oqtf2-pill-label">
                         {pill.short} · {col.delai}
                       </span>
+                      {isActive && (
+                        <motion.span
+                          layoutId="oqtf-active-bar"
+                          className="mpe-oqtf-bar"
+                          transition={SPRING_PILL}
+                          aria-hidden="true"
+                        />
+                      )}
                     </button>
                   );
                 })}
@@ -482,7 +431,7 @@ export function SejourOQTF({ sectionRef }) {
                     aria-labelledby={`oqtf-tab-${activeCol.id}`}
                     tabIndex={0}
                     className="oqtf2-panel"
-                    {...directionSwapProps(reduceMotion, dir)}
+                    {...swapProps(reduceMotion)}
                   >
                     <p className="oqtf2-big" aria-hidden="true">
                       {activeCol.delai}
@@ -513,7 +462,7 @@ export function SejourOQTF({ sectionRef }) {
                 >
                   <span>En clair</span>
                   <span className="oqtf2-gloss-orb" aria-hidden="true">
-                    <Plus size={16} strokeWidth={2.25} className="oqtf2-gloss-icon" />
+                    <Plus size={15} strokeWidth={2} className="oqtf2-gloss-icon" />
                   </span>
                 </button>
                 <div
@@ -530,18 +479,15 @@ export function SejourOQTF({ sectionRef }) {
               </div>
             </div>
           </div>
-          </div>
-        </ScrollScaleMonolith>
+        </div>
       </div>
     </section>
   );
 }
 
 export function TitresSejour({ sectionRef }) {
-  const reduceMotion = useReducedMotion();
-
   return (
-    <section className="kuem-section titres2" id="titres-sejour" ref={sectionRef}>
+    <section className="kuem-section titres2 mpe-section-white" id="titres-sejour" ref={sectionRef}>
       <div className="kuem-hero-shell">
         <div className="kuem-sejour-block">
           <div className="kuem-sejour-head">
@@ -557,90 +503,44 @@ export function TitresSejour({ sectionRef }) {
             </a>
           </div>
 
-          <div className="kuem-sejour-bento-grid">
+          <div className="mpe-sejour-grid">
             {SEJOUR_SITUATIONS.map((sit, idx) => {
               const IconComp = sit.Icon;
-              const isPhoto = sit.variant === "photo";
-              const isStone = sit.variant === "stone";
               const isGallery = sit.variant === "gallery";
-              const isForest = sit.variant === "forest";
 
               return (
-                <motion.article
-                  key={sit.num}
-                  className={`kuem-sejour-bento-card is-${sit.variant}`}
-                  initial={reduceMotion ? false : { opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.15 }}
-                  whileHover={reduceMotion ? undefined : { y: -4 }}
-                  transition={
-                    reduceMotion
-                      ? { duration: 0 }
-                      : { duration: 0.42, delay: idx * 0.07, ease: SMOOTH_EASE }
-                  }
-                >
-                  {isPhoto && (
-                    <>
-                      <img
-                        src={sit.image}
-                        alt=""
-                        aria-hidden="true"
-                        loading="lazy"
-                        className="kuem-sejour-photo-bg"
-                      />
-                      <div className="kuem-sejour-photo-scrim" aria-hidden="true" />
-                    </>
-                  )}
-
-                  <div className="kuem-sejour-card-top">
-                    <span className="kuem-sejour-card-num">
-                      {sit.num} · {sit.title.toUpperCase()}
-                    </span>
-                    <span className="kuem-sejour-card-badge">
+                <SpotlightCard key={sit.num} className="mpe-sejour-card" delay={idx * 0.07}>
+                  <div className="mpe-sejour-card-top">
+                    <span className="mpe-sejour-num">{sit.num}</span>
+                    <span className="mpe-sejour-badge">
                       <IconComp size={14} aria-hidden="true" />
                       <span>{sit.badge}</span>
                     </span>
                   </div>
 
-                  {isStone && sit.image && (
-                    <div className="kuem-sejour-thumb-wrap">
-                      <img
-                        src={sit.image}
-                        alt={sit.imageAlt || sit.title}
-                        loading="lazy"
-                        className="kuem-sejour-thumb"
-                      />
-                    </div>
-                  )}
-
-                  <div className="kuem-sejour-card-body">
-                    <h3 className="kuem-sejour-card-title">{sit.title}</h3>
-                    <p className="kuem-sejour-card-desc">{sit.detail}</p>
+                  <div className="mpe-sejour-card-body">
+                    <h3 className="mpe-sejour-card-title">{sit.title}</h3>
+                    <p className="mpe-sejour-card-desc">{sit.detail}</p>
                     <Gloss notes={sit.notes} />
                   </div>
 
-                  <div className="kuem-sejour-card-footer">
+                  <div className="mpe-sejour-card-footer">
                     {isGallery ? (
                       <>
-                        <a href={sit.secondaryHref} className="kuem-sejour-pill-cta is-dark">
-                          {sit.secondaryLabel} <ArrowUpRight size={15} aria-hidden="true" />
+                        <a href={sit.secondaryHref} className="mpe-text-cta">
+                          {sit.secondaryLabel} <ArrowUpRight size={14} aria-hidden="true" />
                         </a>
-                        <a href={sit.ctaHref} className="kuem-sejour-link-muted">
+                        <a href={sit.ctaHref} className="mpe-text-cta is-muted">
                           {sit.ctaLabel} <ArrowUpRight size={14} aria-hidden="true" />
                         </a>
                       </>
                     ) : (
-                      <a
-                        href={sit.ctaHref}
-                        className={`kuem-sejour-pill-cta ${
-                          isForest || isPhoto ? "is-sun" : "is-dark"
-                        }`}
-                      >
-                        Consulter <ArrowUpRight size={15} aria-hidden="true" />
+                      <a href={sit.ctaHref} className="mpe-text-cta">
+                        Consulter <ArrowUpRight size={14} aria-hidden="true" />
                       </a>
                     )}
                   </div>
-                </motion.article>
+                </SpotlightCard>
               );
             })}
           </div>
@@ -651,58 +551,46 @@ export function TitresSejour({ sectionRef }) {
 }
 
 export function Employers({ sectionRef }) {
-  const reduceMotion = Boolean(useReducedMotion());
-  const photoRef = useRef(null);
-  useScrollParallax(photoRef, { distance: 3, disabled: reduceMotion });
-
   return (
-    <section className="kuem-section kuem-employers-section" id="employeurs" ref={sectionRef}>
+    <section className="kuem-section kuem-employers-section mpe-section-white" id="employeurs" ref={sectionRef}>
       <div className="kuem-hero-shell">
-        <ScrollScaleMonolith>
-          <motion.div
-            className="kuem-employers-b2b"
-            {...revealProps(reduceMotion)}
-          >
-            <div className="kuem-employers-copy">
-              <span className="kuem-eyebrow kuem-employers-eyebrow">EMPLOYEURS &amp; DRH</span>
-              <TextMaskReveal as="h2" className="kuem-employers-title">
-                Recrutement d’un diplômé étranger : sécurisez le passage étudiant → salarié.
-              </TextMaskReveal>
+        <div className="kuem-employers-b2b">
+          <div className="kuem-employers-copy">
+            <span className="kuem-eyebrow kuem-employers-eyebrow">EMPLOYEURS &amp; DRH</span>
+            <h2 className="kuem-employers-title">
+              Recrutement d’un diplômé étranger : sécurisez le passage étudiant → salarié.
+            </h2>
 
-              <div className="kuem-employers-rates">
-                <div className="kuem-emp-rate-card">
-                  <strong className="kuem-emp-rate-price">300 € HT</strong>
-                  <span className="kuem-emp-rate-label">Audit avant embauche (déduit)</span>
-                </div>
-
-                <div className="kuem-emp-rate-card is-sun-rate">
-                  <strong className="kuem-emp-rate-price">1 500 € HT</strong>
-                  <span className="kuem-emp-rate-label">Forfait changement de statut</span>
-                </div>
+            <div className="kuem-employers-rates">
+              <div className="kuem-emp-rate-card">
+                <strong className="kuem-emp-rate-price">300 € HT</strong>
+                <span className="kuem-emp-rate-label">Audit avant embauche (déduit)</span>
               </div>
 
-              <div className="kuem-employers-actions">
-                <a href="#contact" className="kuem-cta-pill kuem-employers-cta">
-                  Planifier un audit RH <ArrowUpRight size={16} aria-hidden="true" />
-                </a>
+              <div className="kuem-emp-rate-card is-sun-rate">
+                <strong className="kuem-emp-rate-price">1 500 € HT</strong>
+                <span className="kuem-emp-rate-label">Forfait changement de statut</span>
               </div>
             </div>
 
-            <div className="kuem-employers-media">
-              <CurtainReveal className="md-curtain-fill">
-                <img
-                  ref={photoRef}
-                  src="/assets/img/employeurs-rh-paris-2k.jpg"
-                  alt="Responsable RH et jeune diplômé lors d’un entretien dans un bureau parisien lumineux"
-                  width="1600"
-                  height="1067"
-                  loading="lazy"
-                  className="kuem-employers-photo"
-                />
-              </CurtainReveal>
+            <div className="kuem-employers-actions">
+              <a href="#contact" className="kuem-cta-pill kuem-employers-cta">
+                Planifier un audit RH <ArrowUpRight size={15} aria-hidden="true" />
+              </a>
             </div>
-          </motion.div>
-        </ScrollScaleMonolith>
+          </div>
+
+          <div className="kuem-employers-media">
+            <img
+              src="/assets/img/employeurs-rh-paris-2k.jpg"
+              alt="Responsable RH et jeune diplômé lors d’un entretien dans un bureau parisien lumineux"
+              width="1600"
+              height="1067"
+              loading="lazy"
+              className="kuem-employers-photo"
+            />
+          </div>
+        </div>
       </div>
     </section>
   );

@@ -1,8 +1,7 @@
 import { useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
 import { ArrowUpRight, CheckCircle2, Plus } from "lucide-react";
-import { TIMING, revealProps } from "../lib/motion";
-import { TextMaskReveal } from "./motion/MotionPrimitives";
+import { Magnetic, SpotlightCard, TextMaskReveal } from "./motion/MotionPrimitives";
+import { GoldHairlineBeam, NumberTicker } from "./ui/chic-21st";
 
 const BILAN_POINTS = [
   "Analyse de vos actes d’état civil et justificatifs",
@@ -32,7 +31,7 @@ function FeeDisclosure({ id, children }) {
       >
         <span>Ce qui est inclus</span>
         <span className="fees2-disclosure-plus" aria-hidden="true">
-          <Plus size={15} strokeWidth={2.3} />
+          <Plus size={15} strokeWidth={2} />
         </span>
       </button>
       <div id={id} className="fees2-disclosure-panel" aria-hidden={!open}>
@@ -43,66 +42,63 @@ function FeeDisclosure({ id, children }) {
 }
 
 export default function Honoraires({ sectionRef }) {
-  const reduceMotion = Boolean(useReducedMotion());
-
-  const cardMotion = (index) => ({
-    ...revealProps(reduceMotion, {
-      delay: index * TIMING.stagger,
-      duration: TIMING.item,
-    }),
-    whileHover: reduceMotion ? undefined : { y: -4 },
-  });
-
   return (
-    <section className="kuem-section" id="honoraires" ref={sectionRef}>
+    <section className="kuem-section mpe-section-white" id="honoraires" ref={sectionRef}>
       <div className="fees2-shell">
-        <motion.div className="fees2-head" {...revealProps(reduceMotion)}>
+        <div className="fees2-head">
           <div>
-            <span className="fees2-label">03 · HONORAIRES</span>
+            <span className="fees2-label">HONORAIRES</span>
             <TextMaskReveal as="h2" className="fees2-title">
-              3 prix clairs, annoncés à l’avance.
+              Trois tarifs annoncés à l’avance.
             </TextMaskReveal>
-            <p className="fees2-sub">Le Bilan est déduit à 100 % du forfait.</p>
+            <p className="fees2-sub">
+              Le bilan d’une heure est déduit du forfait si vous confiez le dossier au cabinet.
+            </p>
           </div>
           <span className="fees2-francisation">+ 360 € TTC Francisation (300 € HT)</span>
-        </motion.div>
+        </div>
 
         <div className="fees2-grid">
-          <motion.article className="fees2-card is-master" {...cardMotion(0)}>
-            <span className="fees2-card-label">POINT D’ENTRÉE</span>
+          <SpotlightCard className="fees2-card is-master" delay={0}>
+            <GoldHairlineBeam />
+            <span className="fees2-card-label">PREMIER RENDEZ-VOUS</span>
             <p className="fees2-price">
-              150 € <span>TTC</span>
+              <NumberTicker value={150} /> € <span>TTC</span>
             </p>
             <h3 className="fees2-card-title">Bilan nationalité (1h)</h3>
-            <p className="fees2-card-desc">1 heure pour tout clarifier.</p>
-            <a href="#contact" className="kuem-cta-pill is-sun fees2-cta">
-              Réserver mon Bilan <ArrowUpRight size={16} aria-hidden="true" />
-            </a>
+            <p className="fees2-card-desc">
+              Une heure pour examiner votre situation et définir la bonne procédure.
+            </p>
+            <Magnetic strength={0.14} className="mpe-magnetic-block">
+              <a href="#contact" className="kuem-cta-pill is-sun fees2-cta">
+                Réserver mon Bilan <ArrowUpRight size={15} aria-hidden="true" />
+              </a>
+            </Magnetic>
             <FeeDisclosure id="fees-panel-bilan">
               <ul className="kuem-fee-checklist">
                 {BILAN_POINTS.map((pt) => (
                   <li key={pt}>
-                    <CheckCircle2 size={16} aria-hidden="true" />
+                    <CheckCircle2 size={15} aria-hidden="true" />
                     <span>{pt}</span>
                   </li>
                 ))}
               </ul>
             </FeeDisclosure>
-          </motion.article>
+          </SpotlightCard>
 
-          <motion.article className="fees2-card" {...cardMotion(1)}>
+          <SpotlightCard className="fees2-card" delay={0.08}>
             <span className="fees2-card-label">NATURALISATION</span>
             <p className="fees2-price">
-              2 160 € <span>TTC</span>
+              <NumberTicker value={2160} /> € <span>TTC</span>
               <span className="fees2-ht">1 800 € HT</span>
             </p>
             <h3 className="fees2-card-title">Forfait naturalisation</h3>
             <p className="fees2-card-desc">
-              Constitution complète, dépôt, suivi &amp; préparation d’entretien.
+              Constitution du dossier, dépôt, suivi et préparation à l’entretien.
             </p>
             <p className="fees2-schedule">ou 3 × 720 € TTC, sans frais</p>
             <a href="#contact" className="kuem-cta-pill is-dark-pill fees2-cta">
-              Préparer mon dossier <ArrowUpRight size={16} aria-hidden="true" />
+              Préparer mon dossier <ArrowUpRight size={15} aria-hidden="true" />
             </a>
             <FeeDisclosure id="fees-panel-nat">
               <div className="kuem-fee-segments" role="group" aria-label="Échéancier en 3 fois sans frais">
@@ -114,20 +110,20 @@ export default function Honoraires({ sectionRef }) {
                 ))}
               </div>
             </FeeDisclosure>
-          </motion.article>
+          </SpotlightCard>
 
-          <motion.article className="fees2-card" {...cardMotion(2)}>
+          <SpotlightCard className="fees2-card" delay={0.16}>
             <span className="fees2-card-label">CONTENTIEUX</span>
             <p className="fees2-price">
-              Dès 1 800 € <span>TTC</span>
+              Dès <NumberTicker value={1800} /> € <span>TTC</span>
               <span className="fees2-ht">1 500 € HT</span>
             </p>
-            <h3 className="fees2-card-title">Recours refus / ajournement</h3>
+            <h3 className="fees2-card-title">Recours refus ou ajournement</h3>
             <p className="fees2-card-desc">
               Ajournement, irrecevabilité, refus de naturalisation ou de CNF.
             </p>
             <a href="#contact" className="kuem-cta-pill is-dark-pill fees2-cta">
-              Faire examiner ma décision <ArrowUpRight size={16} aria-hidden="true" />
+              Faire examiner ma décision <ArrowUpRight size={15} aria-hidden="true" />
             </a>
             <FeeDisclosure id="fees-panel-recours">
               <div className="kuem-fee-recours-pills" role="group" aria-label="Étapes du recours">
@@ -136,12 +132,12 @@ export default function Honoraires({ sectionRef }) {
                 ))}
               </div>
             </FeeDisclosure>
-          </motion.article>
+          </SpotlightCard>
         </div>
 
         <p className="kuem-rin-footnote">
           Convention d’honoraires écrite préalable (RIN) · CNF, réintégration et déclarations sur
-          devis après Bilan · Hors frais administratifs &amp; traductions · Aucun résultat garanti.
+          devis après Bilan · Hors frais administratifs et traductions · Aucun résultat garanti.
         </p>
       </div>
     </section>

@@ -1,8 +1,8 @@
 import { useMemo, useRef } from "react";
 import { AnimatedNavFramer } from "../components/ui/navigation-menu";
-import ScrollProgressBar from "../components/ScrollProgressBar";
+import { ScrollGoldBar } from "../components/motion/MotionPrimitives";
 import Hero from "../components/Hero";
-import ScrollStoryShowcase from "../components/ScrollStoryShowcase";
+import Accompagnement from "../components/Accompagnement";
 import Presentation from "../components/Presentation";
 import Competences from "../components/Competences";
 import Honoraires from "../components/Honoraires";
@@ -20,6 +20,7 @@ export default function Home() {
   const backToTopRef = useRef(null);
 
   const heroSectionRef = useRef(null);
+  const accompSectionRef = useRef(null);
   const nationalitySectionRef = useRef(null);
   const sejourSectionRef = useRef(null);
   const titresSectionRef = useRef(null);
@@ -34,6 +35,7 @@ export default function Home() {
   const sectionRefs = useMemo(
     () => [
       heroSectionRef,
+      accompSectionRef,
       sejourSectionRef,
       titresSectionRef,
       nationalitySectionRef,
@@ -55,13 +57,13 @@ export default function Home() {
         description="Naturalisation, certificat de nationalité, réintégration, titres de séjour et OQTF. Maître Moradéké Badirou vous accompagne à Paris 17e et à distance. Diagnostic gratuit."
       />
       <a className="skip-link" href="#main">Aller au contenu</a>
+      <ScrollGoldBar />
 
-      <ScrollProgressBar />
       <AnimatedNavFramer activeSection={activeSection} />
 
       <main id="main">
         <Hero sectionRef={heroSectionRef} />
-        <ScrollStoryShowcase />
+        <Accompagnement sectionRef={accompSectionRef} />
         <SejourOQTF sectionRef={sejourSectionRef} />
         <TitresSejour sectionRef={titresSectionRef} />
         <NationalityPaths sectionRef={nationalitySectionRef} />

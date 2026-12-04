@@ -1,94 +1,83 @@
-/* Genre 01 — Cinéma-Vérité & Reportage Magnum à Paris (DESIGN.md v8) */
+/* Palette d'origine de Maître Moradéké Badirou — Maison Parisienne Éditoriale (Sobre & Plat) */
 :root {
-  /* ── Tokens canoniques DESIGN.md ──────────────────────────────────────────── */
-  --paper: #F7F5F0;              /* fond de page continu (papier journal satiné) */
-  --paper-2: #EFECE4;            /* marges, encadrés, colophon, pied de page */
-  --card: #FFFFFF;               /* agenda, diagnostic, dépêche OQTF, tableau honoraires */
-  --ink: #141413;                /* titres, texte, filets (16,4:1 sur --paper) */
-  --ink-2: #55524C;              /* légendes 35mm, articles du Code civil (6,8:1) */
-  --vermillion: #B8291E;         /* CTA, délais OQTF, crayon gras (5,4:1 sur --card) */
-  --vermillion-hover: #961F16;   /* survol / appui */
-  --vermillion-wash: #FDF2F0;    /* pied de dépêche OQTF, créneau actif */
-  --rule: 1px solid #141413;     /* filet presse */
-  --rule-soft: 1px solid #C8C3B8;/* filets internes */
+  /* Surfaces papier / vélin */
+  --bg-white: #FFFFFF;
+  --bg-cream: #FDFAF5;
+  --bg-stone: #F2F2F2;
+  --surface-nude: #D9C5B2;
+  --surface-nude-hover: #C4AE98;
+  --surface-nude-soft: #F5EFE6;
 
-  /* ── Rayons stricts (0px cadres/photos, 2px boutons/champs/agenda) ───────── */
+  /* Encres & accents Or Champagne */
+  --ink: #111111;
+  --ink-muted: #524E48;
+  --gold: #B8975A;
+  --gold-aa: #8A6E2A;
+  --gold-pale: rgba(184, 151, 90, 0.12);
+  --gold-border: rgba(184, 151, 90, 0.38);
+
+  /* Filets & géométrie plate */
+  --rule: #E0E0E0;
+  --rule-warm: #D9C5B2;
+  --radius-sharp: 2px;
   --radius-frame: 0px;
   --radius-ui: 2px;
-  --radius-xs: 2px;
-  --radius-sm: 2px;
-  --radius-md: 0px;
-  --radius-pill: 2px;
+  --shadow-none: none;
 
-  /* ── Sémantique fonctionnelle (contrastes WCAG AA/AAA) ────────────────────── */
-  --muted-disabled: #6E6A63;     /* jours indisponibles sur blanc (5,3:1) */
-  --error-ink: #B8291E;
-  --error-bg: #FDF2F0;
-  --error-border: #D98A82;
-  --success-ink: #136C45;
+  /* Sémantique fonctionnelle WCAG AA */
+  --error-ink: #9B221B;
+  --error-bg: #FDEEED;
+  --error-border: #E8B4B0;
+  --success-ink: #205C43;
   --success-bg: #E6F4EA;
   --success-border: #A8DAB5;
 
-  /* ── Typographie ──────────────────────────────────────────────────────────── */
-  --font-label: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-
-  /* ── Alias de compatibilité (pages /diagnostic, /nationalite, /legal, /admin) */
-  --slate-50: var(--card);
-  --slate-100: var(--paper-2);
-  --slate-200: #E5E0D5;
-  --slate-300: var(--vermillion);
-  --slate-400: var(--vermillion-hover);
-  --blue-600: var(--vermillion);
-  --blue-700: var(--vermillion);
-  --blue-800: var(--ink);
-  --navy-ink: var(--ink);
-  --slate-muted: var(--ink-2);
-  --muted-on-dark: var(--ink-2);
-  --line-on-dark: #C8C3B8;
-
-  --patina-pale: var(--vermillion-wash);
-  --patina-ink: var(--vermillion);
-
+  /* Rétro-compatibilité tokens existants (pages secondaires, /diagnostic, /admin) */
   --text: var(--ink);
-  --parchment: var(--paper);
-  --parchment-warm: var(--paper-2);
-  --parchment-deep: var(--paper-2);
-  --ribbon: var(--vermillion);
-  --ribbon-dark: var(--vermillion-hover);
-  --on-ribbon: #FFFFFF;
-  --ribbon-on-dark: var(--vermillion);
-  --accent-ink: var(--vermillion);
-  --accent-rgb: 184 41 30;
-  --muted-ink: var(--ink-2);
-  --line: #C8C3B8;
-  --line-ink: #141413;
-  --field-line: #141413;
-  --ink-fixed: #141413;
-  --paper-fixed: #F7F5F0;
-
-  --background: var(--paper);
+  --parchment: var(--bg-white);
+  --parchment-warm: var(--bg-cream);
+  --parchment-deep: var(--bg-stone);
+  --ribbon: var(--surface-nude);
+  --ribbon-dark: var(--surface-nude-hover);
+  --on-ribbon: var(--ink);
+  --ribbon-on-dark: var(--bg-cream);
+  --accent-ink: var(--gold-aa);
+  --accent-rgb: 138 110 42;
+  --muted-ink: var(--ink-muted);
+  --line: var(--rule);
+  --field-line: #7A746C;
+  --ink-fixed: #111111;
+  --paper-fixed: #FFFFFF;
+  --background: var(--bg-white);
   --foreground: var(--ink);
+  --card: var(--bg-white);
   --card-foreground: var(--ink);
-  --primary: var(--vermillion);
-  --primary-foreground: #FFFFFF;
-  --secondary: var(--paper-2);
+  --primary: var(--ink);
+  --primary-foreground: var(--bg-white);
+  --secondary: var(--bg-cream);
   --secondary-foreground: var(--ink);
-  --muted: var(--paper-2);
-  --muted-foreground: var(--ink-2);
-  --accent: var(--paper-2);
+  --muted: var(--bg-stone);
+  --muted-foreground: var(--ink-muted);
+  --accent: var(--surface-nude-soft);
   --accent-foreground: var(--ink);
-  --border: #C8C3B8;
-  --ring: var(--vermillion);
+  --border: var(--rule);
+  --ring: var(--gold-aa);
 
-  --gold: var(--vermillion);
-  --gold-light: var(--paper-2);
-  --gold-ink: var(--vermillion);
-  --gold-pale: var(--vermillion-wash);
-  --gold-border: #C8C3B8;
+  /* Neutralisation des anciens alias vert/jaune */
+  --forest: #111111;
+  --forest-soft: #222222;
+  --ivoire: #FDFAF5;
+  --sable: #F5EFE6;
+  --warm-sun: #D9C5B2;
+  --terracotta: #8A6E2A;
 
-  --panel-bg: var(--card);
-  --panel-border: var(--ink);
-  --button-bg: var(--vermillion);
-  --button-fg: #FFFFFF;
-  --button-bg-hover: var(--vermillion-hover);
+  /* Typographie éditoriale */
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  /* Coque éditoriale sobre */
+  --shell-max: 1280px;
+  --shell-gutter: clamp(20px, 4vw, 48px);
+  --shell-radius: 0px;
 }
