@@ -7,8 +7,7 @@ import { SPRING_PILL } from "../../lib/motion";
 const NAV_ITEMS = [
   { id: "accompagnement", label: "Accompagnement", href: "#accompagnement", matches: ["accompagnement"] },
   { id: "nationalite", label: "Nationalité", href: "#nationalite", matches: ["nationalite"] },
-  { id: "titres-sejour", label: "Titres de séjour", href: "#titres-sejour", matches: ["titres-sejour"] },
-  { id: "sejour-oqtf", label: "OQTF", href: "#sejour-oqtf", matches: ["sejour-oqtf"] },
+  { id: "sejour-oqtf", label: "OQTF", href: "#sejour-oqtf", matches: ["sejour-oqtf", "titres-sejour"] },
   { id: "honoraires", label: "Honoraires", href: "#honoraires", matches: ["honoraires"] },
   { id: "presentation", label: "Le cabinet", href: "#presentation", matches: ["presentation", "faq"] },
 ];
@@ -18,10 +17,10 @@ type AnimatedNavProps = {
 };
 
 /**
- * Header plat et raffiné « Maison Parisienne Éditoriale » + Motion.dev :
- * Pleine largeur sur Blanc #FFFFFF, filet bas 1px #E0E0E0,
- * monogramme Fraunces MB + Maître Moradéké Badirou, filet Or Champagne glissant (layoutId),
- * CTA rectangulaire 2px Prendre rendez-vous.
+ * Header Direction A — « Le Prisme de Verre & Lumière » :
+ * Verre dépoli clair diurne, signature serif MAÎTRE BADIROU à gauche,
+ * liens centrés séparés par des points discrets avec filet or glissant,
+ * bouton rectangulaire net « Prendre rendez-vous » à droite.
  */
 export function AnimatedNavFramer({ activeSection }: AnimatedNavProps) {
   const [open, setOpen] = useState(false);
@@ -82,51 +81,50 @@ export function AnimatedNavFramer({ activeSection }: AnimatedNavProps) {
 
   return (
     <header
-      className={`mpe-header imk-header ${scrolled ? "is-scrolled" : ""} ${open ? "is-open" : ""}`}
+      className={`v3-header ${scrolled ? "is-scrolled" : ""} ${open ? "is-open" : ""}`}
       onKeyDown={trapFocus}
     >
-      <div className="imk-header-inner">
-        <div className="imk-header-left">
-          <a href="#accueil" className="imk-brand" aria-label="Maître Moradéké Badirou — Accueil">
-            <strong>badirou<span className="imk-brand-dot">.</span></strong>
-            <span>Avocate · Barreau de Paris</span>
-          </a>
+      <div className="v3-header-inner">
+        <a href="#accueil" className="v3-brand" aria-label="Maître Moradéké Badirou — Accueil">
+          <strong>MAÎTRE BADIROU</strong>
+          <span>AVOCATE AU BARREAU DE PARIS</span>
+        </a>
 
-          <nav aria-label="Navigation principale" className="mpe-nav">
-            <ul className="mpe-nav-links">
-              {NAV_ITEMS.map((item) => {
-                const isActive = Boolean(activeSection && item.matches.includes(activeSection));
-                return (
-                  <li key={item.id}>
-                    <a
-                      href={item.href}
-                      className={`mpe-nav-link ${isActive ? "is-active" : ""}`}
-                      aria-current={isActive ? "location" : undefined}
-                    >
-                      {item.label}
-                      {isActive && (
-                        <motion.span
-                          layoutId="mpe-nav-underline"
-                          className="mpe-nav-underline"
-                          transition={SPRING_PILL}
-                          aria-hidden="true"
-                        />
-                      )}
-                    </a>
-                  </li>
-                );
-              })}
-            </ul>
-          </nav>
-        </div>
+        <nav aria-label="Navigation principale" className="v3-nav">
+          <ul className="v3-nav-links">
+            {NAV_ITEMS.map((item, idx) => {
+              const isActive = Boolean(activeSection && item.matches.includes(activeSection));
+              return (
+                <li key={item.id} className="v3-nav-item">
+                  <a
+                    href={item.href}
+                    className={`v3-nav-link ${isActive ? "is-active" : ""}`}
+                    aria-current={isActive ? "location" : undefined}
+                  >
+                    {item.label}
+                    {isActive && (
+                      <motion.span
+                        layoutId="v3-nav-underline"
+                        className="v3-nav-underline"
+                        transition={SPRING_PILL}
+                        aria-hidden="true"
+                      />
+                    )}
+                  </a>
+                  {idx < NAV_ITEMS.length - 1 && (
+                    <span className="v3-nav-sep" aria-hidden="true">·</span>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
 
-        <div className="imk-header-right">
-          <span className="imk-langs" aria-label="Langues parlées">FR · EN · IT</span>
-          <a href="tel:0671429695" className="imk-header-tel">
-            <span className="imk-gold-dot" aria-hidden="true" />
+        <div className="v3-header-right">
+          <a href="tel:0671429695" className="v3-header-tel">
             06 71 42 96 95
           </a>
-          <a href="#contact" className="imk-header-cta">
+          <a href="#contact" className="v3-btn-ink v3-header-cta">
             Prendre rendez-vous
           </a>
         </div>
@@ -169,10 +167,10 @@ export function AnimatedNavFramer({ activeSection }: AnimatedNavProps) {
             })}
           </ul>
           <div className="mpe-mobile-drawer-footer">
-            <a href="#contact" className="mpe-btn mpe-btn-primary" onClick={() => setOpen(false)}>
+            <a href="#contact" className="v3-btn-ink" onClick={() => setOpen(false)}>
               Prendre rendez-vous · Bilan 1h
             </a>
-            <a href="tel:0671429695" className="mpe-btn mpe-btn-outline" onClick={() => setOpen(false)}>
+            <a href="tel:0671429695" className="v3-btn-outline" onClick={() => setOpen(false)}>
               Appeler · 06 71 42 96 95
             </a>
           </div>

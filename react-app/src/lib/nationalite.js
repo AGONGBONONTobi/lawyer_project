@@ -6,7 +6,7 @@ export const VOIES = [
     title: "Un parent français",
     indexLabel: "Un parent français · Filiation",
     article: "Art. 18 C. civ.",
-    short: "Votre histoire familiale est peut-être le point de départ.",
+    short: "Un de vos parents était français à votre naissance.",
     text: "Si l’un de vos parents était français à votre naissance, votre nationalité peut être à faire reconnaître. Le cabinet étudie la filiation, les actes d’état civil et, si nécessaire, la demande de certificat de nationalité française.",
     source: "https://www.service-public.gouv.fr/particuliers/vosdroits/F3068",
   },
@@ -73,8 +73,8 @@ export const VOIES = [
 
 export const ETAPES = [
   ["Diagnostic", "Quelques questions pour identifier les premières pistes à explorer."],
-  ["Bilan nationalité", "Une heure pour examiner votre situation, vos pièces et les points de vigilance."],
-  ["Constitution", "Rassembler les justificatifs et préparer un dossier cohérent et complet."],
+  ["Bilan nationalité", "Une heure pour examiner vos papiers et repérer les difficultés."],
+  ["Constitution", "Réunir les pièces et préparer le dossier."],
   ["Dépôt et suivi", "Suivre l’instruction, répondre aux demandes et préparer l’entretien si nécessaire."],
-  ["Décision et suites", "Comprendre la décision et étudier les recours lorsqu’ils sont pertinents."],
+  ["Décision et suites", "Expliquer la décision et, si c’est utile, faire un recours."],
 ];

@@ -19,9 +19,9 @@ function buildCalendlyUrl(rawUrl, diagInfo) {
   const embed = new URL(parsed.toString());
   embed.searchParams.set("hide_gdpr_banner", "1");
   embed.searchParams.set("hide_landing_page_details", "1");
-  embed.searchParams.set("background_color", "fdfaf5");
-  embed.searchParams.set("text_color", "111111");
-  embed.searchParams.set("primary_color", "8a6e2a");
+  embed.searchParams.set("background_color", "f4efe6");
+  embed.searchParams.set("text_color", "16213a");
+  embed.searchParams.set("primary_color", "16213a");
 
   if (diagInfo?.nom) embed.searchParams.set("name", diagInfo.nom);
   if (diagInfo?.email) embed.searchParams.set("email", diagInfo.email);

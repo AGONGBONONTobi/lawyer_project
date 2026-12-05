@@ -1,80 +1,105 @@
+import { useRef } from "react";
 import { Link } from "react-router-dom";
-import { ArrowDown, ArrowRight } from "lucide-react";
+import { ArrowDownRight, ArrowRight } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
-import { MOTION_EASE } from "../lib/motion";
-import { HairlineDraw, Magnetic, TextMaskReveal } from "./motion/MotionPrimitives";
+import { MOTION_EASE, useScrollParallax } from "../lib/motion";
+import { CurtainReveal, HairlineDraw, Magnetic, TextMaskReveal } from "./motion/MotionPrimitives";
+
+const HERO_INDEX = [
+  { num: "01", title: "Nationalité & Naturalisation", sub: "Les 8 voies du Code civil · Réforme 2026", href: "#nationalite" },
+  { num: "02", title: "Titres de séjour", sub: "ANEF, vie familiale, salarié & résident", href: "#titres-sejour" },
+  { num: "03", title: "Urgence OQTF", sub: "Recours 48h, 7 jours & 1 mois", href: "#sejour-oqtf" },
+];
 
 /**
- * Hero — Proposition 2 (inspirée de imk.ca, Awwwards 2026) :
- * Grande photo plein écran du salon parisien 17e baigné de lumière naturelle,
- * composition ancrée en bas (intro 3 lignes à gauche + titre monumental moderne à droite + point or),
- * suivie d'un ruban Crème calme vers les 3 points d'entrée du cabinet.
+ * Hero Architectural — « Maison Badirou : L’Architecture du Droit » :
+ * Scène plein écran (100svh) respirante posée sur l’atmosphère Three.js continue,
+ * typographie éditoriale monumentale à gauche, cadre architectural parisien à droite,
+ * et ligne de base 3 entrées en bas de vue — zéro surcharge, sobriété absolue.
  */
 export default function Hero({ sectionRef }) {
   const reduceMotion = Boolean(useReducedMotion());
+  const imgRef = useRef(null);
+  useScrollParallax(imgRef, { distance: 4, disabled: reduceMotion });
 
   const fadeUp = (delay = 0) =>
     reduceMotion
       ? {}
       : {
-          initial: { opacity: 0, y: 16 },
+          initial: { opacity: 0, y: 18 },
           animate: { opacity: 1, y: 0 },
-          transition: { duration: 0.62, delay, ease: MOTION_EASE },
+          transition: { duration: 0.72, delay, ease: MOTION_EASE },
         };
 
   return (
-    <section className="imk-hero-wrap" id="accueil" ref={sectionRef} aria-label="Accueil">
-      <div className="imk-hero-stage">
-        <div className="imk-hero-inner">
-          <div className="imk-hero-bottom">
-            <motion.div className="imk-hero-left" {...fadeUp(0.18)}>
-              <p className="imk-hero-intro">
-                Maître Moradéké Badirou, avocate au Barreau de Paris. Nationalité française, titres
-                de séjour et défense OQTF — suivi personnel de A à Z.
-              </p>
-              <HairlineDraw className="imk-hero-left-rule" delay={0.34} immediate />
-              <div className="imk-hero-micro-actions">
-                <Magnetic strength={0.14}>
-                  <a href="#contact" className="imk-hero-btn">
-                    Bilan 1h · 150 € TTC
-                  </a>
-                </Magnetic>
-                <Link to="/diagnostic" className="imk-hero-diag">
-                  Diagnostic gratuit (3 min) <ArrowRight size={13} aria-hidden="true" />
-                </Link>
-              </div>
-            </motion.div>
+    <section className="arch-hero" id="accueil" ref={sectionRef} aria-label="Accueil">
+      <div className="arch-shell arch-hero-grid">
+        {/* Colonne éditoriale gauche */}
+        <div className="arch-hero-copy">
+          <motion.div className="arch-hero-meta" {...fadeUp(0.05)}>
+            <span>BARREAU DE PARIS</span>
+            <span className="arch-meta-sep" aria-hidden="true" />
+            <span>2 RUE MARIOTTE, 75017</span>
+          </motion.div>
 
-            <div className="imk-hero-headline-col">
-              <TextMaskReveal as="h1" className="imk-hero-title" delay={0.08} immediate>
-                Devenez français, ou vérifiez si vous l’êtes déjà
-                <span className="imk-hero-dot">.</span>
-              </TextMaskReveal>
-            </div>
+          <TextMaskReveal as="h1" className="arch-hero-h1" delay={0.1} immediate>
+            <span className="arch-h1-line">Défendre votre droit</span>
+            <span className="arch-h1-line">de rester.</span>
+            <span className="arch-h1-line">
+              Bâtir votre <em>avenir.</em>
+            </span>
+          </TextMaskReveal>
 
-            <motion.a
-              href="#accompagnement"
-              className="imk-scroll-cue"
-              aria-label="Découvrir l’accompagnement du cabinet"
-              {...fadeUp(0.38)}
-            >
-              <ArrowDown size={18} strokeWidth={1.5} aria-hidden="true" />
-            </motion.a>
-          </div>
+          <motion.p className="arch-hero-lead" {...fadeUp(0.24)}>
+            Un accompagnement humain, de A à Z, directement avec Maître Moradéké Badirou — en
+            nationalité française, titres de séjour et défense d’urgence OQTF.
+          </motion.p>
+
+          <motion.div className="arch-hero-actions" {...fadeUp(0.32)}>
+            <Magnetic strength={0.14}>
+              <a href="#contact" className="arch-btn-ink">
+                Prendre rendez-vous <ArrowRight size={15} aria-hidden="true" />
+              </a>
+            </Magnetic>
+            <Link to="/diagnostic" className="arch-link-quiet">
+              Diagnostic gratuit (3 min)
+            </Link>
+          </motion.div>
+        </div>
+
+        {/* Cadre architectural asymétrique droit */}
+        <div className="arch-hero-visual">
+          <CurtainReveal className="arch-hero-frame">
+            <img
+              ref={imgRef}
+              src="/assets/img/cabinet-paris17-salon.jpg"
+              alt="Salon lumineux du cabinet de Maître Moradéké Badirou à Paris 17e"
+              width="1200"
+              height="1500"
+              loading="eager"
+            />
+          </CurtainReveal>
+          <motion.div className="arch-hero-caption-bar" {...fadeUp(0.4)}>
+            <span>BILAN NATIONALITÉ (1H) · 150 € TTC</span>
+            <span>DÉDUIT DU FORFAIT</span>
+          </motion.div>
         </div>
       </div>
 
-      {/* Bandeau d'ancrage calme façon IMK.ca sur Crème #FDFAF5 */}
-      <div className="imk-intro-strip">
-        <div className="imk-intro-strip-inner">
-          <p className="imk-intro-strip-text">
-            Un cabinet indépendant à Paris 17e, consacré à la nationalité française, aux titres de
-            séjour et aux recours OQTF. Chaque dossier est traité directement par Maître Moradéké
-            Badirou, au cabinet ou en visioconférence.
-          </p>
-          <a href="#accompagnement" className="imk-underline-link">
-            Découvrir notre accompagnement
-          </a>
+      {/* Ligne de base architecturale (3 entrées silencieuses) */}
+      <div className="arch-shell arch-hero-baseline">
+        <HairlineDraw className="arch-hairline" delay={0.35} immediate />
+        <div className="arch-baseline-grid">
+          {HERO_INDEX.map((item) => (
+            <a key={item.num} href={item.href} className="arch-baseline-item">
+              <span className="arch-idx-num">{item.num}</span>
+              <span className="arch-baseline-text">
+                <strong>{item.title}</strong>
+                <span>{item.sub}</span>
+              </span>
+              <ArrowDownRight size={16} className="arch-baseline-arrow" aria-hidden="true" />
+            </a>
+          ))}
         </div>
       </div>
     </section>

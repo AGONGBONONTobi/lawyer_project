@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import { ArrowRight, ArrowUpRight, Phone, Plus } from "lucide-react";
 import { VOIES } from "../lib/nationalite";
-import { MOTION_EASE, SPRING_PILL, swapProps } from "../lib/motion";
+import { MOTION_EASE, SPRING_PILL } from "../lib/motion";
 import { TextMaskReveal } from "./motion/MotionPrimitives";
 import { NumberTicker } from "./ui/chic-21st";
 
@@ -106,7 +106,6 @@ const OQTF_DELAIS = [
     procedure:
       "Recours devant le tribunal administratif dans les 48 heures en cas de placement en centre de rétention.",
     juridiction: "Tribunal administratif compétent",
-    action: "Transmettez immédiatement l’arrêté et vos justificatifs d’attaches en France.",
   },
   {
     id: "7j",
@@ -115,7 +114,6 @@ const OQTF_DELAIS = [
     procedure:
       "Recours devant le tribunal administratif dans les 7 jours ; le juge unique statue dans un délai de 15 jours.",
     juridiction: "Tribunal administratif · Juge unique",
-    action: "Envoyez l’arrêté, l’avis de passage postal et vos preuves de résidence.",
   },
   {
     id: "1m",
@@ -124,7 +122,6 @@ const OQTF_DELAIS = [
     procedure:
       "Recours dans le mois suivant la notification dans le cas général ; jugement en formation collégiale sous 6 mois.",
     juridiction: "Tribunal administratif · Formation collégiale",
-    action: "Rassemblez récépissés, preuves de résidence, contrat de travail ou liens familiaux.",
   },
 ];
 
@@ -137,7 +134,8 @@ const OQTF_GLOSSAIRE = [
 ];
 
 /* ==========================================================================
-   1. URGENCE OQTF — STRUCTURE IMK 3 COLONNES COMPARATIVES SUR PLATEAU BLANC
+   1. URGENCE OQTF — INTERLUDE ARCHITECTURAL OBSIDIENNE & BRONZE CHAMPAGNE
+   Un seul temps de contraste profond sur la page pour marquer l’urgence et la gravité.
    ========================================================================== */
 export function SejourOQTF({ sectionRef }) {
   const [activeIdx, setActiveIdx] = useState(0);
@@ -145,28 +143,32 @@ export function SejourOQTF({ sectionRef }) {
   const reduceMotion = Boolean(useReducedMotion());
 
   return (
-    <section className="imk-band" id="sejour-oqtf" ref={sectionRef} aria-labelledby="oqtf-title">
-      <div className="imk-plate">
-        {/* En-tête lumineux + appel immédiat */}
-        <div className="imk-oqtf-head">
+    <section
+      className="arch-section arch-oqtf-interlude"
+      id="sejour-oqtf"
+      ref={sectionRef}
+      aria-labelledby="oqtf-title"
+    >
+      <div className="arch-shell">
+        <div className="arch-oqtf-top">
           <div>
-            <span className="imk-eyebrow">URGENCE OQTF · LOI 2024-42</span>
-            <TextMaskReveal as="h2" className="imk-h2" id="oqtf-title">
+            <span className="arch-eyebrow is-bronze">URGENCE OQTF · LOI 2024-42</span>
+            <TextMaskReveal as="h2" className="arch-h2 is-light" id="oqtf-title">
               Vous avez reçu une OQTF ?
             </TextMaskReveal>
           </div>
-          <div className="imk-oqtf-actions">
-            <a href="tel:0671429695" className="imk-btn-ink">
+          <div className="arch-oqtf-actions">
+            <a href="tel:0671429695" className="arch-btn-light">
               <Phone size={15} aria-hidden="true" /> Appeler le 06 71 42 96 95
             </a>
-            <a href="#contact" className="imk-underline-link">
+            <a href="#contact" className="arch-link-light">
               ou prendre rendez-vous
             </a>
           </div>
         </div>
 
-        {/* 3 colonnes comparatives côte à côte (48H | 7 JOURS | 1 MOIS) */}
-        <div className="imk-oqtf-cols" role="tablist" aria-label="Délais de recours OQTF">
+        {/* Règle chronométrique 3 colonnes par filets fins */}
+        <div className="arch-oqtf-ruler" role="tablist" aria-label="Délais de recours OQTF">
           {OQTF_DELAIS.map((col, idx) => {
             const isActive = idx === activeIdx;
             return (
@@ -176,55 +178,54 @@ export function SejourOQTF({ sectionRef }) {
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => setActiveIdx(idx)}
-                className={`imk-oqtf-col ${isActive ? "is-active" : ""}`}
+                className={`arch-oqtf-col ${isActive ? "is-active" : ""}`}
               >
                 {isActive && (
                   <motion.span
-                    layoutId="imk-oqtf-top-bar"
-                    className="imk-oqtf-top-bar"
+                    layoutId="arch-oqtf-bar"
+                    className="arch-oqtf-bar"
                     transition={SPRING_PILL}
                     aria-hidden="true"
                   />
                 )}
-                <span className="imk-oqtf-big">{col.delai}</span>
-                <strong className="imk-oqtf-case">{col.titre}</strong>
-                <p className="imk-oqtf-desc">{col.procedure}</p>
-                <span className="imk-oqtf-jur">{col.juridiction}</span>
+                <span className="arch-oqtf-big">{col.delai}</span>
+                <strong className="arch-oqtf-case">{col.titre}</strong>
+                <p className="arch-oqtf-desc">{col.procedure}</p>
+                <span className="arch-oqtf-jur">{col.juridiction}</span>
               </button>
             );
           })}
         </div>
 
-        {/* Bande basse : 3 réflexes immédiats + En clair */}
-        <div className="imk-oqtf-bottom">
-          <ol className="imk-oqtf-steps">
+        <div className="arch-oqtf-foot">
+          <ol className="arch-oqtf-steps">
             {OQTF_STEPS.map((step, idx) => (
               <li key={step}>
-                <span className="imk-mono-num">{String(idx + 1).padStart(2, "0")}</span>
+                <span className="arch-idx-num is-bronze">{String(idx + 1).padStart(2, "0")}</span>
                 <span>{step}</span>
               </li>
             ))}
           </ol>
 
-          <div className="imk-oqtf-meta">
-            <p className="imk-oqtf-note">
+          <div className="arch-oqtf-meta">
+            <p className="arch-oqtf-note">
               <strong>Vérifiez la mention sur l’arrêté :</strong> les délais dépendent de votre
               situation. Régime particulier pour les personnes déboutées de l’asile, à vérifier au
               rendez-vous.
             </p>
             <button
               type="button"
-              className={`imk-gloss-btn ${glossOpen ? "is-open" : ""}`}
+              className={`arch-gloss-btn ${glossOpen ? "is-open" : ""}`}
               aria-expanded={glossOpen}
               onClick={() => setGlossOpen((v) => !v)}
             >
               <span>En clair (Recours &amp; Effet suspensif)</span>
-              <Plus size={15} aria-hidden="true" />
+              <Plus size={14} aria-hidden="true" />
             </button>
             <AnimatePresence initial={false}>
               {glossOpen && (
                 <motion.ul
-                  className="imk-gloss-list"
+                  className="arch-gloss-list"
                   initial={reduceMotion ? false : { opacity: 0, height: 0 }}
                   animate={{ opacity: 1, height: "auto" }}
                   exit={reduceMotion ? undefined : { opacity: 0, height: 0 }}
@@ -246,59 +247,67 @@ export function SejourOQTF({ sectionRef }) {
 }
 
 /* ==========================================================================
-   2. TITRES DE SÉJOUR — LISTE FLÉCHÉE ÉDITORIALE IMK.CA (imk-scroll-3.png)
+   2. TITRES DE SÉJOUR — INDEX TYPOGRAPHIQUE XXL PAR FILETS (ZÉRO BOÎTES)
    ========================================================================== */
 export function TitresSejour({ sectionRef }) {
   const [openIdx, setOpenIdx] = useState(0);
   const reduceMotion = Boolean(useReducedMotion());
 
   return (
-    <section className="imk-band" id="titres-sejour" ref={sectionRef} aria-labelledby="titres-title">
-      <div className="imk-shell imk-arrow-layout">
-        <div className="imk-arrow-aside">
-          <span className="imk-eyebrow">TITRES DE SÉJOUR</span>
-          <TextMaskReveal as="h2" className="imk-h2-sm" id="titres-title">
-            Quatre situations fréquentes en préfecture.
-          </TextMaskReveal>
-          <p className="imk-aside-copy">
-            Du dépôt sur l’ANEF jusqu’au recours contentieux en cas de silence ou de refus.
-          </p>
-          <a href="#faq-sejour" className="imk-underline-link">
-            Questions fréquentes sur le séjour
-          </a>
+    <section
+      className="arch-section arch-titres"
+      id="titres-sejour"
+      ref={sectionRef}
+      aria-labelledby="titres-title"
+    >
+      <div className="arch-shell">
+        <div className="arch-section-head">
+          <div>
+            <span className="arch-eyebrow">TITRES DE SÉJOUR</span>
+            <TextMaskReveal as="h2" className="arch-h2" id="titres-title">
+              Quatre situations fréquentes en préfecture.
+            </TextMaskReveal>
+          </div>
+          <div className="arch-head-aside">
+            <p>Du dépôt sur l’ANEF jusqu’au recours contentieux en cas de silence ou de refus.</p>
+            <a href="#faq-sejour" className="arch-link-quiet">
+              Questions fréquentes sur le séjour
+            </a>
+          </div>
         </div>
 
-        <div className="imk-arrow-list">
+        <div className="arch-index-list">
           {SEJOUR_SITUATIONS.map((sit, idx) => {
             const isOpen = openIdx === idx;
             return (
-              <div key={sit.num} className={`imk-arrow-item ${isOpen ? "is-open" : ""}`}>
+              <div key={sit.num} className={`arch-index-row ${isOpen ? "is-open" : ""}`}>
                 <button
                   type="button"
-                  className="imk-arrow-trigger"
+                  className="arch-index-trigger"
                   aria-expanded={isOpen}
                   onClick={() => setOpenIdx(isOpen ? -1 : idx)}
                 >
-                  <ArrowRight size={17} className="imk-arrow-icon" aria-hidden="true" />
-                  <span className="imk-arrow-title">{sit.title}</span>
-                  <span className="imk-arrow-badge">{sit.badge}</span>
+                  <span className="arch-idx-num">{sit.num}</span>
+                  <span className="arch-index-title">{sit.title}</span>
+                  <span className="arch-index-badge">{sit.badge}</span>
+                  <ArrowRight size={18} className="arch-index-arrow" aria-hidden="true" />
                 </button>
 
                 <AnimatePresence initial={false}>
                   {isOpen && (
                     <motion.div
-                      className="imk-arrow-panel"
+                      className="arch-index-panel"
                       initial={reduceMotion ? false : { opacity: 0, height: 0 }}
                       animate={{ opacity: 1, height: "auto" }}
                       exit={reduceMotion ? undefined : { opacity: 0, height: 0 }}
                       transition={
-                        reduceMotion ? { duration: 0 } : { duration: 0.26, ease: MOTION_EASE }
+                        reduceMotion ? { duration: 0 } : { duration: 0.28, ease: MOTION_EASE }
                       }
                     >
-                      <div className="imk-arrow-panel-inner">
+                      <div className="arch-index-panel-inner">
                         <p>{sit.detail}</p>
                         {sit.notes && (
-                          <ul className="imk-gloss-inline">
+                          <ul className="arch-gloss-inline">
                             {sit.notes.map((n) => (
                               <li key={n.t}>
                                 <strong>{n.t}</strong> : {n.d}
@@ -306,18 +315,18 @@ export function TitresSejour({ sectionRef }) {
                             ))}
                           </ul>
                         )}
-                        <div className="imk-arrow-links">
+                        <div className="arch-index-links">
                           {sit.secondaryHref ? (
                             <>
-                              <a href={sit.secondaryHref} className="imk-underline-link">
+                              <a href={sit.secondaryHref} className="arch-link-quiet">
                                 {sit.secondaryLabel}
                               </a>
-                              <a href={sit.ctaHref} className="imk-muted-link">
+                              <a href={sit.ctaHref} className="arch-muted-link">
                                 {sit.ctaLabel} <ArrowUpRight size={14} aria-hidden="true" />
                               </a>
                             </>
                           ) : (
-                            <a href={sit.ctaHref} className="imk-underline-link">
+                            <a href={sit.ctaHref} className="arch-link-quiet">
                               Prendre rendez-vous
                             </a>
                           )}
@@ -336,7 +345,8 @@ export function TitresSejour({ sectionRef }) {
 }
 
 /* ==========================================================================
-   3. LES 8 VOIES DU CODE CIVIL — INDEX FLÉCHÉ IMK + PLANCHE PHOTO 2K
+   3. LES 8 VOIES DU CODE CIVIL — GALERIE MUSÉALE SPLIT PLEIN CADRE
+   Index typographique silencieux à gauche + Planche photographique 2K cinématique à droite.
    ========================================================================== */
 export function NationalityPaths({ sectionRef }) {
   const reduceMotion = Boolean(useReducedMotion());
@@ -345,24 +355,30 @@ export function NationalityPaths({ sectionRef }) {
   const activeAsset = VOIES_GALLERY_ASSETS[activeIndex] || VOIES_GALLERY_ASSETS[0];
 
   return (
-    <section className="imk-band" id="nationalite" ref={sectionRef} aria-labelledby="voies-title">
-      <div className="imk-plate">
-        <div className="imk-section-top">
+    <section
+      className="arch-section arch-voies"
+      id="nationalite"
+      ref={sectionRef}
+      aria-labelledby="voies-title"
+    >
+      <div className="arch-shell">
+        <div className="arch-section-head">
           <div>
-            <span className="imk-eyebrow">NATIONALITÉ FRANÇAISE · CODE CIVIL</span>
-            <TextMaskReveal as="h2" className="imk-h2" id="voies-title">
+            <span className="arch-eyebrow">NATIONALITÉ FRANÇAISE · CODE CIVIL</span>
+            <TextMaskReveal as="h2" className="arch-h2" id="voies-title">
               Les 8 voies d’accès à la nationalité.
             </TextMaskReveal>
           </div>
-          <div className="imk-reforme-tags" id="naturalisation">
+          <div className="arch-reforme-pills" id="naturalisation">
             <span>Réforme 2026 · Niveau B2</span>
             <span>Examen civique</span>
           </div>
         </div>
 
-        <div className="imk-voies-grid">
+        <div className="arch-museum-grid">
+          {/* Index éditorial des 8 voies */}
           <div
-            className="imk-voies-list"
+            className="arch-museum-index"
             role="tablist"
             aria-label="Choisir l’une des 8 voies du Code civil"
           >
@@ -376,62 +392,69 @@ export function NationalityPaths({ sectionRef }) {
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => setActiveIndex(i)}
-                  className={`imk-voie-btn ${isSelected ? "is-selected" : ""}`}
+                  onMouseEnter={() => setActiveIndex(i)}
+                  className={`arch-museum-tab ${isSelected ? "is-selected" : ""}`}
                 >
                   {isSelected && (
                     <motion.span
-                      layoutId="imk-voie-rail"
-                      className="imk-voie-rail"
+                      layoutId="arch-voie-indicator"
+                      className="arch-museum-indicator"
                       transition={SPRING_PILL}
                       aria-hidden="true"
                     />
                   )}
-                  <ArrowRight size={15} className="imk-voie-arrow" aria-hidden="true" />
-                  <span className="imk-voie-label">{asset.shortTab}</span>
-                  <span className="imk-voie-art">{voie.article.replace(" C. civ.", "")}</span>
+                  <span className="arch-idx-num">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="arch-museum-tab-title">{asset.shortTab}</span>
+                  <span className="arch-museum-tab-art">{voie.article.replace(" C. civ.", "")}</span>
                 </button>
               );
             })}
           </div>
 
-          <div className="imk-voie-stage">
+          {/* Planche photographique 2K + cartouche juridique épuré */}
+          <div className="arch-museum-stage">
             <AnimatePresence mode="wait">
-              <motion.div
+              <motion.article
                 key={activeVoie.id}
-                className="imk-voie-card"
-                {...swapProps(reduceMotion)}
+                className="arch-museum-plate"
+                initial={reduceMotion ? false : { opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={reduceMotion ? undefined : { opacity: 0, y: -8 }}
+                transition={{ duration: 0.36, ease: MOTION_EASE }}
               >
-                {activeAsset.image && (
-                  <figure className="imk-voie-figure">
-                    <img
-                      src={activeAsset.image}
-                      alt={activeAsset.alt}
-                      width="1200"
-                      height="750"
-                      loading="lazy"
-                    />
-                  </figure>
-                )}
+                <figure className="arch-museum-photo">
+                  <motion.img
+                    key={activeAsset.image}
+                    src={activeAsset.image}
+                    alt={activeAsset.alt}
+                    width="1200"
+                    height="800"
+                    loading="lazy"
+                    initial={reduceMotion ? false : { scale: 1.06 }}
+                    animate={{ scale: 1 }}
+                    transition={{ duration: 0.85, ease: MOTION_EASE }}
+                  />
+                </figure>
 
-                <div className="imk-voie-body">
-                  <div className="imk-voie-meta">
+                <div className="arch-museum-body">
+                  <div className="arch-museum-meta">
                     <span>VOIE {String(activeIndex + 1).padStart(2, "0")} / 08</span>
                     <span>{activeVoie.article}</span>
                   </div>
                   <h3>{activeVoie.title}</h3>
-                  <p className="imk-voie-short">{activeVoie.short}</p>
-                  <p className="imk-voie-text">{activeVoie.text}</p>
+                  <p className="arch-museum-short">{activeVoie.short}</p>
+                  <p className="arch-museum-text">{activeVoie.text}</p>
 
-                  <div className="imk-voie-actions">
-                    <Link to="/diagnostic" className="imk-btn-ink">
+                  <div className="arch-museum-actions">
+                    <Link to="/diagnostic" className="arch-btn-ink">
                       Diagnostic gratuit (3 min)
                     </Link>
-                    <Link to={`/nationalite#${activeVoie.id}`} className="imk-underline-link">
+                    <Link to={`/nationalite#${activeVoie.id}`} className="arch-link-quiet">
                       Conditions complètes <ArrowUpRight size={14} aria-hidden="true" />
                     </Link>
                   </div>
 
-                  <p className="imk-sources">
+                  <p className="arch-sources">
                     Sources officielles 2026 :{" "}
                     <a
                       href="https://www.service-public.gouv.fr/particuliers/vosdroits/F11926"
@@ -459,7 +482,7 @@ export function NationalityPaths({ sectionRef }) {
                     )}
                   </p>
                 </div>
-              </motion.div>
+              </motion.article>
             </AnimatePresence>
           </div>
         </div>
@@ -469,13 +492,18 @@ export function NationalityPaths({ sectionRef }) {
 }
 
 /* ==========================================================================
-   4. EMPLOYEURS & DRH — SPLIT ÉDITORIAL 50/50 IMK.CA (imk-scroll-4.png)
+   4. EMPLOYEURS & DRH — DIPTYQUE ARCHITECTURAL 50/50
    ========================================================================== */
 export function Employers({ sectionRef }) {
   return (
-    <section className="imk-band" id="employeurs" ref={sectionRef} aria-labelledby="emp-title">
-      <div className="imk-shell imk-emp-split">
-        <figure className="imk-emp-photo">
+    <section
+      className="arch-section arch-emp"
+      id="employeurs"
+      ref={sectionRef}
+      aria-labelledby="emp-title"
+    >
+      <div className="arch-shell arch-emp-grid">
+        <figure className="arch-emp-photo">
           <img
             src="/assets/img/employeurs-rh-paris-2k.jpg"
             alt="Responsable RH et jeune diplômé lors d’un entretien dans un bureau parisien lumineux"
@@ -485,17 +513,17 @@ export function Employers({ sectionRef }) {
           />
         </figure>
 
-        <div className="imk-emp-copy">
-          <span className="imk-eyebrow">EMPLOYEURS &amp; DRH</span>
-          <TextMaskReveal as="h2" className="imk-h2-sm" id="emp-title">
+        <div className="arch-emp-copy">
+          <span className="arch-eyebrow">EMPLOYEURS &amp; DRH</span>
+          <TextMaskReveal as="h2" className="arch-h2-sm" id="emp-title">
             Recrutement d’un diplômé étranger : sécurisez le changement de statut.
           </TextMaskReveal>
-          <p className="imk-aside-copy">
+          <p className="arch-emp-lead">
             Vérification d’éligibilité avant promesse d’embauche, autorisation de travail et suivi
             du dossier étudiant vers salarié ou passeport talent.
           </p>
 
-          <dl className="imk-emp-ledger">
+          <dl className="arch-emp-ledger">
             <div>
               <dt>Audit avant embauche (déduit du forfait)</dt>
               <dd>
@@ -510,8 +538,8 @@ export function Employers({ sectionRef }) {
             </div>
           </dl>
 
-          <a href="#contact" className="imk-underline-link">
-            Planifier un audit RH
+          <a href="#contact" className="arch-link-quiet">
+            Planifier un audit RH <ArrowUpRight size={14} aria-hidden="true" />
           </a>
         </div>
       </div>
