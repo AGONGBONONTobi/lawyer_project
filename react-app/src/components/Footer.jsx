@@ -13,7 +13,7 @@ export default function Footer() {
             </span>
             <span className="brand-text">
               <span className="brand-name">Moradéké Badirou</span>
-              <span className="brand-role">Avocate — Barreau de Paris</span>
+              <span className="brand-role">Avocate au Barreau de Paris</span>
             </span>
           </a>
           <p>
@@ -55,7 +55,7 @@ export default function Footer() {
       <div className="footer-bottom">
         <div className="container footer-bottom-inner">
           <div className="footer-legal-copy">
-            <p>&copy; {year} Maître Moradéké Badirou — Avocate au Barreau de Paris.</p>
+            <p>&copy; {year} Maître Moradéké Badirou, Avocate au Barreau de Paris.</p>
             <p className="footer-disclaimer">
               Les informations présentées sur ce site sont fournies à titre indicatif et ne
               constituent pas une consultation juridique.

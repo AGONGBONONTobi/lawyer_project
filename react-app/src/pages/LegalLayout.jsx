@@ -15,7 +15,7 @@ export default function LegalLayout({ eyebrow = "Informations légales", title, 
             </span>
             <span className="brand-text">
               <span className="brand-name">Moradéké Badirou</span>
-              <span className="brand-role">Avocate — Barreau de Paris</span>
+              <span className="brand-role">Avocate au Barreau de Paris</span>
             </span>
           </Link>
           <Link className="legal-back" to="/">← Retour à l'accueil</Link>

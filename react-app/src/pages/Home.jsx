@@ -46,7 +46,7 @@ export default function Home() {
   return (
     <>
       <PageMeta
-        title="Maître Moradéké Badirou – Avocate en nationalité française et droit des étrangers | Paris 17e"
+        title="Maître Moradéké Badirou, Avocate en nationalité française et droit des étrangers | Paris 17e"
         description="Nationalité française, naturalisation, certificat de nationalité, titres de séjour et droit de la famille. Maître Moradéké Badirou vous accompagne à Paris 17e et à distance."
       />
       <a className="skip-link" href="#main">Aller au contenu</a>

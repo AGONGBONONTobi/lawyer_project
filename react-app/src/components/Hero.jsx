@@ -32,7 +32,7 @@ export default function Hero({ sectionRef }) {
           </TextMaskReveal>
 
           <motion.p className="mpe-hero-polene-accroche" {...fadeUp(0.19)}>
-            Devenez français — ou vérifiez si vous l’êtes déjà.
+            Devenez français, ou vérifiez si vous l’êtes déjà.
           </motion.p>
 
           <motion.p className="mpe-hero-polene-lead" {...fadeUp(0.25)}>
