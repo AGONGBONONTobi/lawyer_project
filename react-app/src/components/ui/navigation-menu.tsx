@@ -123,7 +123,7 @@ export function AnimatedNavFramer({ activeSection }: AnimatedNavProps) {
             })}
           </ul>
           <a href="#contact" className="mpe-nav-cta-polene">
-            Prendre rendez-vous
+            Rendez-vous
           </a>
         </nav>
 

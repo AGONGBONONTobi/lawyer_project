@@ -1947,6 +1947,9 @@ footer.site-footer {
 }
 
 .mpe-hero-polene-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   margin: 0 0 18px;
   font-family: var(--font-mono);
   font-size: 0.76rem;
@@ -1954,6 +1957,15 @@ footer.site-footer {
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: #6E5225;
+}
+
+.mpe-hero-polene-kicker::before {
+  content: "";
+  display: inline-block;
+  width: 2px;
+  height: 14px;
+  background: var(--gold-aa, #8B6A37);
+  flex: none;
 }
 
 .mpe-hero-polene-title {
@@ -2522,7 +2534,8 @@ footer.site-footer {
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  border-radius: 18px;
+  border-radius: 6px;
+  border: 1px solid rgba(201, 164, 108, 0.14);
   overflow: hidden;
   isolation: isolate;
   color: #ffffff;
@@ -2533,7 +2546,7 @@ footer.site-footer {
   aspect-ratio: 4 / 3;
   min-height: 290px;
   box-shadow: 0 12px 30px rgba(18, 20, 19, 0.1);
-  transition: box-shadow 0.3s ease;
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
 @media (min-width: 720px) {
@@ -2545,7 +2558,13 @@ footer.site-footer {
 
 .v3-voie-card:hover,
 .v3-voie-card:focus-visible {
-  box-shadow: 0 20px 44px rgba(18, 20, 19, 0.2);
+  border-color: rgba(201, 164, 108, 0.6);
+  box-shadow: 0 20px 44px rgba(18, 20, 19, 0.22);
+}
+
+.mpe-diptych-caption {
+  padding-left: 12px;
+  border-left: 2px solid var(--gold-aa, #8B6A37);
 }
 
 .v3-voie-card:focus-visible {
