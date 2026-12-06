@@ -90,10 +90,11 @@ export function AnimatedNavFramer({ activeSection }: AnimatedNavProps) {
             src="/assets/img/moradeke-badirou-logo.png"
             alt=""
             className="mpe-brand-logo-img"
-            width="40"
-            height="40"
+            width="52"
+            height="34"
           />
-          <span>Moradéké Badirou</span>
+          <span className="mpe-brand-sep" aria-hidden="true" />
+          <span className="mpe-brand-name">Moradéké Badirou</span>
         </a>
 
         <nav aria-label="Navigation principale" className="mpe-nav">
