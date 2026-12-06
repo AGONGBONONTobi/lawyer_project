@@ -3,15 +3,7 @@ import type { KeyboardEvent as ReactKeyboardEvent } from "react";
 import { Menu, X } from "lucide-react";
 import { motion } from "motion/react";
 import { SPRING_PILL } from "../../lib/motion";
-
-const NAV_ITEMS = [
-  { id: "accompagnement", label: "Accompagnement", href: "#accompagnement", matches: ["accompagnement"] },
-  { id: "nationalite", label: "Nationalité", href: "#nationalite", matches: ["nationalite"] },
-  { id: "titres-sejour", label: "Titres de séjour", href: "#titres-sejour", matches: ["titres-sejour"] },
-  { id: "competences", label: "Domaines", href: "#competences", matches: ["competences"] },
-  { id: "presentation", label: "Le cabinet", href: "#presentation", matches: ["presentation"] },
-  { id: "faq", label: "Questions", href: "#faq", matches: ["faq"] },
-];
+import { useI18n } from "../../lib/i18n";
 
 type AnimatedNavProps = {
   activeSection?: string;
@@ -20,13 +12,23 @@ type AnimatedNavProps = {
 /**
  * Header plat et raffiné « Maison Parisienne Éditoriale » + Motion.dev :
  * Logo officiel + Moradéké Badirou, filet Or Champagne glissant (layoutId),
- * CTA rectangulaire 2px Prendre rendez-vous.
+ * sélecteur FR / EN et CTA rectangulaire 2px Rendez-vous.
  */
 export function AnimatedNavFramer({ activeSection }: AnimatedNavProps) {
+  const { lang, setLang, t } = useI18n();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const burgerRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLElement>(null);
+
+  const navItems = [
+    { id: "accompagnement", label: t.nav.accompagnement, href: "#accompagnement", matches: ["accompagnement"] },
+    { id: "nationalite", label: t.nav.nationalite, href: "#nationalite", matches: ["nationalite"] },
+    { id: "titres-sejour", label: t.nav.sejour, href: "#titres-sejour", matches: ["titres-sejour"] },
+    { id: "competences", label: t.nav.domaines, href: "#competences", matches: ["competences"] },
+    { id: "presentation", label: t.nav.cabinet, href: "#presentation", matches: ["presentation"] },
+    { id: "faq", label: t.nav.questions, href: "#faq", matches: ["faq"] },
+  ];
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -64,7 +66,7 @@ export function AnimatedNavFramer({ activeSection }: AnimatedNavProps) {
     if (!open || event.key !== "Tab") return;
     const focusables = [
       burgerRef.current,
-      ...Array.from(menuRef.current?.querySelectorAll<HTMLElement>("a[href]") ?? []),
+      ...Array.from(menuRef.current?.querySelectorAll<HTMLElement>("a[href], button") ?? []),
     ].filter(Boolean) as HTMLElement[];
     if (!focusables.length) return;
     const first = focusables[0];
@@ -85,7 +87,7 @@ export function AnimatedNavFramer({ activeSection }: AnimatedNavProps) {
       onKeyDown={trapFocus}
     >
       <div className="mpe-header-inner">
-        <a href="#accueil" className="mpe-brand-polene" aria-label="Maître Moradéké Badirou — Accueil">
+        <a href="#accueil" className="mpe-brand-polene" aria-label="Maître Moradéké Badirou">
           <img
             src="/assets/img/moradeke-badirou-logo.png"
             alt=""
@@ -99,7 +101,7 @@ export function AnimatedNavFramer({ activeSection }: AnimatedNavProps) {
 
         <nav aria-label="Navigation principale" className="mpe-nav">
           <ul className="mpe-nav-links">
-            {NAV_ITEMS.map((item) => {
+            {navItems.map((item) => {
               const isActive = Boolean(activeSection && item.matches.includes(activeSection));
               return (
                 <li key={item.id}>
@@ -122,14 +124,41 @@ export function AnimatedNavFramer({ activeSection }: AnimatedNavProps) {
               );
             })}
           </ul>
+          <div className="mpe-lang-switch" role="group" aria-label="Langue / Language">
+            <button
+              type="button"
+              className={`mpe-lang-btn ${lang === "fr" ? "is-active" : ""}`}
+              aria-pressed={lang === "fr"}
+              onClick={() => setLang("fr")}
+            >
+              FR
+            </button>
+            <span className="mpe-lang-sep" aria-hidden="true">/</span>
+            <button
+              type="button"
+              className={`mpe-lang-btn ${lang === "en" ? "is-active" : ""}`}
+              aria-pressed={lang === "en"}
+              onClick={() => setLang("en")}
+            >
+              EN
+            </button>
+          </div>
           <a href="#contact" className="mpe-nav-cta-polene">
-            Rendez-vous
+            {t.nav.rdv}
           </a>
         </nav>
 
         <div className="mpe-mobile-actions">
+          <button
+            type="button"
+            className="mpe-lang-mobile"
+            onClick={() => setLang(lang === "fr" ? "en" : "fr")}
+            aria-label={lang === "fr" ? "Switch to English" : "Passer en français"}
+          >
+            {lang === "fr" ? "EN" : "FR"}
+          </button>
           <a href="#contact" className="mpe-nav-cta-polene mpe-mobile-rdv">
-            Rendez-vous
+            {t.nav.rdv}
           </a>
           <button
             ref={burgerRef}
@@ -148,7 +177,7 @@ export function AnimatedNavFramer({ activeSection }: AnimatedNavProps) {
       {open && (
         <nav id="site-menu" ref={menuRef} aria-label="Menu mobile" className="mpe-mobile-drawer">
           <ul className="mpe-mobile-links">
-            {NAV_ITEMS.map((item) => {
+            {navItems.map((item) => {
               const isActive = Boolean(activeSection && item.matches.includes(activeSection));
               return (
                 <li key={item.id}>
@@ -166,10 +195,10 @@ export function AnimatedNavFramer({ activeSection }: AnimatedNavProps) {
           </ul>
           <div className="mpe-mobile-drawer-footer">
             <a href="#contact" className="mpe-btn mpe-btn-primary" onClick={() => setOpen(false)}>
-              Prendre rendez-vous
+              {t.nav.prendreRdv}
             </a>
             <a href="tel:0671429695" className="mpe-btn mpe-btn-outline" onClick={() => setOpen(false)}>
-              Appeler · 06 71 42 96 95
+              {t.nav.appeler}
             </a>
           </div>
         </nav>

@@ -1,5 +1,7 @@
 import { Routes, Route, Navigate } from "react-router-dom";
 import { MotionConfig } from "motion/react";
+import { LanguageProvider } from "./lib/i18n";
+import CookieBanner from "./components/CookieBanner";
 import IconSprite from "./components/IconSprite";
 import ScrollToTop from "./components/ScrollToTop";
 import Home from "./pages/Home";
@@ -16,10 +18,11 @@ import { RequireAuth } from "./pages/admin/AdminLayout";
 
 function App() {
   return (
-    <MotionConfig reducedMotion="user">
-      <IconSprite />
-      <ScrollToTop />
-      <Routes>
+    <LanguageProvider>
+      <MotionConfig reducedMotion="user">
+        <IconSprite />
+        <ScrollToTop />
+        <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/nationalite" element={<Nationalite />} />
         <Route path="/diagnostic" element={<Diagnostic />} />
@@ -48,7 +51,9 @@ function App() {
         />
         <Route path="/admin" element={<Navigate to="/admin/agenda" replace />} />
       </Routes>
+      <CookieBanner />
     </MotionConfig>
+    </LanguageProvider>
   );
 }
 

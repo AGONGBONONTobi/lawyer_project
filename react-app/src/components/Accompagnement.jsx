@@ -2,34 +2,8 @@ import { useRef, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { MOTION_EASE, SPRING_PILL, revealProps, useScrollParallax } from "../lib/motion";
+import { useI18n } from "../lib/i18n";
 import { CurtainReveal, HairlineDraw, TextMaskReveal } from "./motion/MotionPrimitives";
-
-const ETAPES = [
-  {
-    num: "01",
-    title: "Écoute et bilan d’une heure",
-    desc: "On fait le point sur votre parcours, vos actes d’état civil et les voies ouvertes. Vous repartez avec une feuille de route claire et personnalisée.",
-    detail: "Au cabinet (Paris 17e) ou en visioconférence, en français, anglais ou italien.",
-  },
-  {
-    num: "02",
-    title: "Constitution du dossier",
-    desc: "Liste précise des justificatifs adaptés à votre situation, contrôle des traductions et rédaction juridique avant tout envoi.",
-    detail: "Chaque pièce est relue avec vous pour éviter les motifs de refus ou d’irrecevabilité dès le dépôt.",
-  },
-  {
-    num: "03",
-    title: "Dépôt et suivi en préfecture",
-    desc: "Dépôt sur l’ANEF ou en préfecture, suivi des délais, relances quand le dossier bloque et réponse aux demandes complémentaires.",
-    detail: "Chaque courrier de l’administration vous est expliqué simplement, avec la marche à suivre immédiate.",
-  },
-  {
-    num: "04",
-    title: "Préparation d’entretien ou recours",
-    desc: "Entraînement concret pour l’entretien d’assimilation et les règles 2026 (niveau B2, examen civique), ou recours en cas de refus ou d’ajournement.",
-    detail: "Maître Badirou vous représente aussi devant le tribunal administratif si la décision doit être contestée.",
-  },
-];
 
 /**
  * Accompagnement — Diptyque Norm Architects + Steps interactifs 21st.dev
@@ -37,6 +11,8 @@ const ETAPES = [
  */
 export default function Accompagnement({ sectionRef }) {
   const reduceMotion = Boolean(useReducedMotion());
+  const { t } = useI18n();
+  const a = t.accomp;
   const portraitRef = useRef(null);
   const [activeStep, setActiveStep] = useState(0);
   useScrollParallax(portraitRef, { distance: 2.5, disabled: reduceMotion });
@@ -50,7 +26,6 @@ export default function Accompagnement({ sectionRef }) {
     >
       <div className="mpe-diptych-shell">
         <div className="mpe-diptych-grid">
-          {/* Colonne gauche : Portrait sans cadre lourd */}
           <div className="mpe-diptych-media">
             <CurtainReveal className="mpe-diptych-portrait">
               <figure style={{ margin: 0, width: "100%", height: "100%", overflow: "hidden" }}>
@@ -64,29 +39,24 @@ export default function Accompagnement({ sectionRef }) {
                 />
               </figure>
             </CurtainReveal>
-            <p className="mpe-diptych-caption">
-              MAÎTRE MORADÉKÉ BADIROU · SUIVI PERSONNEL AU CABINET OU EN VISIO
-            </p>
+            <p className="mpe-diptych-caption">{a.caption}</p>
           </div>
 
-          {/* Colonne droite : Accompagnement humain de A à Z + stepper chic 21st.dev */}
           <div className="mpe-diptych-copy">
-            <span className="mpe-diptych-eyebrow">ACCOMPAGNEMENT</span>
+            <span className="mpe-diptych-eyebrow">{a.eyebrow}</span>
 
             <TextMaskReveal as="h2" className="mpe-diptych-title" id="accomp-title">
-              Un seul avocat à vos côtés, du premier rendez-vous jusqu’à la décision.
+              {a.title}
             </TextMaskReveal>
 
             <motion.p className="mpe-diptych-lead" {...revealProps(reduceMotion, { delay: 0.1 })}>
-              Les démarches en préfecture ou sur l’ANEF sont souvent longues et difficiles à lire.
-              Au cabinet, vous échangez directement avec Maître Moradéké Badirou : chaque pièce est
-              vérifiée ensemble et chaque courrier de l’administration vous est expliqué simplement.
+              {a.lead}
             </motion.p>
 
             <HairlineDraw className="mpe-diptych-rule" delay={0.14} />
 
-            <div className="mpe-21-stepper" role="tablist" aria-label="Étapes de l’accompagnement">
-              {ETAPES.map((etape, index) => {
+            <div className="mpe-21-stepper" role="tablist" aria-label={a.eyebrow}>
+              {a.steps.map((etape, index) => {
                 const isActive = index === activeStep;
                 return (
                   <button
@@ -133,8 +103,7 @@ export default function Accompagnement({ sectionRef }) {
 
             <motion.div className="mpe-diptych-cta" {...revealProps(reduceMotion, { delay: 0.22 })}>
               <a href="#contact" className="mpe-text-cta">
-                Prendre rendez-vous pour un premier bilan{" "}
-                <ArrowRight size={14} aria-hidden="true" />
+                {a.cta} <ArrowRight size={14} aria-hidden="true" />
               </a>
             </motion.div>
           </div>

@@ -3,6 +3,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { ArrowDown, Mail, MapPin, Phone, Send, Video } from "lucide-react";
 import CalendlyEmbed from "./CalendlyEmbed";
 import { revealProps } from "../lib/motion";
+import { useI18n } from "../lib/i18n";
 import { TextMaskReveal } from "./motion/MotionPrimitives";
 
 // ── Configuration EmailJS ─────────────────────────────────────────────────────
@@ -13,11 +14,11 @@ const EMAILJS_PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY || "3yD_3mK4P
 const DESTINATAIRE = "moradeke.badirou@avocat.fr";
 const CALENDLY_OK = Boolean((import.meta.env.VITE_CALENDLY_URL || "").trim());
 
-const RDV_INFOS = [
-  { Icone: Phone, titre: "Par téléphone", texte: "06 71 42 96 95", href: "tel:0671429695" },
-  { Icone: Mail, titre: "Par e-mail", texte: DESTINATAIRE, href: `mailto:${DESTINATAIRE}` },
-  { Icone: MapPin, titre: "Au cabinet", texte: "2 rue Mariotte, 75017 Paris" },
-  { Icone: Video, titre: "En visio", texte: "Rendez-vous en ligne, en français, anglais ou italien" },
+const RDV_ICONS = [
+  { Icone: Phone, href: "tel:0671429695" },
+  { Icone: Mail, href: `mailto:${DESTINATAIRE}` },
+  { Icone: MapPin, href: null },
+  { Icone: Video, href: null },
 ];
 
 async function envoyerRequeteEmailJS(serviceId, templateParams) {
@@ -67,6 +68,9 @@ export default function Contact({ sectionRef }) {
   const [status, setStatus] = useState({ text: "", kind: "" });
   const [isLoading, setIsLoading] = useState(false);
   const reduceMotion = Boolean(useReducedMotion());
+  const { t, consent } = useI18n();
+  const c = t.contact;
+  const allowCalendly = CALENDLY_OK && (consent?.thirdParty ?? false);
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -103,7 +107,7 @@ export default function Contact({ sectionRef }) {
     }
 
     setIsLoading(true);
-    setStatus({ text: "Envoi en cours...", kind: "" });
+    setStatus({ text: c.sending, kind: "" });
 
     try {
       await envoyerAvecEmailJS({ nom, email, telephone, sujet, message });
@@ -125,14 +129,14 @@ export default function Contact({ sectionRef }) {
       <div className="kuem-hero-shell">
         <motion.div className="kuem-section-head v3-contact-head" {...revealProps(reduceMotion)}>
           <div>
-            <span className="kuem-eyebrow">PRENDRE RENDEZ-VOUS</span>
+            <span className="kuem-eyebrow">{c.eyebrow}</span>
             <TextMaskReveal as="h2" className="kuem-title">
-              Prendre rendez-vous.
+              {c.title}
             </TextMaskReveal>
           </div>
 
           <a href="#agenda" className="mpe-btn-polene-primary">
-            Choisir un créneau <ArrowDown size={15} style={{ marginLeft: 8 }} aria-hidden="true" />
+            {c.ctaSlot} <ArrowDown size={15} style={{ marginLeft: 8 }} aria-hidden="true" />
           </a>
         </motion.div>
 
@@ -142,47 +146,45 @@ export default function Contact({ sectionRef }) {
             className="v3-contact-anchor"
             {...revealProps(reduceMotion, { delay: 0.06, y: 24 })}
           >
-            {CALENDLY_OK ? (
+            {allowCalendly ? (
               <div className="v3-calendly-card">
-                <h3>Choisissez un créneau</h3>
+                <h3>{c.slotTitle}</h3>
                 <CalendlyEmbed />
-                <p className="v3-calendly-note">
-                  Rendez-vous au cabinet (2 rue Mariotte, 75017 Paris) ou en visioconférence.
-                </p>
+                <p className="v3-calendly-note">{c.slotNote}</p>
               </div>
             ) : (
               <div className="v3-calendly-card v3-calendly-card--repli">
-                <h3>Choisissez un créneau</h3>
-                <p className="v3-calendly-intro">
-                  Appelez le cabinet ou écrivez-nous : Maître Moradéké Badirou vous propose un
-                  créneau adapté, au cabinet à Paris 17e ou en visioconférence.
-                </p>
+                <h3>{c.slotTitle}</h3>
+                <p className="v3-calendly-intro">{c.slotIntro}</p>
                 <ul className="v3-rdv-infos">
-                  {RDV_INFOS.map(({ Icone, titre, texte, href }, idx) => (
-                    <motion.li
-                      key={titre}
-                      {...revealProps(reduceMotion, { delay: 0.08 + idx * 0.06, y: 14 })}
-                      whileHover={reduceMotion ? undefined : { y: -2 }}
-                    >
-                      <span className="v3-rdv-icone" aria-hidden="true">
-                        <Icone size={19} />
-                      </span>
-                      <span>
-                        <span className="v3-rdv-titre">{titre}</span>
-                        {href ? (
-                          <a className="v3-rdv-texte" href={href}>
-                            {texte}
-                          </a>
-                        ) : (
-                          <span className="v3-rdv-texte">{texte}</span>
-                        )}
-                      </span>
-                    </motion.li>
-                  ))}
+                  {c.infos.map(({ titre, texte }, idx) => {
+                    const { Icone, href } = RDV_ICONS[idx];
+                    return (
+                      <motion.li
+                        key={titre}
+                        {...revealProps(reduceMotion, { delay: 0.08 + idx * 0.06, y: 14 })}
+                        whileHover={reduceMotion ? undefined : { y: -2 }}
+                      >
+                        <span className="v3-rdv-icone" aria-hidden="true">
+                          <Icone size={19} />
+                        </span>
+                        <span>
+                          <span className="v3-rdv-titre">{titre}</span>
+                          {href ? (
+                            <a className="v3-rdv-texte" href={href}>
+                              {texte}
+                            </a>
+                          ) : (
+                            <span className="v3-rdv-texte">{texte}</span>
+                          )}
+                        </span>
+                      </motion.li>
+                    );
+                  })}
                 </ul>
                 <a href="tel:0671429695" className="mpe-btn-polene-primary">
                   <Phone size={15} style={{ marginRight: 8 }} aria-hidden="true" />
-                  <span>Appeler le 06 71 42 96 95</span>
+                  <span>{c.callCta}</span>
                 </a>
               </div>
             )}
@@ -192,45 +194,38 @@ export default function Contact({ sectionRef }) {
             className="v3-form-card"
             {...revealProps(reduceMotion, { delay: 0.14, y: 24 })}
           >
-            <h3>Écrire au cabinet</h3>
+            <h3>{c.formTitle}</h3>
             <form className="contact-form kuem-contact-form" onSubmit={handleSubmit} noValidate>
               <div className="form-row">
-                <label htmlFor="name">Nom complet</label>
+                <label htmlFor="name">{c.nameLabel}</label>
                 <input type="text" id="name" name="name" required autoComplete="name" />
               </div>
               <div className="form-row form-row-split">
                 <div>
-                  <label htmlFor="email">Email</label>
+                  <label htmlFor="email">{c.emailLabel}</label>
                   <input type="email" id="email" name="email" required autoComplete="email" />
                 </div>
                 <div>
-                  <label htmlFor="phone">Téléphone</label>
+                  <label htmlFor="phone">{c.phoneLabel}</label>
                   <input type="tel" id="phone" name="phone" autoComplete="tel" />
                 </div>
               </div>
               <div className="form-row">
-                <label htmlFor="subject">Sujet</label>
-                <select id="subject" name="subject" defaultValue="Nationalité française (naturalisation, CNF…)">
-                  <option>Nationalité française (naturalisation, CNF…)</option>
-                  <option>Titre de séjour</option>
-                  <option>Ajournement ou refus</option>
-                  <option>Droit des étrangers</option>
-                  <option>Droit de la famille</option>
-                  <option>Autre demande</option>
+                <label htmlFor="subject">{c.subjectLabel}</label>
+                <select id="subject" name="subject" defaultValue={c.subjects[0]}>
+                  {c.subjects.map((subj) => (
+                    <option key={subj}>{subj}</option>
+                  ))}
                 </select>
               </div>
               <div className="form-row">
-                <label htmlFor="message">Message</label>
+                <label htmlFor="message">{c.messageLabel}</label>
                 <textarea id="message" name="message" rows="5" required></textarea>
               </div>
+              <p className="form-note">{c.note1}</p>
               <p className="form-note">
-                En envoyant ce formulaire, votre demande sera directement transmise à Maître
-                Badirou.
-              </p>
-              <p className="form-note">
-                Vos données servent uniquement à traiter votre demande et ne sont jamais cédées.
-                Sans suite, elles sont supprimées dans un délai maximal de 3 ans. En savoir plus :{" "}
-                <a href="/confidentialite">politique de confidentialité</a>.
+                {c.note2Prefix}
+                <a href="/confidentialite">{c.privacyLink}</a>.
               </p>
               <button
                 type="submit"
@@ -238,11 +233,11 @@ export default function Contact({ sectionRef }) {
                 disabled={isLoading}
               >
                 {isLoading ? (
-                  <span>Envoi en cours...</span>
+                  <span>{c.sending}</span>
                 ) : (
                   <>
                     <Send size={15} style={{ marginRight: 8 }} aria-hidden="true" />
-                    Envoyer ma demande
+                    {c.sendCta}
                   </>
                 )}
               </button>

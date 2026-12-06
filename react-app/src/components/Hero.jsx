@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { MOTION_EASE } from "../lib/motion";
+import { useI18n } from "../lib/i18n";
 import { HairlineDraw, Magnetic, TextMaskReveal } from "./motion/MotionPrimitives";
 
 /**
@@ -9,6 +10,7 @@ import { HairlineDraw, Magnetic, TextMaskReveal } from "./motion/MotionPrimitive
  */
 export default function Hero({ sectionRef }) {
   const reduceMotion = Boolean(useReducedMotion());
+  const { t } = useI18n();
 
   const fadeUp = (delay = 0) =>
     reduceMotion
@@ -24,31 +26,29 @@ export default function Hero({ sectionRef }) {
       <div className="mpe-hero-polene-inner">
         <div className="mpe-hero-polene-copy">
           <motion.p className="mpe-hero-polene-kicker" {...fadeUp(0.05)}>
-            AVOCATE AU BARREAU DE PARIS · 17E
+            {t.hero.kicker}
           </motion.p>
 
           <TextMaskReveal as="h1" className="mpe-hero-polene-title" delay={0.12} immediate>
-            Maître Moradéké Badirou
+            {t.hero.title}
           </TextMaskReveal>
 
           <motion.p className="mpe-hero-polene-accroche" {...fadeUp(0.19)}>
-            Devenez français, ou vérifiez si vous l’êtes déjà.
+            {t.hero.accroche}
           </motion.p>
 
           <motion.p className="mpe-hero-polene-lead" {...fadeUp(0.25)}>
-            Nationalité française, titres de séjour et droit de la famille. Maître Moradéké Badirou
-            vous écoute, constitue votre dossier et vous suit personnellement jusqu’à la décision, à
-            Paris 17e ou en visioconférence.
+            {t.hero.lead}
           </motion.p>
 
           <motion.div className="mpe-hero-polene-actions" {...fadeUp(0.34)}>
             <Magnetic strength={0.14}>
               <a className="mpe-btn-polene-primary" href="#contact">
-                Prendre rendez-vous
+                {t.hero.ctaPrimary}
               </a>
             </Magnetic>
             <Link className="mpe-link-polene-gold" to="/diagnostic">
-              <span>Diagnostic gratuit (3 min)</span>
+              <span>{t.hero.ctaDiag}</span>
               <ArrowRight size={14} aria-hidden="true" />
             </Link>
           </motion.div>
@@ -58,13 +58,13 @@ export default function Hero({ sectionRef }) {
           <HairlineDraw className="mpe-hero-polene-rule" delay={0.4} immediate />
           <nav className="mpe-hero-polene-foot" aria-label="Repères du cabinet">
             <motion.a href="#nationalite" {...fadeUp(0.42)}>
-              8 VOIES VERS LA NATIONALITÉ &amp; RÉFORME 2026
+              {t.hero.foot1}
             </motion.a>
             <motion.a href="#titres-sejour" {...fadeUp(0.48)}>
-              TITRES DE SÉJOUR &amp; DROIT DE LA FAMILLE
+              {t.hero.foot2}
             </motion.a>
             <motion.a href="#contact" {...fadeUp(0.54)}>
-              PARIS 17E &amp; VISIOCONFÉRENCE · FR · EN · IT
+              {t.hero.foot3}
             </motion.a>
           </nav>
         </div>

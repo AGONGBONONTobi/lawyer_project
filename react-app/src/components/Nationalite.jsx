@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { VOIES } from "../lib/nationalite";
 import { MOTION_EASE, SPRING_PILL, revealProps, swapProps } from "../lib/motion";
+import { useI18n } from "../lib/i18n";
 import { SpotlightCard, TextMaskReveal } from "./motion/MotionPrimitives";
 
 const MotionLink = motion.create(Link);
@@ -168,38 +169,36 @@ function Gloss({ notes }) {
 
 export function NationalityPaths({ sectionRef }) {
   const reduceMotion = Boolean(useReducedMotion());
+  const { t } = useI18n();
+  const v = t.voies;
 
   return (
     <section className="kuem-section mpe-section-cream" id="nationalite" ref={sectionRef}>
       <div className="kuem-hero-shell">
         <motion.div className="kuem-section-head" {...revealProps(reduceMotion)}>
           <div>
-            <span className="kuem-eyebrow">01 · NATIONALITÉ FRANÇAISE</span>
+            <span className="kuem-eyebrow">{v.eyebrow}</span>
             <TextMaskReveal as="h2" className="kuem-title">
-              Huit voies vers la nationalité.
+              {v.title}
             </TextMaskReveal>
           </div>
 
           <div className="kuem-reforme-pills" id="naturalisation">
             <Link to="/diagnostic" className="mpe-btn-polene-primary">
-              Faire le diagnostic gratuit <ArrowUpRight size={15} style={{ marginLeft: 8 }} aria-hidden="true" />
+              {v.ctaDiag} <ArrowUpRight size={15} style={{ marginLeft: 8 }} aria-hidden="true" />
             </Link>
           </div>
         </motion.div>
 
         <motion.div className="v3-voies-intro" {...revealProps(reduceMotion, { delay: 0.08 })}>
-          <p className="v3-voies-lead">
-            Il existe plusieurs façons de devenir français. Le cabinet vérifie les conditions avec vous.
-          </p>
-          <p className="v3-voies-note">
-            Depuis le 1<sup>er</sup> janvier 2026&nbsp;: niveau B2 requis pour la naturalisation, la
-            réintégration par décret et le mariage (hors dispenses légales).
-          </p>
+          <p className="v3-voies-lead">{v.lead}</p>
+          <p className="v3-voies-note">{v.note}</p>
         </motion.div>
 
         <div className="v3-voies-grid">
           {VOIES.map((voie, i) => {
             const asset = VOIES_LIEUX_ASSETS[i] || VOIES_LIEUX_ASSETS[0];
+            const itemT = v.items[i] || voie;
             return (
               <MotionLink
                 key={voie.id}
@@ -229,18 +228,15 @@ export function NationalityPaths({ sectionRef }) {
                 </span>
                 <div className="v3-voie-card-in">
                   <span className="v3-voie-card-tag">{voie.article}</span>
-                  <h3 className="v3-voie-card-title">{voie.title}</h3>
-                  <p className="v3-voie-card-desc">{voie.short}</p>
+                  <h3 className="v3-voie-card-title">{itemT.title}</h3>
+                  <p className="v3-voie-card-desc">{itemT.short}</p>
                 </div>
               </MotionLink>
             );
           })}
         </div>
 
-        <p className="v3-voies-fin">
-          Ces descriptions sont des pistes à étudier, pas une liste exhaustive des conditions. Aucun
-          résultat garanti.
-        </p>
+        <p className="v3-voies-fin">{v.disclaimer}</p>
       </div>
     </section>
   );
@@ -429,27 +425,28 @@ export function SejourOQTF({ sectionRef }) {
 
 export function TitresSejour({ sectionRef }) {
   const reduceMotion = Boolean(useReducedMotion());
+  const { t } = useI18n();
+  const s = t.sejour;
 
   return (
     <section className="kuem-section titres2 mpe-section-white" id="titres-sejour" ref={sectionRef}>
       <div className="kuem-hero-shell">
         <div className="kuem-sejour-block">
           <motion.div className="kuem-sejour-head" {...revealProps(reduceMotion)}>
-            <span className="kuem-eyebrow">02 · TITRES DE SÉJOUR</span>
+            <span className="kuem-eyebrow">{s.eyebrow}</span>
             <TextMaskReveal as="h2" className="kuem-title">
-              Titres de séjour : 4 situations fréquentes.
+              {s.title}
             </TextMaskReveal>
-            <p className="kuem-sejour-hint">
-              Accompagnement complet du dépôt en préfecture jusqu’au recours contentieux.
-            </p>
+            <p className="kuem-sejour-hint">{s.hint}</p>
             <a href="#faq-sejour" className="kuem-faq-link">
-              Questions fréquentes sur le séjour <ArrowUpRight size={15} aria-hidden="true" />
+              {s.faqLink} <ArrowUpRight size={15} aria-hidden="true" />
             </a>
           </motion.div>
 
           <div className="mpe-sejour-grid">
             {SEJOUR_SITUATIONS.map((sit, idx) => {
               const IconComp = sit.Icon;
+              const itemT = s.items[idx] || sit;
 
               return (
                 <SpotlightCard key={sit.num} className="mpe-sejour-card" delay={idx * 0.07}>
@@ -457,19 +454,19 @@ export function TitresSejour({ sectionRef }) {
                     <span className="mpe-sejour-num">{sit.num}</span>
                     <span className="mpe-sejour-badge">
                       <IconComp size={14} aria-hidden="true" />
-                      <span>{sit.badge}</span>
+                      <span>{itemT.badge}</span>
                     </span>
                   </div>
 
                   <div className="mpe-sejour-card-body">
-                    <h3 className="mpe-sejour-card-title">{sit.title}</h3>
-                    <p className="mpe-sejour-card-desc">{sit.detail}</p>
+                    <h3 className="mpe-sejour-card-title">{itemT.title}</h3>
+                    <p className="mpe-sejour-card-desc">{itemT.detail}</p>
                     <Gloss notes={sit.notes} />
                   </div>
 
                   <div className="mpe-sejour-card-footer">
                     <a href={sit.ctaHref} className="mpe-text-cta">
-                      Consulter <ArrowUpRight size={14} aria-hidden="true" />
+                      {s.cta} <ArrowUpRight size={14} aria-hidden="true" />
                     </a>
                   </div>
                 </SpotlightCard>
