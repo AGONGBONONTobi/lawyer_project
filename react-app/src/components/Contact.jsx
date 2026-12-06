@@ -137,7 +137,11 @@ export default function Contact({ sectionRef }) {
         </motion.div>
 
         <div className="v3-contact-grid">
-          <div id="agenda" className="v3-contact-anchor">
+          <motion.div
+            id="agenda"
+            className="v3-contact-anchor"
+            {...revealProps(reduceMotion, { delay: 0.06, y: 24 })}
+          >
             {CALENDLY_OK ? (
               <div className="v3-calendly-card">
                 <h3>Choisissez un créneau</h3>
@@ -154,8 +158,12 @@ export default function Contact({ sectionRef }) {
                   créneau adapté, au cabinet à Paris 17e ou en visioconférence.
                 </p>
                 <ul className="v3-rdv-infos">
-                  {RDV_INFOS.map(({ Icone, titre, texte, href }) => (
-                    <li key={titre}>
+                  {RDV_INFOS.map(({ Icone, titre, texte, href }, idx) => (
+                    <motion.li
+                      key={titre}
+                      {...revealProps(reduceMotion, { delay: 0.08 + idx * 0.06, y: 14 })}
+                      whileHover={reduceMotion ? undefined : { y: -2 }}
+                    >
                       <span className="v3-rdv-icone" aria-hidden="true">
                         <Icone size={19} />
                       </span>
@@ -169,7 +177,7 @@ export default function Contact({ sectionRef }) {
                           <span className="v3-rdv-texte">{texte}</span>
                         )}
                       </span>
-                    </li>
+                    </motion.li>
                   ))}
                 </ul>
                 <a href="tel:0671429695" className="mpe-btn-polene-primary">
@@ -178,9 +186,12 @@ export default function Contact({ sectionRef }) {
                 </a>
               </div>
             )}
-          </div>
+          </motion.div>
 
-          <div className="v3-form-card">
+          <motion.div
+            className="v3-form-card"
+            {...revealProps(reduceMotion, { delay: 0.14, y: 24 })}
+          >
             <h3>Écrire au cabinet</h3>
             <form className="contact-form kuem-contact-form" onSubmit={handleSubmit} noValidate>
               <div className="form-row">
@@ -245,7 +256,7 @@ export default function Contact({ sectionRef }) {
               <a href="tel:0671429695">06 71 42 96 95</a>
               <a href={`mailto:${DESTINATAIRE}`}>{DESTINATAIRE}</a>
             </address>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>

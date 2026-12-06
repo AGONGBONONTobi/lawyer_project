@@ -292,7 +292,11 @@ export default function FAQ({ sectionRef }) {
             </AnimatePresence>
           </div>
 
-          <aside className="faq2-bilan" aria-label="Prendre rendez-vous">
+          <motion.aside
+            className="faq2-bilan"
+            aria-label="Prendre rendez-vous"
+            {...revealProps(Boolean(reduceMotion), { delay: 0.12, y: 20 })}
+          >
             <div className="faq2-bilan-media">
               <img
                 src="/assets/img/hero-palais-justice.jpg"
@@ -319,7 +323,7 @@ export default function FAQ({ sectionRef }) {
                 ou appelez le 06 71 42 96 95
               </a>
             </div>
-          </aside>
+          </motion.aside>
         </div>
       </div>
     </section>

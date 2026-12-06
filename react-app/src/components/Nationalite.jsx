@@ -172,7 +172,7 @@ export function NationalityPaths({ sectionRef }) {
   return (
     <section className="kuem-section mpe-section-cream" id="nationalite" ref={sectionRef}>
       <div className="kuem-hero-shell">
-        <div className="kuem-section-head">
+        <motion.div className="kuem-section-head" {...revealProps(reduceMotion)}>
           <div>
             <span className="kuem-eyebrow">01 · NATIONALITÉ FRANÇAISE</span>
             <TextMaskReveal as="h2" className="kuem-title">
@@ -185,9 +185,9 @@ export function NationalityPaths({ sectionRef }) {
               Faire le diagnostic gratuit <ArrowUpRight size={15} style={{ marginLeft: 8 }} aria-hidden="true" />
             </Link>
           </div>
-        </div>
+        </motion.div>
 
-        <motion.div className="v3-voies-intro" {...revealProps(reduceMotion)}>
+        <motion.div className="v3-voies-intro" {...revealProps(reduceMotion, { delay: 0.08 })}>
           <p className="v3-voies-lead">
             Il existe plusieurs façons de devenir français. Le cabinet vérifie les conditions avec vous.
           </p>
@@ -205,10 +205,11 @@ export function NationalityPaths({ sectionRef }) {
                 key={voie.id}
                 to={`/nationalite#${voie.id}`}
                 className="v3-voie-card"
-                initial={reduceMotion ? false : { opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={reduceMotion ? false : { opacity: 0, y: 26, scale: 0.985 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
                 viewport={{ once: true, amount: 0.12 }}
-                whileHover={reduceMotion ? undefined : { y: -4 }}
+                whileHover={reduceMotion ? undefined : { y: -5 }}
+                whileTap={reduceMotion ? undefined : { scale: 0.985 }}
                 transition={
                   reduceMotion
                     ? { duration: 0 }
@@ -427,11 +428,13 @@ export function SejourOQTF({ sectionRef }) {
 }
 
 export function TitresSejour({ sectionRef }) {
+  const reduceMotion = Boolean(useReducedMotion());
+
   return (
     <section className="kuem-section titres2 mpe-section-white" id="titres-sejour" ref={sectionRef}>
       <div className="kuem-hero-shell">
         <div className="kuem-sejour-block">
-          <div className="kuem-sejour-head">
+          <motion.div className="kuem-sejour-head" {...revealProps(reduceMotion)}>
             <span className="kuem-eyebrow">02 · TITRES DE SÉJOUR</span>
             <TextMaskReveal as="h2" className="kuem-title">
               Titres de séjour : 4 situations fréquentes.
@@ -442,7 +445,7 @@ export function TitresSejour({ sectionRef }) {
             <a href="#faq-sejour" className="kuem-faq-link">
               Questions fréquentes sur le séjour <ArrowUpRight size={15} aria-hidden="true" />
             </a>
-          </div>
+          </motion.div>
 
           <div className="mpe-sejour-grid">
             {SEJOUR_SITUATIONS.map((sit, idx) => {
