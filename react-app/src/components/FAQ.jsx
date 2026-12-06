@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import * as AccordionPrimitive from "@radix-ui/react-accordion";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowUpRight, Phone, Plus } from "lucide-react";
-import { swapProps } from "../lib/motion";
+import { revealProps, swapProps } from "../lib/motion";
 
 const CONFIRM = " Selon votre situation, le cabinet confirme au rendez-vous.";
 
