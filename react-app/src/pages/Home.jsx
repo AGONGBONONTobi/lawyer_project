@@ -5,14 +5,13 @@ import Hero from "../components/Hero";
 import Accompagnement from "../components/Accompagnement";
 import Presentation from "../components/Presentation";
 import Competences from "../components/Competences";
-import Honoraires from "../components/Honoraires";
 import Contact from "../components/Contact";
 import FAQ from "../components/FAQ";
 import Footer from "../components/Footer";
 import MobileBar from "../components/MobileBar";
 import BackToTop from "../components/BackToTop";
 import { useScrollEffects } from "../hooks/useScrollEffects";
-import { NationalityPaths, SejourOQTF, TitresSejour, Employers } from "../components/Nationalite";
+import { NationalityPaths, TitresSejour } from "../components/Nationalite";
 import PageMeta from "../components/PageMeta";
 import { useScrollSpy } from "../hooks/useScrollSpy";
 
@@ -22,11 +21,8 @@ export default function Home() {
   const heroSectionRef = useRef(null);
   const accompSectionRef = useRef(null);
   const nationalitySectionRef = useRef(null);
-  const sejourSectionRef = useRef(null);
   const titresSectionRef = useRef(null);
-  const employersSectionRef = useRef(null);
   const competencesSectionRef = useRef(null);
-  const honorairesSectionRef = useRef(null);
   const presentationSectionRef = useRef(null);
   const faqSectionRef = useRef(null);
   const contactSectionRef = useRef(null);
@@ -36,12 +32,9 @@ export default function Home() {
     () => [
       heroSectionRef,
       accompSectionRef,
-      sejourSectionRef,
-      titresSectionRef,
       nationalitySectionRef,
-      employersSectionRef,
+      titresSectionRef,
       competencesSectionRef,
-      honorairesSectionRef,
       presentationSectionRef,
       faqSectionRef,
       contactSectionRef,
@@ -53,8 +46,8 @@ export default function Home() {
   return (
     <>
       <PageMeta
-        title="Avocate nationalité française et naturalisation – Paris 17e | Maître Moradéké Badirou"
-        description="Naturalisation, certificat de nationalité, réintégration, titres de séjour et OQTF. Maître Moradéké Badirou vous accompagne à Paris 17e et à distance. Diagnostic gratuit."
+        title="Maître Moradéké Badirou – Avocate en nationalité française et droit des étrangers | Paris 17e"
+        description="Nationalité française, naturalisation, certificat de nationalité, titres de séjour et droit de la famille. Maître Moradéké Badirou vous accompagne à Paris 17e et à distance."
       />
       <a className="skip-link" href="#main">Aller au contenu</a>
       <ScrollGoldBar />
@@ -64,12 +57,9 @@ export default function Home() {
       <main id="main">
         <Hero sectionRef={heroSectionRef} />
         <Accompagnement sectionRef={accompSectionRef} />
-        <SejourOQTF sectionRef={sejourSectionRef} />
-        <TitresSejour sectionRef={titresSectionRef} />
         <NationalityPaths sectionRef={nationalitySectionRef} />
-        <Employers sectionRef={employersSectionRef} />
+        <TitresSejour sectionRef={titresSectionRef} />
         <Competences sectionRef={competencesSectionRef} />
-        <Honoraires sectionRef={honorairesSectionRef} />
         <Presentation sectionRef={presentationSectionRef} />
         <FAQ sectionRef={faqSectionRef} />
         <Contact sectionRef={contactSectionRef} />

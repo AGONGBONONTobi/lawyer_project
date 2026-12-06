@@ -76,7 +76,7 @@ export default function Reservation() {
         <input key={String(demo) + "-email" + (diagInfo?.email || "")} readOnly={demo} defaultValue={demo ? "essai@example.org" : (diagInfo?.email || "")} id="booking-email" name="courriel" type="email" autoComplete="email" maxLength={254} required />
         {diagInfo && !demo && <p className="form-note">Vos éléments de diagnostic (Réf. #{diagInfo.id.slice(0, 8).toUpperCase()}) seront associés à ce rendez-vous.</p>}
         {!demo && <p className="form-note">Le cabinet retrouve ces coordonnées dans son agenda privé. <a href="/confidentialite">Confidentialité</a></p>}
-        <button className="btn btn-primary" disabled={busy}>{busy ? "Réservation en cours…" : demo ? "Tester cette réservation" : "Confirmer mon Bilan · 150 € TTC"}</button>
+        <button className="btn btn-primary" disabled={busy}>{busy ? "Réservation en cours…" : demo ? "Tester cette réservation" : "Confirmer mon rendez-vous"}</button>
         </>}
       </form>}
     {demo && <details className="mt-4">

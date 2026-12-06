@@ -45,14 +45,29 @@ export default function DomainCards({ dossiers }) {
     };
   }, [dossiers]);
 
-  const liste = dossiers ?? domaines;
-  if (!liste || liste.length === 0) return null;
+  const listeBrute = dossiers ?? domaines;
+  const liste = (listeBrute || [])
+    .filter((d) => {
+      const slug = (d.slug || "").toLowerCase();
+      const label = (d.domain || "").toLowerCase();
+      return !slug.includes("commercial") && !label.includes("commercial");
+    })
+    .sort((a, b) => {
+      const rang = (item) => {
+        const s = (item.slug || item.domain || "").toLowerCase();
+        if (s.includes("etranger")) return 0;
+        if (s.includes("famille")) return 1;
+        return 2;
+      };
+      return rang(a) - rang(b);
+    });
+  if (liste.length === 0) return null;
 
   const safeIndex = Math.min(activeIndex, liste.length - 1);
   const activeDomain = liste[safeIndex] || liste[0];
   const activeSlug = activeDomain.slug ?? activeDomain.id ?? String(safeIndex);
   const fallbackImg =
-    DOMAINES_PAR_DEFAUT[safeIndex]?.img || DOMAINES_PAR_DEFAUT[2].img;
+    DOMAINES_PAR_DEFAUT[safeIndex]?.img || DOMAINES_PAR_DEFAUT[0].img;
   const activeFlat = activeDomain.flat || null;
   const activeImg = activeFlat ? null : activeDomain.img || fallbackImg;
   // Les lignes Supabase n'ont pas de champ alt : on retombe sur celui des valeurs par défaut

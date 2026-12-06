@@ -146,7 +146,7 @@ export default function Diagnostic() {
                   <p>{piste.text}</p>
                 </article>
               ))}
-              <p className="diagnostic-bilan-note">Le Bilan nationalité permet d’examiner les pièces et les conditions propres à votre dossier. Il dure une heure, au cabinet ou en visio : 150 € TTC, déduits du forfait si vous confiez votre dossier au cabinet.</p>
+              <p className="diagnostic-bilan-note">Le Bilan nationalité permet d’examiner les pièces et les conditions propres à votre dossier, au cabinet à Paris 17e ou en visioconférence.</p>
 
               {transmittedId ? (
                 <div className="diagnostic-confirm-box mt-8 border border-[var(--success-border)] bg-[var(--success-bg)] p-6 text-[var(--success-ink)]" role="status">

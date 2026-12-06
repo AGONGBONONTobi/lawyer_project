@@ -8,29 +8,25 @@ const CONFIRM = " Selon votre situation, le cabinet confirme au rendez-vous.";
 
 const FAQ_FILTERS = [
   {
-    id: "sejour",
-    label: "Séjour & OQTF",
-    title: "sur le séjour et l’OQTF",
-    intent: "Décision de la préfecture, OQTF, titre de séjour.",
-  },
-  {
     id: "nationalite",
     label: "Nationalité",
     title: "sur la nationalité",
     intent: "Filiation, réforme 2026, examen civique, recours.",
   },
   {
-    id: "cout",
-    label: "Coût",
-    title: "sur le coût et les rendez-vous",
-    intent: "Bilan de 1 h, forfait et rendez-vous à distance.",
+    id: "sejour",
+    label: "Séjour & OQTF",
+    title: "sur le séjour et l’OQTF",
+    intent: "Décision de la préfecture, OQTF, titre de séjour.",
+  },
+  {
+    id: "rdv",
+    label: "Rendez-vous",
+    title: "sur les rendez-vous",
+    intent: "Premier entretien, cabinet Paris 17e et visioconférence.",
   },
 ];
 
-// Sources : réponses reprises de l'ancien FAQ.jsx ou de Nationalite.jsx
-// (OQTF_DELAIS, SEJOUR_SITUATIONS, glossaire « En clair »).
-// TODO (à valider par la cliente, aucun prix OQTF dans new_direction/) :
-//   question « Combien coûte un recours OQTF ? » — NE PAS publier sans réponse validée.
 const FAQ_ITEMS = [
   {
     value: "urgence-oqtf",
@@ -70,7 +66,7 @@ const FAQ_ITEMS = [
     category: "sejour",
     question: "Je suis étudiant et j’ai un contrat : quel titre ?",
     answer:
-      "Le cabinet accompagne le passage du statut étudiant à salarié, la carte de séjour talent, l’autorisation de travail et le contrat. Une offre dédiée aux employeurs existe aussi (section Employeurs)." +
+      "Le cabinet accompagne le passage du statut étudiant à salarié, la carte de séjour talent, l’autorisation de travail et le contrat." +
       CONFIRM,
   },
   {
@@ -118,15 +114,15 @@ const FAQ_ITEMS = [
       "Un recours administratif préalable obligatoire (RAPO) est à adresser au ministre dans les 2 mois suivant la notification. Transmettez la décision immédiatement au cabinet.",
   },
   {
-    value: "bilan-150",
-    category: "cout",
-    question: "Comment fonctionnent les 150 € TTC déduits ?",
+    value: "premier-rdv",
+    category: "rdv",
+    question: "Comment se déroule le premier rendez-vous ?",
     answer:
-      "Le Bilan (1h · 150 € TTC) est intégralement déduit de votre forfait (ex. Naturalisation 2 160 € TTC payable en 3× sans frais). Hors débours et traductions. Convention d’honoraires écrite préalable (RIN).",
+      "Maître Moradéké Badirou étudie votre parcours, vérifie les pièces et les conditions propres à votre dossier, puis vous présente les démarches adaptées ainsi qu’une convention d’honoraires écrite préalable (RIN).",
   },
   {
     value: "visio-cabinet",
-    category: "cout",
+    category: "rdv",
     question: "Visio ou cabinet ?",
     answer:
       "Les deux : rendez-vous au cabinet (2 Rue Mariotte, 75017 Paris) ou en visioconférence, en français, anglais ou italien.",
@@ -145,7 +141,7 @@ const FAQ_JSON_LD = JSON.stringify({
 
 export default function FAQ({ sectionRef }) {
   const reduceMotion = useReducedMotion();
-  const [activeFilter, setActiveFilter] = useState("sejour");
+  const [activeFilter, setActiveFilter] = useState("nationalite");
   const [openValue, setOpenValue] = useState("");
 
   // Lien « Questions fréquentes sur le séjour » (#faq-sejour) : active le filtre Séjour.
@@ -313,11 +309,11 @@ export default function FAQ({ sectionRef }) {
               <span className="faq2-bilan-badge">Paris 17e · Visio · FR / EN / IT</span>
               <h3 className="faq2-bilan-title">Une situation particulière ?</h3>
               <p className="faq2-bilan-desc">
-                Nous faisons le point sur votre dossier pendant une heure, avec devis écrit
-                préalable. Le bilan est déduit du forfait si vous confiez la procédure au cabinet.
+                Nous faisons le point sur votre parcours, vérifions vos pièces et définissons
+                ensemble les démarches adaptées à votre situation.
               </p>
               <a href="#contact" className="faq2-bilan-cta">
-                Bilan 150 € TTC <ArrowUpRight size={18} aria-hidden="true" />
+                Prendre rendez-vous <ArrowUpRight size={18} aria-hidden="true" />
               </a>
               <a href="tel:0671429695" className="faq2-bilan-phone">
                 ou appelez le 06 71 42 96 95

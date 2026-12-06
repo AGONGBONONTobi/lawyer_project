@@ -63,7 +63,7 @@ export default function Presentation({ sectionRef }) {
             <motion.div className="kuem-cabinet-actions" {...revealProps(reduceMotion, { delay: 0.22 })}>
               <Magnetic strength={0.16}>
                 <a href="#contact" className="kuem-cta-pill is-sun">
-                  Réserver mon Bilan · 150 € TTC
+                  Prendre rendez-vous
                 </a>
               </Magnetic>
               <a href="tel:0671429695" className="kuem-cta-pill is-soft">

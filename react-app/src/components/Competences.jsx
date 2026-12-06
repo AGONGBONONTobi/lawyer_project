@@ -6,9 +6,9 @@ export default function Competences({ sectionRef }) {
       <div className="kuem-hero-shell">
         <div className="kuem-section-head">
           <div>
-            <span className="kuem-eyebrow">AUTRES COMPÉTENCES DU CABINET</span>
+            <span className="kuem-eyebrow">03 · DOMAINES D’INTERVENTION</span>
             <h2 className="kuem-title">
-              Droit commercial, famille &amp; droit des étrangers.
+              Droit des étrangers &amp; droit de la famille.
             </h2>
           </div>
 

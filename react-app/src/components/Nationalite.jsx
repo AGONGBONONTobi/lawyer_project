@@ -6,6 +6,7 @@ import {
   useReducedMotion,
 } from "motion/react";
 import {
+  ArrowRight,
   ArrowUpRight,
   Briefcase,
   FileClock,
@@ -15,49 +16,52 @@ import {
   Users,
 } from "lucide-react";
 import { VOIES } from "../lib/nationalite";
-import { SPRING_PILL, swapProps } from "../lib/motion";
+import { MOTION_EASE, SPRING_PILL, revealProps, swapProps } from "../lib/motion";
 import { SpotlightCard, TextMaskReveal } from "./motion/MotionPrimitives";
 
-const VOIES_GALLERY_ASSETS = [
+const MotionLink = motion.create(Link);
+
+// 8 lieux qui font « avocat / droit » (zéro portrait, zéro personne) — alignés sur VOIES.
+const VOIES_LIEUX_ASSETS = [
   {
-    shortTab: "Filiation",
-    image: "/assets/img/voie-01-filiation.jpg",
-    alt: "Un homme âgé et une femme souriants marchent bras dessus bras dessous le long d’un quai bordé d’immeubles haussmanniens.",
+    image: "/assets/img/lieu-salle-pas-perdus.jpg",
+    position: "50% 45%",
+    alt: "Grande salle voûtée en pierre d’un palais de justice parisien baignée de lumière",
   },
   {
-    shortTab: "Possession d’état",
-    image: "/assets/img/voie-possession-rue-2k.jpg",
-    alt: "Un couple de personnes âgées traverse un passage piéton devant une brasserie à terrasse, dans la lumière de fin de journée.",
+    image: "/assets/img/lieu-bibliotheque-droit.jpg",
+    position: "50% 45%",
+    alt: "Bibliothèque juridique parisienne aux ouvrages reliés et lampe en laiton",
   },
   {
-    shortTab: "Réintégration",
-    image: "/assets/img/voie-reintegration-parc-2k.jpg",
-    alt: "Des personnes assises sur des chaises au bord d’un grand bassin dans un jardin public, pendant que des familles se promènent sur l’allée.",
+    image: "/assets/img/hero-colonnade.jpg",
+    position: "50% 45%",
+    alt: "Galerie monumentale à colonnades en marbre d’une institution judiciaire",
   },
   {
-    shortTab: "Ascendant",
-    image: "/assets/img/voie-04-ascendant.jpg",
-    alt: "Un grand-père assis sur une chaise de jardin tient la main d’une petite fille qui rit, sous de grands arbres.",
+    image: "/assets/img/lieu-cabinet-reunion.jpg",
+    position: "50% 48%",
+    alt: "Salle de réunion haussmannienne d’un cabinet d’avocat parisien",
   },
   {
-    shortTab: "Frère ou sœur",
-    image: "/assets/img/chapitre-sejour-cafe-2k.jpg",
-    alt: "Un frère et une sœur adultes discutent avec le sourire devant un café parisien baigné de soleil.",
+    image: "/assets/img/hero-justice.jpg",
+    position: "50% 40%",
+    alt: "Statue en bronze de la Justice et bibliothèque de codes juridiques",
   },
   {
-    shortTab: "Mariage",
-    image: "/assets/img/voie-06-mariage.jpg",
-    alt: "Un couple sourit et marche bras dessus bras dessous sous une galerie à colonnes.",
+    image: "/assets/img/cabinet-paris17-salon.jpg",
+    position: "50% 50%",
+    alt: "Salon lumineux d’un cabinet d’avocat parisien avec bureau en chêne",
   },
   {
-    shortTab: "Enfant adopté",
-    image: "/assets/img/droit-famille-paris-2k.jpg",
-    alt: "Une mère tient tendrement son enfant dans les bras dans un salon haussmannien lumineux.",
+    image: "/assets/img/hero-desk.jpg",
+    position: "50% 55%",
+    alt: "Bureau d’avocat vert forêt éclairé d’une lampe en laiton",
   },
   {
-    shortTab: "Naturalisation",
-    image: "/assets/img/u10-facade-balcons.jpg",
-    alt: "Façade d’un immeuble haussmannien avec balcons en fer forgé, vue d’en bas.",
+    image: "/assets/img/tribunal-administratif.jpg",
+    position: "50% 35%",
+    alt: "Façade en pierre de l’Hôtel d’Aumont, Tribunal administratif de Paris",
   },
 ];
 
@@ -96,10 +100,8 @@ const SEJOUR_SITUATIONS = [
     detail:
       "Passage du statut étudiant à salarié, carte de séjour talent, autorisation de travail et contrat.",
     variant: "gallery",
-    ctaHref: "#employeurs",
-    ctaLabel: "Offre employeurs",
-    secondaryHref: "#contact",
-    secondaryLabel: "Consulter",
+    ctaHref: "#contact",
+    ctaLabel: "Consulter",
     Icon: Briefcase,
   },
   {
@@ -115,7 +117,6 @@ const SEJOUR_SITUATIONS = [
 ];
 
 // Délais de recours contre l'OQTF — droit en vigueur depuis la loi n° 2024-42 (juillet 2024).
-// Sources et points à valider : design/exploration/a-valider-maitre-badirou.md
 const OQTF_DELAIS = [
   {
     id: "48h",
@@ -167,138 +168,78 @@ function Gloss({ notes }) {
 
 export function NationalityPaths({ sectionRef }) {
   const reduceMotion = Boolean(useReducedMotion());
-  const [activeIndex, setActiveIndex] = useState(0);
-  const activeVoie = VOIES[activeIndex] || VOIES[0];
-  const activeAsset = VOIES_GALLERY_ASSETS[activeIndex] || VOIES_GALLERY_ASSETS[0];
 
   return (
     <section className="kuem-section mpe-section-cream" id="nationalite" ref={sectionRef}>
       <div className="kuem-hero-shell">
         <div className="kuem-section-head">
           <div>
-            <span className="kuem-eyebrow">LES 8 VOIES DU CODE CIVIL</span>
+            <span className="kuem-eyebrow">01 · NATIONALITÉ FRANÇAISE</span>
             <TextMaskReveal as="h2" className="kuem-title">
-              Trouvez votre porte d’entrée.
+              Huit voies vers la nationalité.
             </TextMaskReveal>
           </div>
 
           <div className="kuem-reforme-pills" id="naturalisation">
-            <span className="kuem-pill-badge is-sun">RÉFORME 2026 · NIVEAU B2</span>
-            <span className="kuem-pill-badge is-dark">EXAMEN CIVIQUE (DÉCRET)</span>
+            <Link to="/diagnostic" className="mpe-btn-polene-primary">
+              Faire le diagnostic gratuit <ArrowUpRight size={15} style={{ marginLeft: 8 }} aria-hidden="true" />
+            </Link>
           </div>
         </div>
 
-        {/* Index éditorial plat 5fr / 7fr : sommaire vertical des 8 voies + fiche nette #FFFFFF */}
-        <div className="mpe-voies-index">
-          <div
-            className="mpe-voies-list"
-            role="tablist"
-            aria-label="Sélectionner l’une des 8 voies d’accès"
-          >
-            {VOIES.map((voie, i) => {
-              const isSelected = i === activeIndex;
-              const asset = VOIES_GALLERY_ASSETS[i] || VOIES_GALLERY_ASSETS[0];
-              return (
-                <button
-                  key={voie.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isSelected}
-                  onClick={() => setActiveIndex(i)}
-                  className={`mpe-voie-row ${isSelected ? "is-selected" : ""}`}
-                >
-                  {isSelected && (
-                    <motion.span
-                      layoutId="voie-active-rail"
-                      className="mpe-voie-rail"
-                      transition={SPRING_PILL}
-                      aria-hidden="true"
-                    />
-                  )}
-                  <span className="mpe-voie-num">{String(i + 1).padStart(2, "0")}</span>
-                  <span className="mpe-voie-name">{asset.shortTab}</span>
-                  <span className="mpe-voie-art">{voie.article.replace(" C. civ.", "")}</span>
-                </button>
-              );
-            })}
-          </div>
+        <motion.div className="v3-voies-intro" {...revealProps(reduceMotion)}>
+          <p className="v3-voies-lead">
+            Il existe plusieurs façons de devenir français. Le cabinet vérifie les conditions avec vous.
+          </p>
+          <p className="v3-voies-note">
+            Depuis le 1<sup>er</sup> janvier 2026&nbsp;: niveau B2 requis pour la naturalisation, la
+            réintégration par décret et le mariage (hors dispenses légales).
+          </p>
+        </motion.div>
 
-          <div className="mpe-voies-detail">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeVoie.id}
-                className="kuem-reading-grid"
-                {...swapProps(reduceMotion)}
+        <div className="v3-voies-grid">
+          {VOIES.map((voie, i) => {
+            const asset = VOIES_LIEUX_ASSETS[i] || VOIES_LIEUX_ASSETS[0];
+            return (
+              <MotionLink
+                key={voie.id}
+                to={`/nationalite#${voie.id}`}
+                className="v3-voie-card"
+                initial={reduceMotion ? false : { opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.12 }}
+                whileHover={reduceMotion ? undefined : { y: -4 }}
+                transition={
+                  reduceMotion
+                    ? { duration: 0 }
+                    : { duration: 0.55, delay: (i % 4) * 0.07, ease: MOTION_EASE }
+                }
               >
-                {activeAsset.image && (
-                  <figure className="mpe-voie-photo-frame">
-                    <img
-                      src={activeAsset.image}
-                      alt={activeAsset.alt}
-                      width="1200"
-                      height="750"
-                      loading="lazy"
-                    />
-                  </figure>
-                )}
-              <div className="kuem-reading-copy">
-                <div className="kuem-voie-detail-top">
-                  <span className="kuem-voie-cap">
-                    VOIE {String(activeIndex + 1).padStart(2, "0")} / 08
-                  </span>
-                  <span className="kuem-voie-article-pill">{activeVoie.article}</span>
+                <img
+                  src={asset.image}
+                  alt={asset.alt}
+                  className="v3-voie-card-img"
+                  style={{ objectPosition: asset.position }}
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span className="v3-voie-card-arrow" aria-hidden="true">
+                  <ArrowRight size={18} />
+                </span>
+                <div className="v3-voie-card-in">
+                  <span className="v3-voie-card-tag">{voie.article}</span>
+                  <h3 className="v3-voie-card-title">{voie.title}</h3>
+                  <p className="v3-voie-card-desc">{voie.short}</p>
                 </div>
-
-                <h3 className="kuem-voie-detail-title">{activeVoie.title}</h3>
-                <p className="kuem-voie-detail-short">{activeVoie.short}</p>
-                <p className="kuem-voie-detail-desc">{activeVoie.text}</p>
-              </div>
-
-              <div className="kuem-reading-aside">
-                <div className="kuem-reading-actions">
-                  <Link to="/diagnostic" className="kuem-cta-pill is-sun">
-                    Diagnostic 3 min
-                  </Link>
-                  <Link
-                    to={`/nationalite#${activeVoie.id}`}
-                    className="kuem-cta-pill is-dark-pill"
-                  >
-                    Conditions complètes <ArrowUpRight size={16} aria-hidden="true" />
-                  </Link>
-                </div>
-
-                <p className="kuem-source-micro">
-                  Sources officielles 2026 :{" "}
-                  <a
-                    href="https://www.service-public.gouv.fr/particuliers/vosdroits/F11926"
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    Niveau B2
-                  </a>{" "}
-                  ·{" "}
-                  <a
-                    href="https://www.service-public.gouv.fr/particuliers/vosdroits/F39426"
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    Examen civique
-                  </a>
-                  {activeVoie.source && (
-                    <>
-                      {" "}
-                      ·{" "}
-                      <a href={activeVoie.source} target="_blank" rel="noreferrer">
-                        Fiche {activeVoie.article} ↗
-                      </a>
-                    </>
-                  )}
-                </p>
-              </div>
-            </motion.div>
-          </AnimatePresence>
-          </div>
+              </MotionLink>
+            );
+          })}
         </div>
+
+        <p className="v3-voies-fin">
+          Ces descriptions sont des pistes à étudier, pas une liste exhaustive des conditions. Aucun
+          résultat garanti.
+        </p>
       </div>
     </section>
   );
@@ -491,7 +432,7 @@ export function TitresSejour({ sectionRef }) {
       <div className="kuem-hero-shell">
         <div className="kuem-sejour-block">
           <div className="kuem-sejour-head">
-            <span className="kuem-eyebrow">TITRES DE SÉJOUR</span>
+            <span className="kuem-eyebrow">02 · TITRES DE SÉJOUR</span>
             <TextMaskReveal as="h2" className="kuem-title">
               Titres de séjour : 4 situations fréquentes.
             </TextMaskReveal>
@@ -506,7 +447,6 @@ export function TitresSejour({ sectionRef }) {
           <div className="mpe-sejour-grid">
             {SEJOUR_SITUATIONS.map((sit, idx) => {
               const IconComp = sit.Icon;
-              const isGallery = sit.variant === "gallery";
 
               return (
                 <SpotlightCard key={sit.num} className="mpe-sejour-card" delay={idx * 0.07}>
@@ -525,20 +465,9 @@ export function TitresSejour({ sectionRef }) {
                   </div>
 
                   <div className="mpe-sejour-card-footer">
-                    {isGallery ? (
-                      <>
-                        <a href={sit.secondaryHref} className="mpe-text-cta">
-                          {sit.secondaryLabel} <ArrowUpRight size={14} aria-hidden="true" />
-                        </a>
-                        <a href={sit.ctaHref} className="mpe-text-cta is-muted">
-                          {sit.ctaLabel} <ArrowUpRight size={14} aria-hidden="true" />
-                        </a>
-                      </>
-                    ) : (
-                      <a href={sit.ctaHref} className="mpe-text-cta">
-                        Consulter <ArrowUpRight size={14} aria-hidden="true" />
-                      </a>
-                    )}
+                    <a href={sit.ctaHref} className="mpe-text-cta">
+                      Consulter <ArrowUpRight size={14} aria-hidden="true" />
+                    </a>
                   </div>
                 </SpotlightCard>
               );

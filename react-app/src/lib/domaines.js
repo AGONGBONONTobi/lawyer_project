@@ -15,16 +15,17 @@ import { supabase, isSupabaseConfigured } from "./supabase";
 
 export const DOMAINES_PAR_DEFAUT = [
   {
-    slug: "commercial",
-    domain: "Droit commercial",
-    subtitle: "Contrats · créances · contentieux",
+    slug: "droit-etrangers",
+    domain: "Droit des étrangers",
+    subtitle: "Nationalité · titres de séjour · recours",
     points: [
-      "Rédaction et négociation de contrats commerciaux",
-      "Recouvrement de créances et rupture abusive",
-      "Contentieux judiciaire et médiation",
+      "Procédures de naturalisation et certificat de nationalité",
+      "Demandes de titre de séjour et renouvellement",
+      "Recours contre les refus de visa et décisions préfectorales",
     ],
-    img: "/assets/img/droit-commerce.jpg",
-    alt: "Porte en bois sculpté surmontée de l’inscription « Tribunal de commerce ».",
+    // Photo lumineuse du cabinet Paris 17e (zéro tribunal, conforme RIN).
+    img: "/assets/img/cabinet-paris17-salon.jpg",
+    alt: "Salon lumineux d’un cabinet d’avocat parisien baigné de lumière naturelle, bureau en chêne et grandes fenêtres haussmanniennes.",
   },
   {
     slug: "famille",
@@ -37,19 +38,6 @@ export const DOMAINES_PAR_DEFAUT = [
     ],
     img: "/assets/img/droit-famille-paris-2k.jpg",
     alt: "Une mère assise dans un fauteuil serre son jeune enfant contre elle, dans un salon lumineux aux grandes fenêtres.",
-  },
-  {
-    slug: "droit-etrangers",
-    domain: "Droit des étrangers",
-    subtitle: "Visa · naturalisation · OQTF",
-    points: [
-      "Demandes de titre de séjour et renouvellement",
-      "Recours contre OQTF et refus de visa",
-      "Procédures de naturalisation",
-    ],
-    // Photo lumineuse du cabinet Paris 17e (zéro tribunal, conforme RIN).
-    img: "/assets/img/cabinet-paris17-salon.jpg",
-    alt: "Salon lumineux d’un cabinet d’avocat parisien baigné de lumière naturelle, bureau en chêne et grandes fenêtres haussmanniennes.",
   },
 ];
 

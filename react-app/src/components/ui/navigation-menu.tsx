@@ -8,9 +8,9 @@ const NAV_ITEMS = [
   { id: "accompagnement", label: "Accompagnement", href: "#accompagnement", matches: ["accompagnement"] },
   { id: "nationalite", label: "Nationalité", href: "#nationalite", matches: ["nationalite"] },
   { id: "titres-sejour", label: "Titres de séjour", href: "#titres-sejour", matches: ["titres-sejour"] },
-  { id: "sejour-oqtf", label: "OQTF", href: "#sejour-oqtf", matches: ["sejour-oqtf"] },
-  { id: "honoraires", label: "Honoraires", href: "#honoraires", matches: ["honoraires"] },
-  { id: "presentation", label: "Le cabinet", href: "#presentation", matches: ["presentation", "faq"] },
+  { id: "competences", label: "Domaines", href: "#competences", matches: ["competences"] },
+  { id: "presentation", label: "Le cabinet", href: "#presentation", matches: ["presentation"] },
+  { id: "faq", label: "Questions", href: "#faq", matches: ["faq"] },
 ];
 
 type AnimatedNavProps = {
@@ -19,8 +19,7 @@ type AnimatedNavProps = {
 
 /**
  * Header plat et raffiné « Maison Parisienne Éditoriale » + Motion.dev :
- * Pleine largeur sur Blanc #FFFFFF, filet bas 1px #E0E0E0,
- * monogramme Fraunces MB + Maître Moradéké Badirou, filet Or Champagne glissant (layoutId),
+ * Logo officiel + Moradéké Badirou, filet Or Champagne glissant (layoutId),
  * CTA rectangulaire 2px Prendre rendez-vous.
  */
 export function AnimatedNavFramer({ activeSection }: AnimatedNavProps) {
@@ -87,7 +86,14 @@ export function AnimatedNavFramer({ activeSection }: AnimatedNavProps) {
     >
       <div className="mpe-header-inner">
         <a href="#accueil" className="mpe-brand-polene" aria-label="Maître Moradéké Badirou — Accueil">
-          Moradéké Badirou
+          <img
+            src="/assets/img/moradeke-badirou-logo.png"
+            alt=""
+            className="mpe-brand-logo-img"
+            width="40"
+            height="40"
+          />
+          <span>Moradéké Badirou</span>
         </a>
 
         <nav aria-label="Navigation principale" className="mpe-nav">
@@ -121,8 +127,8 @@ export function AnimatedNavFramer({ activeSection }: AnimatedNavProps) {
         </nav>
 
         <div className="mpe-mobile-actions">
-          <a href="#sejour-oqtf" className="mpe-mobile-oqtf">
-            Urgence OQTF
+          <a href="#contact" className="mpe-nav-cta-polene mpe-mobile-rdv">
+            Rendez-vous
           </a>
           <button
             ref={burgerRef}
@@ -159,7 +165,7 @@ export function AnimatedNavFramer({ activeSection }: AnimatedNavProps) {
           </ul>
           <div className="mpe-mobile-drawer-footer">
             <a href="#contact" className="mpe-btn mpe-btn-primary" onClick={() => setOpen(false)}>
-              Prendre rendez-vous · Bilan 1h
+              Prendre rendez-vous
             </a>
             <a href="tel:0671429695" className="mpe-btn mpe-btn-outline" onClick={() => setOpen(false)}>
               Appeler · 06 71 42 96 95

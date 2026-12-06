@@ -27,18 +27,18 @@ export default function Footer() {
           <ul>
             <li><Link to="/nationalite">Les voies d’accès</Link></li>
             <li><Link to="/diagnostic">Diagnostic gratuit</Link></li>
-            <li><a href="/#honoraires">Honoraires</a></li>
-            <li><a href="/#contact">Contact</a></li>
+            <li><a href="/#titres-sejour">Titres de séjour</a></li>
+            <li><a href="/#contact">Prendre rendez-vous</a></li>
           </ul>
         </div>
 
         <div className="footer-col">
-          <p className="fiche-label">Suivre le cabinet</p>
+          <p className="fiche-label">Le cabinet</p>
           <ul>
+            <li><a href="/#competences">Domaines d’intervention</a></li>
+            <li><a href="/#faq">Questions fréquentes</a></li>
             <li><a href="https://www.tiktok.com/@maitre.badirou" target="_blank" rel="noreferrer">TikTok</a></li>
             <li><a href="https://www.linkedin.com/in/nadia-badirou/" target="_blank" rel="noreferrer">LinkedIn</a></li>
-            <li><a href="/#sejour-oqtf">Séjour &amp; OQTF</a></li>
-            <li><a href="/#competences">Autres domaines</a></li>
           </ul>
         </div>
 

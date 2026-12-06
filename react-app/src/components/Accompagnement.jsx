@@ -8,8 +8,8 @@ const ETAPES = [
   {
     num: "01",
     title: "Écoute et bilan d’une heure",
-    desc: "On fait le point sur votre parcours, vos actes d’état civil et les voies ouvertes. Vous repartez avec une feuille de route claire et un devis écrit.",
-    detail: "Au cabinet (Paris 17e) ou en visio. Le montant du bilan (150 € TTC) est déduit du forfait si vous confiez votre dossier.",
+    desc: "On fait le point sur votre parcours, vos actes d’état civil et les voies ouvertes. Vous repartez avec une feuille de route claire et personnalisée.",
+    detail: "Au cabinet (Paris 17e) ou en visioconférence, en français, anglais ou italien.",
   },
   {
     num: "02",
@@ -26,7 +26,7 @@ const ETAPES = [
   {
     num: "04",
     title: "Préparation d’entretien ou recours",
-    desc: "Entraînement concret pour l’entretien d’assimilation et les règles 2026 (niveau B2, examen civique), ou recours en cas de refus ou d’OQTF.",
+    desc: "Entraînement concret pour l’entretien d’assimilation et les règles 2026 (niveau B2, examen civique), ou recours en cas de refus ou d’ajournement.",
     detail: "Maître Badirou vous représente aussi devant le tribunal administratif si la décision doit être contestée.",
   },
 ];
@@ -133,7 +133,7 @@ export default function Accompagnement({ sectionRef }) {
 
             <motion.div className="mpe-diptych-cta" {...revealProps(reduceMotion, { delay: 0.22 })}>
               <a href="#contact" className="mpe-text-cta">
-                Prendre rendez-vous pour un bilan d’une heure (150 € TTC){" "}
+                Prendre rendez-vous pour un premier bilan{" "}
                 <ArrowRight size={14} aria-hidden="true" />
               </a>
             </motion.div>
