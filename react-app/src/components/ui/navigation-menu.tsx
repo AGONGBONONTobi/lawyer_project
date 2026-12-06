@@ -15,7 +15,7 @@ type AnimatedNavProps = {
  * sélecteur FR / EN et CTA rectangulaire 2px Rendez-vous.
  */
 export function AnimatedNavFramer({ activeSection }: AnimatedNavProps) {
-  const { lang, setLang, t } = useI18n();
+  const { t } = useI18n();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const burgerRef = useRef<HTMLButtonElement>(null);
@@ -124,39 +124,12 @@ export function AnimatedNavFramer({ activeSection }: AnimatedNavProps) {
               );
             })}
           </ul>
-          <div className="mpe-lang-switch" role="group" aria-label="Langue / Language">
-            <button
-              type="button"
-              className={`mpe-lang-btn ${lang === "fr" ? "is-active" : ""}`}
-              aria-pressed={lang === "fr"}
-              onClick={() => setLang("fr")}
-            >
-              FR
-            </button>
-            <span className="mpe-lang-sep" aria-hidden="true">/</span>
-            <button
-              type="button"
-              className={`mpe-lang-btn ${lang === "en" ? "is-active" : ""}`}
-              aria-pressed={lang === "en"}
-              onClick={() => setLang("en")}
-            >
-              EN
-            </button>
-          </div>
           <a href="#contact" className="mpe-nav-cta-polene">
             {t.nav.rdv}
           </a>
         </nav>
 
         <div className="mpe-mobile-actions">
-          <button
-            type="button"
-            className="mpe-lang-mobile"
-            onClick={() => setLang(lang === "fr" ? "en" : "fr")}
-            aria-label={lang === "fr" ? "Switch to English" : "Passer en français"}
-          >
-            {lang === "fr" ? "EN" : "FR"}
-          </button>
           <a href="#contact" className="mpe-nav-cta-polene mpe-mobile-rdv">
             {t.nav.rdv}
           </a>

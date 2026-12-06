@@ -460,11 +460,11 @@ export function LanguageProvider({ children }) {
     try {
       localStorage.setItem(CONSENT_KEY, JSON.stringify(next));
       if (next.preferences) {
-        const stored = localStorage.getItem(LANG_KEY);
-        const resolved = stored === "en" || stored === "fr" ? stored : detectBrowserLang();
+        const resolved = detectBrowserLang();
         setLangState(resolved);
         localStorage.setItem(LANG_KEY, resolved);
       } else {
+        setLangState("fr");
         localStorage.removeItem(LANG_KEY);
       }
     } catch {
