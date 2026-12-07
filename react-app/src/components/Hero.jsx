@@ -29,13 +29,15 @@ export default function Hero({ sectionRef }) {
             {t.hero.kicker}
           </motion.p>
 
-          <TextMaskReveal as="h1" className="mpe-hero-polene-title" delay={0.12} immediate>
+          {/* Retour cliente : le nom reste présent mais plus discret ; la
+              promesse « nationalité » porte le titre principal. */}
+          <motion.p className="mpe-hero-polene-name" {...fadeUp(0.09)}>
             {t.hero.title}
-          </TextMaskReveal>
-
-          <motion.p className="mpe-hero-polene-accroche" {...fadeUp(0.19)}>
-            {t.hero.accroche}
           </motion.p>
+
+          <TextMaskReveal as="h1" className="mpe-hero-polene-title" delay={0.14} immediate>
+            {t.hero.accroche}
+          </TextMaskReveal>
 
           <motion.p className="mpe-hero-polene-lead" {...fadeUp(0.25)}>
             {t.hero.lead}
@@ -43,14 +45,15 @@ export default function Hero({ sectionRef }) {
 
           <motion.div className="mpe-hero-polene-actions" {...fadeUp(0.34)}>
             <Magnetic strength={0.14}>
-              <a className="mpe-btn-polene-primary" href="#contact">
-                {t.hero.ctaPrimary}
-              </a>
+              <Link className="mpe-btn-polene-diag" to="/diagnostic">
+                <span className="mpe-btn-polene-diag-label">{t.hero.ctaDiag}</span>
+                <span className="mpe-btn-polene-diag-meta">{t.hero.ctaDiagMeta}</span>
+                <ArrowRight size={16} aria-hidden="true" />
+              </Link>
             </Magnetic>
-            <Link className="mpe-link-polene-gold" to="/diagnostic">
-              <span>{t.hero.ctaDiag}</span>
-              <ArrowRight size={14} aria-hidden="true" />
-            </Link>
+            <a className="mpe-btn-polene-outline" href="#contact">
+              {t.hero.ctaPrimary}
+            </a>
           </motion.div>
         </div>
 
@@ -60,7 +63,7 @@ export default function Hero({ sectionRef }) {
             <motion.a href="#nationalite" {...fadeUp(0.42)}>
               {t.hero.foot1}
             </motion.a>
-            <motion.a href="#titres-sejour" {...fadeUp(0.48)}>
+            <motion.a href="#diagnostic" {...fadeUp(0.48)}>
               {t.hero.foot2}
             </motion.a>
             <motion.a href="#contact" {...fadeUp(0.54)}>

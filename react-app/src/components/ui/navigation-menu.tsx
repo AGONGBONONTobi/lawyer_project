@@ -22,11 +22,12 @@ export function AnimatedNavFramer({ activeSection }: AnimatedNavProps) {
   const menuRef = useRef<HTMLElement>(null);
 
   const navItems = [
-    { id: "accompagnement", label: t.nav.accompagnement, href: "#accompagnement", matches: ["accompagnement"] },
+    { id: "diagnostic", label: t.nav.diagnostic, href: "#diagnostic", matches: ["diagnostic"] },
     { id: "nationalite", label: t.nav.nationalite, href: "#nationalite", matches: ["nationalite"] },
     { id: "titres-sejour", label: t.nav.sejour, href: "#titres-sejour", matches: ["titres-sejour"] },
     { id: "competences", label: t.nav.domaines, href: "#competences", matches: ["competences"] },
     { id: "presentation", label: t.nav.cabinet, href: "#presentation", matches: ["presentation"] },
+    { id: "honoraires", label: t.nav.honoraires, href: "#honoraires", matches: ["honoraires"] },
     { id: "faq", label: t.nav.questions, href: "#faq", matches: ["faq"] },
   ];
 

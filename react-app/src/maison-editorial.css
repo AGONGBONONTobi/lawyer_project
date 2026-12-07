@@ -36,8 +36,11 @@
   --terracotta: #8A6E2A;
   --accent-ink: #8A6E2A;
 
-  /* Typographie Haute Couture parisienne (Polène × Norm Architects) */
-  --font-display: "Cormorant Garamond", "Fraunces", Georgia, "Times New Roman", serif;
+  /* Typographie Haute Couture parisienne (Polène × Norm Architects).
+     Newsreader remplace Cormorant Garamond (retour cliente) : serif éditoriale
+     à tailles optiques (fine en grand, robuste en petit), accents compacts posés sur la lettre
+     (î, é de « Maître Moradéké » trop hauts et détachés en Cormorant). */
+  --font-display: "Newsreader", "Fraunces", Georgia, "Times New Roman", serif;
   --font-body: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 }
@@ -3069,3 +3072,704 @@ a.v3-rdv-texte {
 
 
 
+
+/* ==========================================================================
+   RETOURS CLIENTE — décembre 2026
+   1. Hero : la promesse nationalité porte le titre, le nom est plus discret.
+   2. Bouton diagnostic bien visible (bouton plein, plus un lien souligné).
+   3. Section « Diagnostic nationalité » (remplace « Accompagnement »).
+   4. Note d'honoraires reprise du site en ligne.
+   ========================================================================== */
+
+/* 1. Hero */
+.mpe-hero-polene-name {
+  margin: 0 0 18px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.25rem, 1.7vw, 1.55rem);
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  color: #2A2723;
+}
+
+.mpe-hero-polene-title {
+  margin: 0 0 26px;
+  max-width: 17ch;
+  font-size: clamp(2.5rem, 4.6vw, 4.15rem);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+}
+
+.mpe-hero-polene-lead {
+  margin-bottom: 36px;
+  max-width: 58ch;
+}
+
+/* 2. Boutons : diagnostic (plein) + rendez-vous (contour) */
+.mpe-btn-polene-diag {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 17px 26px 17px 28px;
+  background: var(--ink);
+  color: var(--bg-cream);
+  border: 1px solid var(--ink);
+  border-radius: var(--radius-sharp);
+  text-decoration: none;
+  box-shadow: 0 10px 28px -14px rgba(17, 17, 17, 0.55);
+  transition: background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.mpe-btn-polene-diag-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.mpe-btn-polene-diag-meta {
+  padding-left: 14px;
+  border-left: 1px solid rgba(253, 250, 245, 0.32);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: #E4D3B4;
+  white-space: nowrap;
+}
+
+.mpe-btn-polene-diag svg {
+  flex: none;
+  transition: transform 0.18s ease;
+}
+
+.mpe-btn-polene-diag:hover {
+  background: var(--gold-aa);
+  border-color: var(--gold-aa);
+  box-shadow: 0 12px 30px -14px rgba(138, 110, 42, 0.7);
+}
+
+.mpe-btn-polene-diag:hover .mpe-btn-polene-diag-meta {
+  color: var(--bg-white);
+}
+
+.mpe-btn-polene-diag:hover svg {
+  transform: translateX(3px);
+}
+
+.mpe-btn-polene-diag:focus-visible,
+.mpe-btn-polene-outline:focus-visible,
+.mpe-diag-card-option:focus-visible,
+.mpe-fees-slip-cta:focus-visible {
+  outline: 2px solid var(--gold-aa);
+  outline-offset: 3px;
+}
+
+.mpe-btn-polene-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 26px;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius-sharp);
+  background: rgba(253, 250, 245, 0.6);
+  color: var(--ink);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.mpe-btn-polene-outline:hover {
+  background: var(--ink);
+  color: var(--bg-cream);
+}
+
+/* 3. Section Diagnostic nationalité */
+.mpe-diag-section {
+  background: var(--bg-cream);
+  padding: clamp(80px, 9vw, 128px) 0;
+  border-bottom: 1px solid var(--rule-warm);
+}
+
+.mpe-diag-shell {
+  width: min(1260px, 100%);
+  margin: 0 auto;
+  padding: 0 clamp(24px, 5vw, 72px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: clamp(44px, 6vw, 96px);
+  align-items: center;
+}
+
+.mpe-diag-eyebrow {
+  display: block;
+  margin-bottom: 16px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  color: var(--gold-aa);
+}
+
+.mpe-diag-title {
+  margin: 0 0 22px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.05rem, 3.3vw, 3rem);
+  line-height: 1.1;
+  letter-spacing: -0.012em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.mpe-diag-lead {
+  margin: 0 0 30px;
+  max-width: 60ch;
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--ink-muted);
+  text-wrap: pretty;
+}
+
+.mpe-diag-rule {
+  width: 100%;
+  height: 1px;
+  background: var(--rule-warm);
+  margin-bottom: 8px;
+}
+
+.mpe-diag-steps {
+  margin: 0 0 36px;
+  padding: 0;
+  list-style: none;
+}
+
+.mpe-diag-step {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 4px 12px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--rule-warm);
+}
+
+.mpe-diag-step-num {
+  padding-top: 5px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: var(--gold-aa);
+}
+
+.mpe-diag-step-title {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.28rem;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.mpe-diag-step-desc {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.62;
+  color: var(--ink-muted);
+}
+
+.mpe-diag-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 20px;
+  margin-bottom: 18px;
+}
+
+.mpe-diag-note {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: #6B655D;
+}
+
+/* Carte « question 1 » */
+.mpe-diag-card {
+  position: relative;
+  padding: clamp(28px, 3.2vw, 40px);
+  background: var(--bg-white);
+  border: 1px solid var(--rule-warm);
+  border-top: 3px solid var(--gold);
+  border-radius: var(--radius-card);
+  box-shadow: 0 30px 60px -38px rgba(60, 45, 20, 0.35);
+}
+
+.mpe-diag-card-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 26px;
+}
+
+.mpe-diag-card-step {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-aa);
+  white-space: nowrap;
+}
+
+.mpe-diag-card-progress {
+  flex: 1;
+  height: 2px;
+  background: var(--surface-nude-soft);
+  overflow: hidden;
+}
+
+.mpe-diag-card-progress span {
+  display: block;
+  height: 100%;
+  background: var(--gold);
+}
+
+.mpe-diag-card-question {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 2.2vw, 1.9rem);
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.mpe-diag-card-hint {
+  margin: 0 0 22px;
+  font-size: 0.86rem;
+  color: #6B655D;
+}
+
+.mpe-diag-card-options {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.mpe-diag-card-option {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 17px 18px;
+  background: var(--bg-cream);
+  border: 1px solid var(--rule-warm);
+  border-radius: var(--radius-ui);
+  font: inherit;
+  font-size: 1rem;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.mpe-diag-card-radio {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid #8B7B63;
+  border-radius: 50%;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.mpe-diag-card-arrow {
+  margin-left: auto;
+  color: var(--gold-aa);
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+
+.mpe-diag-card-option:hover {
+  border-color: var(--gold);
+  background: #FBF6EC;
+}
+
+.mpe-diag-card-option:hover .mpe-diag-card-radio {
+  border-color: var(--gold-aa);
+  box-shadow: inset 0 0 0 4px var(--bg-white), inset 0 0 0 9px var(--gold);
+}
+
+.mpe-diag-card-option:hover .mpe-diag-card-arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.mpe-diag-card-foot {
+  margin: 0 0 24px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #6B655D;
+}
+
+.mpe-diag-card-sign {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-top: 20px;
+  border-top: 1px dashed var(--rule-warm);
+}
+
+.mpe-diag-card-sign img {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 18%;
+}
+
+.mpe-diag-card-sign p {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: var(--ink-muted);
+}
+
+/* 4. Note d'honoraires */
+.mpe-fees-section {
+  background: var(--bg-white);
+  padding: clamp(80px, 9vw, 128px) 0;
+  border-bottom: 1px solid var(--rule-warm);
+}
+
+.mpe-fees-shell {
+  width: min(1260px, 100%);
+  margin: 0 auto;
+  padding: 0 clamp(24px, 5vw, 72px);
+}
+
+.mpe-fees-head {
+  max-width: 820px;
+  margin-bottom: clamp(44px, 5vw, 64px);
+}
+
+.mpe-fees-eyebrow,
+.mpe-fees-label,
+.mpe-fees-slip-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  color: var(--gold-aa);
+}
+
+.mpe-fees-eyebrow {
+  margin-bottom: 16px;
+}
+
+.mpe-fees-title {
+  margin: 0 0 22px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.05rem, 3.3vw, 3rem);
+  line-height: 1.1;
+  letter-spacing: -0.012em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.mpe-fees-intro {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--ink-muted);
+  text-wrap: pretty;
+}
+
+.mpe-fees-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(40px, 6vw, 88px);
+  align-items: start;
+}
+
+.mpe-fees-label {
+  margin: 0 0 8px;
+  color: var(--ink-muted);
+}
+
+.mpe-fees-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mpe-fees-list li {
+  padding: 22px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.mpe-fees-list h3 {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.3rem;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.mpe-fees-list p {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: var(--ink-muted);
+}
+
+/* Le « bon » de consultation : filet or, encoches latérales, pointillés */
+.mpe-fees-slip {
+  position: relative;
+  padding: clamp(28px, 3.2vw, 40px);
+  background: var(--bg-cream);
+  border: 1px solid var(--rule-warm);
+  border-top: 3px solid var(--gold);
+  border-radius: var(--radius-card);
+}
+
+.mpe-fees-slip-label {
+  margin: 0 0 14px;
+}
+
+.mpe-fees-slip-text {
+  margin: 0 0 26px;
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: var(--ink-muted);
+}
+
+.mpe-fees-slip-cut {
+  position: relative;
+  height: 1px;
+  margin: 0 calc(-1 * clamp(28px, 3.2vw, 40px)) 28px;
+  background: repeating-linear-gradient(90deg, var(--rule-warm) 0 6px, transparent 6px 11px);
+}
+
+.mpe-fees-slip-cut::before,
+.mpe-fees-slip-cut::after {
+  content: "";
+  position: absolute;
+  top: -9px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--bg-white);
+  border: 1px solid var(--rule-warm);
+}
+
+.mpe-fees-slip-cut::before { left: -10px; }
+.mpe-fees-slip-cut::after { right: -10px; }
+
+.mpe-fees-slip-price {
+  display: flex;
+  align-items: flex-end;
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.mpe-fees-price {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 4.6vw, 3.9rem);
+  line-height: 0.9;
+  color: var(--ink);
+}
+
+.mpe-fees-price-detail {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  line-height: 1.6;
+  color: var(--ink-muted);
+}
+
+.mpe-fees-slip-cta-wrap {
+  display: block;
+}
+
+.mpe-fees-slip-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 17px 24px;
+  background: var(--ink);
+  color: var(--bg-cream);
+  border: 1px solid var(--ink);
+  border-radius: var(--radius-sharp);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.mpe-fees-slip-cta:hover {
+  background: var(--gold-aa);
+  border-color: var(--gold-aa);
+}
+
+.mpe-fees-slip-diag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: var(--gold-aa);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.mpe-fees-slip-diag:hover {
+  color: var(--ink);
+}
+
+.mpe-fees-slip-diag svg {
+  flex: none;
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+  .mpe-diag-shell,
+  .mpe-fees-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .mpe-hero-polene-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .mpe-hero-polene-actions > *,
+  .mpe-diag-actions > * {
+    width: 100%;
+  }
+
+  .mpe-btn-polene-diag {
+    justify-content: center;
+    flex-wrap: wrap;
+    row-gap: 6px;
+  }
+
+  .mpe-btn-polene-diag-meta {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .mpe-diag-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .mpe-diag-actions .mpe-btn-polene-outline {
+    white-space: normal;
+    text-align: center;
+  }
+
+  .mpe-fees-slip-price {
+    flex-wrap: wrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mpe-btn-polene-diag,
+  .mpe-btn-polene-diag svg,
+  .mpe-diag-card-option,
+  .mpe-diag-card-arrow {
+    transition: none;
+  }
+}
+
+/* Ajustements après relecture visuelle */
+.mpe-hero-polene-copy {
+  max-width: 860px;
+}
+
+.mpe-fees-price {
+  white-space: nowrap;
+}
+
+@media (max-width: 560px) {
+  .mpe-hero-polene-actions .mpe-btn-polene-diag,
+  .mpe-diag-actions .mpe-btn-polene-diag {
+    width: 100%;
+  }
+}
+
+/* Newsreader : graisses allégées pour les titres d'affichage */
+.mpe-hero-polene-title {
+  max-width: 20ch;
+  font-weight: 330;
+}
+
+.mpe-diag-title,
+.mpe-fees-title {
+  font-weight: 360;
+}
+
+/* Le masque d'apparition (TextMaskReveal) rognait l'accent des capitales
+   (« Ê », « É ») : on lui donne de l'air au-dessus sans décaler la mise en page. */
+.md-mask-wrap {
+  padding-top: 0.14em;
+  margin-top: -0.14em;
+}
+
+/* En-tête : Newsreader est plus large que Cormorant ; on resserre le nom du
+   cabinet pour que le bouton « Rendez-vous » reste visible sur mobile. */
+.mpe-brand-polene {
+  font-weight: 400;
+  letter-spacing: 0.12em;
+}
+
+@media (max-width: 480px) {
+  .mpe-brand-polene {
+    gap: 9px;
+    font-size: 0.82rem;
+    letter-spacing: 0.08em;
+  }
+
+  .mpe-brand-logo-img {
+    height: 28px;
+  }
+}
+
+@media (max-width: 360px) {
+  .mpe-brand-sep,
+  .mpe-brand-name {
+    display: none;
+  }
+}
+
+/* Retour cliente : le nom de l'avocate est bien visible, la promesse
+   « Devenez français » est plus petite. */
+.mpe-hero-polene-name {
+  margin: 0 0 16px;
+  font-size: clamp(2.1rem, 3.6vw, 3.1rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.mpe-hero-polene-title {
+  max-width: 26ch;
+  margin-bottom: 22px;
+  font-size: clamp(1.7rem, 2.6vw, 2.35rem);
+  line-height: 1.18;
+  letter-spacing: -0.005em;
+}

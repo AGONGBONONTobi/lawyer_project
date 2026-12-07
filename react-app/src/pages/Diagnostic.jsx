@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import LegalLayout from "./LegalLayout";
 import PageMeta from "../components/PageMeta";
@@ -50,9 +50,20 @@ function DiagnosticStep({ question, answer, onSelect, shouldFocus, animateEntran
   );
 }
 
+// Réponse à la 1re question choisie depuis la carte de l'accueil
+// (DiagnosticNationalite). Seules les valeurs prévues sont acceptées.
+function premiereReponse(state) {
+  const valeur = state?.premiere;
+  return QUESTIONS[0].options.some(([v]) => v === valeur) ? valeur : null;
+}
+
 export default function Diagnostic() {
-  const [step, setStep] = useState(0);
-  const [answers, setAnswers] = useState({});
+  const location = useLocation();
+  const [step, setStep] = useState(() => (premiereReponse(location.state) ? 1 : 0));
+  const [answers, setAnswers] = useState(() => {
+    const valeur = premiereReponse(location.state);
+    return valeur ? { [QUESTIONS[0].id]: valeur } : {};
+  });
   const [finished, setFinished] = useState(false);
   const [transmitting, setTransmitting] = useState(false);
   const [transmittedId, setTransmittedId] = useState(null);
