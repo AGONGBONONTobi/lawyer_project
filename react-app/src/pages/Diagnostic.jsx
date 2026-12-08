@@ -163,7 +163,7 @@ export default function Diagnostic() {
                 <div className="diagnostic-confirm-box mt-8 border border-[var(--success-border)] bg-[var(--success-bg)] p-6 text-[var(--success-ink)]" role="status">
                   <h3 className="mb-2 font-serif text-xl font-medium text-[var(--success-ink)]">Réponses transmises au cabinet</h3>
                   <p className="mb-4 text-sm text-[var(--text)]">
-                    Votre diagnostic a été enregistré dans le système du cabinet sous la référence <strong>#{transmittedId.slice(0, 8).toUpperCase()}</strong>. Maître Badirou pourra s’appuyer sur vos réponses pour préparer votre rendez-vous.
+                    Votre diagnostic a bien été transmis au cabinet sous la référence <strong>#{transmittedId.slice(0, 8).toUpperCase()}</strong>. Maître Badirou pourra s’appuyer sur vos réponses pour préparer votre rendez-vous.
                   </p>
                   <div className="flex flex-wrap items-center gap-4">
                     <Link className="btn btn-primary" to="/#contact">Réserver mon Bilan nationalité <span aria-hidden="true">↗</span></Link>

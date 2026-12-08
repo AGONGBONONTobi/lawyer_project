@@ -85,3 +85,26 @@ test('les pistes affichées sont recalculées à partir des réponses, pas repri
   assert.equal(d.pistes[0].id, 'recours');
   assert.equal(d.pistes[0].urgent, true);
 });
+
+// Transmission par e-mail tant que Supabase n'est pas activé.
+import { composerEmailDiagnostic } from '../src/lib/diagnostic.js';
+test('l’e-mail de diagnostic contient coordonnées, pistes recalculées et réponses en clair', () => {
+  const p = composerEmailDiagnostic({
+    nom: 'Awa Test', email: 'awa@example.com', telephone: '', commentaire: 'Refus reçu le 2 mars.',
+    reponses: { ...base, demande: 'refus' }, pistes: [{ title: 'piste forgée' }],
+  }, 'AB12CD34');
+  assert.match(p.subject, /^\[URGENT\] Diagnostic nationalité : Awa Test$/);
+  assert.equal(p.reply_to, 'awa@example.com');
+  assert.equal(p.phone, 'Non renseigné');
+  assert.match(p.message, /réf\. AB12CD34/);
+  assert.match(p.message, /\[URGENT\] Faire examiner votre décision rapidement/);
+  assert.match(p.message, /Où êtes-vous né\(e\) \?\n  → À l’étranger/);
+  assert.match(p.message, /COMMENTAIRE DU VISITEUR\nRefus reçu le 2 mars\./);
+  assert.doesNotMatch(p.message, /piste forgée/);
+});
+test('l’e-mail de diagnostic borne les champs et tolère des données manquantes', () => {
+  const p = composerEmailDiagnostic({ nom: 'x'.repeat(500), email: { a: 1 }, reponses: 'nope' }, 'REF');
+  assert.equal(p.name.length, 120);
+  assert.equal(p.email, '');
+  assert.match(p.message, /Aucune \(réponses incomplètes\)/);
+});

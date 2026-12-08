@@ -127,7 +127,7 @@ Les informations transmises peuvent, si une relation client est établie, être 
         titre: "Destinataires et sous-traitants",
         corps: `Les données issues du formulaire sont destinées exclusivement à Maître Badirou et ne sont ni vendues, ni cédées, ni communiquées à des tiers à des fins commerciales.
 
-Seules les demandes du formulaire de contact sont envoyées par e-mail. Cet envoi est assuré par le service **EmailJS** (EmailJS Inc.), qui achemine votre message vers la messagerie du cabinet en qualité de sous-traitant. À ce titre, les données saisies transitent par ce prestataire. Voir la politique de confidentialité d'EmailJS : [emailjs.com/legal/privacy-policy](https://www.emailjs.com/legal/privacy-policy/).
+Les demandes du formulaire de contact, ainsi que les diagnostics nationalité que vous choisissez de transmettre au cabinet (après avoir coché la case de consentement), peuvent être envoyés par e-mail. Cet envoi est assuré par le service **EmailJS** (EmailJS Inc.), qui achemine votre message vers la messagerie du cabinet en qualité de sous-traitant. À ce titre, les données saisies transitent par ce prestataire. Voir la politique de confidentialité d'EmailJS : [emailjs.com/legal/privacy-policy](https://www.emailjs.com/legal/privacy-policy/).
 
 L'affichage de certains contenus du site (domaines d'intervention, présentes pages légales) s'appuie sur **Supabase**, qui héberge la base de données du site en qualité de sous-traitant. La consultation du site implique une connexion technique à ses serveurs, au cours de laquelle votre adresse IP est traitée. Voir : [supabase.com/privacy](https://supabase.com/privacy).
 

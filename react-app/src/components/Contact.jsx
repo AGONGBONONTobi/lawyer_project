@@ -5,14 +5,10 @@ import CalendlyEmbed from "./CalendlyEmbed";
 import { revealProps } from "../lib/motion";
 import { useI18n } from "../lib/i18n";
 import { useCoordonnees } from "../lib/ContenuContext";
+import { DESTINATAIRE, envoyerEmail } from "../lib/emailjs";
 import { TextMaskReveal } from "./motion/MotionPrimitives";
 
-// ── Configuration EmailJS ─────────────────────────────────────────────────────
-const EMAILJS_SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID || "service_3zcdv5d";
-const EMAILJS_FALLBACK_SERVICE_ID = "service_j4t067u";
-const EMAILJS_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || "template_xenqup4";
-const EMAILJS_PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY || "3yD_3mK4P-9lXu5mf";
-const DESTINATAIRE = "moradeke.badirou@avocat.fr";
+// ── Envoi EmailJS (module partagé avec la transmission des diagnostics) ─────
 const CALENDLY_OK = Boolean((import.meta.env.VITE_CALENDLY_URL || "").trim());
 
 const RDV_ICONS = [
@@ -22,27 +18,8 @@ const RDV_ICONS = [
   { Icone: Video, href: null },
 ];
 
-async function envoyerRequeteEmailJS(serviceId, templateParams) {
-  const res = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      service_id: serviceId,
-      template_id: EMAILJS_TEMPLATE_ID,
-      user_id: EMAILJS_PUBLIC_KEY,
-      template_params: templateParams,
-    }),
-  });
-
-  if (!res.ok) {
-    const errText = await res.text().catch(() => "");
-    throw new Error(errText || `Erreur EmailJS (${res.status})`);
-  }
-}
-
-async function envoyerAvecEmailJS({ nom, email, telephone, sujet, message }) {
-  const templateParams = {
-    to_name: "Maître Badirou",
+function envoyerAvecEmailJS({ nom, email, telephone, sujet, message }) {
+  return envoyerEmail({
     from_name: nom,
     name: nom,
     email: email,
@@ -51,18 +28,7 @@ async function envoyerAvecEmailJS({ nom, email, telephone, sujet, message }) {
     phone: telephone || "Non renseigné",
     subject: sujet,
     message: message,
-    to_email: DESTINATAIRE,
-  };
-
-  try {
-    await envoyerRequeteEmailJS(EMAILJS_SERVICE_ID, templateParams);
-  } catch (firstErr) {
-    if (EMAILJS_SERVICE_ID !== EMAILJS_FALLBACK_SERVICE_ID) {
-      await envoyerRequeteEmailJS(EMAILJS_FALLBACK_SERVICE_ID, templateParams);
-    } else {
-      throw firstErr;
-    }
-  }
+  });
 }
 
 export default function Contact({ sectionRef }) {

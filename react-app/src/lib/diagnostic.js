@@ -82,8 +82,68 @@ export function normaliserDiagnostic(d) {
   };
 }
 
+/**
+ * Contenu de l'e-mail envoyé au cabinet quand Supabase n'est pas encore
+ * activé : coordonnées, pistes recalculées et réponses en clair.
+ * Champs compatibles avec le modèle EmailJS du formulaire de contact.
+ */
+export function composerEmailDiagnostic(donnees, reference) {
+  const nom = texteSur(donnees?.nom, 120).trim();
+  const email = texteSur(donnees?.email, 254).trim();
+  const telephone = texteSur(donnees?.telephone, 30).trim();
+  const commentaire = texteSur(donnees?.commentaire, 1000).trim();
+  const { reponses, pistes } = normaliserDiagnostic({ reponses: donnees?.reponses });
+
+  const lignes = [
+    `Nouveau diagnostic nationalité transmis depuis le site (réf. ${reference}).`,
+    "",
+    "COORDONNÉES",
+    `Nom : ${nom}`,
+    `E-mail : ${email}`,
+    `Téléphone : ${telephone || "Non renseigné"}`,
+    "",
+    "PISTES INDIQUÉES AU VISITEUR (orientation indicative)",
+    ...(pistes.length ? pistes.map((p) => `- ${p.urgent ? "[URGENT] " : ""}${p.title}`) : ["- Aucune (réponses incomplètes)"]),
+    "",
+    "RÉPONSES",
+    ...QUESTIONS.map((q) => `- ${q.title}\n  → ${reponses[q.id] ? libelleReponse(q.id, reponses[q.id]) : "Sans réponse"}`),
+  ];
+  if (commentaire) lignes.push("", "COMMENTAIRE DU VISITEUR", commentaire);
+
+  return {
+    from_name: nom,
+    name: nom,
+    email,
+    from_email: email,
+    reply_to: email,
+    phone: telephone || "Non renseigné",
+    subject: `${pistes.some((p) => p.urgent) ? "[URGENT] " : ""}Diagnostic nationalité : ${nom}`,
+    message: lignes.join("\n"),
+  };
+}
+
+/**
+ * Transmission d'un diagnostic au cabinet.
+ * - Supabase configuré : enregistrement dans le back office (aucun e-mail).
+ * - Pas encore de Supabase (mise en ligne avant activation) : envoi par
+ *   e-mail via EmailJS, pour qu'aucun diagnostic ne soit perdu.
+ * - npm run dev sans Supabase : données d'essai locales.
+ */
 export async function enregistrerDiagnostic(donnees) {
   const local = estModeEssai();
+  const { isSupabaseConfigured } = await import("./supabase.js");
+
+  if (!isSupabaseConfigured) {
+    if (local) {
+      const { enregistrerDiagnosticEssai } = await import("./diagnosticsEssai.js");
+      return enregistrerDiagnosticEssai(donnees);
+    }
+    const reference = (globalThis.crypto?.randomUUID?.() || `${Date.now().toString(16)}-${Math.random().toString(16).slice(2)}`);
+    const { envoyerEmail } = await import("./emailjs.js");
+    await envoyerEmail(composerEmailDiagnostic(donnees, reference.slice(0, 8).toUpperCase()));
+    return reference;
+  }
+
   try {
     const { agendaRpc } = await import("./agenda.js");
     const id = await agendaRpc("enregistrer_diagnostic", {
