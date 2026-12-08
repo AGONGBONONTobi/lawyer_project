@@ -72,6 +72,14 @@ export default function Contact({ sectionRef }) {
   const { t, consent } = useI18n();
   const c = t.contact;
   const coord = useCoordonnees();
+  // Les libellés traduits contiennent les coordonnées d'origine : on y
+  // substitue celles du back office pour que le texte affiché et le lien
+  // pointent toujours vers le même numéro.
+  const ADRESSE_ORIGINE = /2 rue Mariotte, 75017 Paris/i;
+  const TEL_ORIGINE = /([+]33 6|06) 71 42 96 95/;
+  const avecCoord = (texte) =>
+    texte.replace(TEL_ORIGINE, coord.telephone).replace(ADRESSE_ORIGINE, coord.adresse);
+  const texteInfo = [coord.telephone, coord.email, coord.adresse];
   const allowCalendly = CALENDLY_OK && (consent?.thirdParty ?? false);
 
   async function handleSubmit(e) {
@@ -152,14 +160,15 @@ export default function Contact({ sectionRef }) {
               <div className="v3-calendly-card">
                 <h3>{c.slotTitle}</h3>
                 <CalendlyEmbed />
-                <p className="v3-calendly-note">{c.slotNote}</p>
+                <p className="v3-calendly-note">{avecCoord(c.slotNote)}</p>
               </div>
             ) : (
               <div className="v3-calendly-card v3-calendly-card--repli">
                 <h3>{c.slotTitle}</h3>
                 <p className="v3-calendly-intro">{c.slotIntro}</p>
                 <ul className="v3-rdv-infos">
-                  {c.infos.map(({ titre, texte }, idx) => {
+                  {c.infos.map(({ titre, texte: texteTraduit }, idx) => {
+                    const texte = texteInfo[idx] ?? texteTraduit;
                     const { Icone } = RDV_ICONS[idx];
                     const href = idx === 0 ? coord.telHref : idx === 1 ? coord.mailHref : RDV_ICONS[idx].href;
                     return (
@@ -187,7 +196,7 @@ export default function Contact({ sectionRef }) {
                 </ul>
                 <a href={coord.telHref} className="mpe-btn-polene-primary">
                   <Phone size={15} style={{ marginRight: 8 }} aria-hidden="true" />
-                  <span>{c.callCta}</span>
+                  <span>{avecCoord(c.callCta)}</span>
                 </a>
               </div>
             )}

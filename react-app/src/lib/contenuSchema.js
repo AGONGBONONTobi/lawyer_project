@@ -138,7 +138,7 @@ export const SECTIONS_CONTENU = [
     champs: [
       { ...texte("telephone", "Téléphone", 30, "Tel qu’il doit s’afficher, par exemple : 06 71 42 96 95"), type: "telephone" },
       { ...texte("email", "E-mail", 120), type: "email" },
-      texte("adresse", "Adresse", 120),
+      texte("adresse", "Adresse", 120, "En cas de déménagement, pensez aussi au texte et à l’encadré de « Le cabinet et la photo »."),
     ],
   },
 ];
@@ -159,17 +159,38 @@ function nettoyerTexte(valeur, champ) {
   return v.length > champ.max ? v.slice(0, champ.max).trimEnd() : v;
 }
 
+// Hôte du projet Supabase du cabinet (ex. « abcd.supabase.co »), défini par
+// contenu.js à partir de VITE_SUPABASE_URL. Sans lui, seules les images
+// livrées avec le site sont acceptées.
+let hoteProjet = null;
+export function definirProjetSupabase(url) {
+  try {
+    hoteProjet = url ? new URL(url).host : null;
+  } catch {
+    hoteProjet = null;
+  }
+}
+
 /**
  * Images acceptées : celles livrées avec le site (/assets/...) ou téléversées
- * dans Supabase Storage (https://<projet>.supabase.co/storage/...).
+ * dans le bucket public « domaines » du projet Supabase du cabinet.
+ * Un autre projet Supabase (pistage des visiteurs, faux portrait) est refusé.
  */
 export function imageAutorisee(valeur) {
   if (typeof valeur !== "string") return false;
   const v = valeur.trim();
   if (/^\/assets\/[\w\-./]+\.(jpe?g|png|webp|avif)$/i.test(v) && !v.includes("..")) return true;
+  if (!hoteProjet) return false;
   try {
     const url = new URL(v);
-    return url.protocol === "https:" && url.hostname.endsWith(".supabase.co") && url.pathname.startsWith("/storage/");
+    return (
+      url.protocol === "https:" &&
+      !url.username &&
+      !url.password &&
+      url.host === hoteProjet &&
+      url.pathname.startsWith("/storage/v1/object/public/domaines/") &&
+      !url.pathname.includes("..")
+    );
   } catch {
     return false;
   }

@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   SECTIONS_CONTENU, nettoyerSection, fusionnerSection, imageAutorisee, lienTelephone, emailValide,
+  definirProjetSupabase,
 } from '../src/lib/contenuSchema.js';
 import { FAQ_ITEMS } from '../src/lib/faqDefaut.js';
 
@@ -59,10 +60,27 @@ test('les questions livrées passent le nettoyage sans perte', () => {
   });
 });
 
-test('le portrait n’accepte que les images du site ou de Supabase Storage', () => {
-  for (const ok of ['/assets/img/moradeke-badirou-portrait.jpg', 'https://abcd.supabase.co/storage/v1/object/public/domaines/portrait-1.jpg']) assert.equal(imageAutorisee(ok), true, ok);
-  for (const ko of ['javascript:alert(1)', 'https://evil.example/x.jpg', 'http://abcd.supabase.co/storage/x.jpg', '/assets/../secret.jpg', '//evil.example/a.jpg', 'data:image/png;base64,AAA', 42]) assert.equal(imageAutorisee(ko), false, String(ko));
+test('le portrait n’accepte que les images du site ou du projet Supabase du cabinet', () => {
+  const ok = 'https://abcd.supabase.co/storage/v1/object/public/domaines/portrait-1.jpg';
+  // Sans projet configuré : seules les images livrées avec le site.
+  definirProjetSupabase(null);
+  assert.equal(imageAutorisee('/assets/img/moradeke-badirou-portrait.jpg'), true);
+  assert.equal(imageAutorisee(ok), false);
+
+  definirProjetSupabase('https://abcd.supabase.co');
+  assert.equal(imageAutorisee(ok), true);
+  for (const ko of [
+    'javascript:alert(1)', 'https://evil.example/x.jpg', 'http://abcd.supabase.co/storage/v1/object/public/domaines/x.jpg',
+    '/assets/../secret.jpg', '//evil.example/a.jpg', 'data:image/png;base64,AAA', 42,
+    // Autre projet Supabase (pistage des visiteurs) et identifiants dans l'URL
+    'https://evil.supabase.co/storage/v1/object/public/domaines/pixel.png',
+    'https://user:pw@abcd.supabase.co/storage/v1/object/public/domaines/x.jpg',
+    // Autre bucket ou point d'accès non public
+    'https://abcd.supabase.co/storage/v1/object/public/autre/x.jpg',
+    'https://abcd.supabase.co/storage/v1/object/sign/domaines/x.jpg',
+  ]) assert.equal(imageAutorisee(ko), false, String(ko));
   assert.equal(nettoyerSection('cabinet', { photo: 'https://evil.example/x.jpg' }).photo, undefined);
+  definirProjetSupabase(null);
 });
 
 test('téléphone et e-mail invalides sont refusés', () => {

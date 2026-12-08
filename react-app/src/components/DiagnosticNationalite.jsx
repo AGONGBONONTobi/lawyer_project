@@ -18,6 +18,9 @@ export default function DiagnosticNationalite({ sectionRef }) {
   const reduceMotion = Boolean(useReducedMotion());
   const navigate = useNavigate();
   const d = useContenu("diag");
+  // Le prix du bouton suit celui saisi dans Honoraires (un seul endroit à modifier).
+  const prix = useContenu("honoraires").price;
+  const ctaBilan = d.ctaBilan.replace(/150.?€|€150/, prix);
   const premiere = QUESTIONS[0];
 
   const startWith = (value) => navigate("/diagnostic", { state: { premiere: value } });
@@ -64,7 +67,7 @@ export default function DiagnosticNationalite({ sectionRef }) {
                 <ArrowRight size={16} aria-hidden="true" />
               </Link>
             </Magnetic>
-            <a className="mpe-btn-polene-outline" href="#contact">{d.ctaBilan}</a>
+            <a className="mpe-btn-polene-outline" href="#contact">{ctaBilan}</a>
           </motion.div>
 
           <p className="mpe-diag-note">{d.note}</p>

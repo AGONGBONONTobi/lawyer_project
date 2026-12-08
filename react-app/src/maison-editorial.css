@@ -3809,3 +3809,48 @@ a.v3-rdv-texte {
 .admin a.no-underline * {
   text-decoration: none;
 }
+
+/* Correctifs QA ───────────────────────────────────────────────────────────
+   1. Le `backdrop-filter` posé sur l'en-tête faisait de lui le bloc de
+      référence du panneau mobile (position: fixed) : le menu ouvert ne
+      mesurait que la hauteur de l'en-tête et se superposait au hero.
+      Le flou passe sur un pseudo-élément. */
+.mpe-header-polene,
+.mpe-header-polene.is-scrolled,
+.mpe-header-polene.is-open {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.mpe-header-polene::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  pointer-events: none;
+}
+
+.mpe-mobile-drawer {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* 2. Entre 360 et 480 px, le nom du cabinet poussait le bouton du menu hors
+      de l'écran : sur mobile, seul le monogramme MB reste affiché. */
+.mpe-brand-polene {
+  flex-shrink: 1;
+  min-width: 0;
+}
+
+@media (max-width: 480px) {
+  .mpe-brand-sep,
+  .mpe-brand-name {
+    display: none;
+  }
+
+  .mpe-brand-logo-img {
+    height: 32px;
+  }
+}

@@ -45,8 +45,45 @@ export function libelleReponse(questionId, valeur) {
   return opt ? opt[1] : valeur;
 }
 
+// Repli sur des données d'essai : uniquement en développement (npm run dev),
+// jamais dans le site publié, même servi depuis localhost.
+function estModeEssai() {
+  const dev = typeof import.meta !== "undefined" && Boolean(import.meta.env?.DEV);
+  return dev && typeof window !== "undefined" && ["localhost", "127.0.0.1", "[::1]"].includes(window.location.hostname);
+}
+
+const texteSur = (v, max = 2000) => (typeof v === "string" ? v.slice(0, max) : "");
+
+/**
+ * Nettoie un diagnostic reçu de la base avant affichage dans le back office.
+ * Un envoi piégé (objet à la place d'un texte, pistes forgées) ne doit ni
+ * faire planter l'écran de l'avocate, ni afficher de fausses « urgences » :
+ * les pistes sont recalculées à partir des réponses.
+ */
+export function normaliserDiagnostic(d) {
+  const brut = d && typeof d === "object" ? d : {};
+  const r = brut.reponses && typeof brut.reponses === "object" && !Array.isArray(brut.reponses) ? brut.reponses : {};
+  const reponses = {};
+  for (const q of QUESTIONS) {
+    const v = r[q.id];
+    if (typeof v === "string" && q.options.some(([valeur]) => valeur === v)) reponses[q.id] = v;
+  }
+  return {
+    ...brut,
+    id: texteSur(brut.id, 64),
+    nom: texteSur(brut.nom, 120),
+    email: texteSur(brut.email, 254),
+    telephone: texteSur(brut.telephone, 30),
+    commentaire: texteSur(brut.commentaire, 1000),
+    statut: ["nouveau", "contacte", "traite", "archive"].includes(brut.statut) ? brut.statut : "nouveau",
+    created_at: texteSur(brut.created_at, 40),
+    reponses,
+    pistes: Object.keys(reponses).length === QUESTIONS.length ? orienter(reponses) : [],
+  };
+}
+
 export async function enregistrerDiagnostic(donnees) {
-  const local = typeof window !== "undefined" && ["localhost", "127.0.0.1", "[::1]"].includes(window.location.hostname);
+  const local = estModeEssai();
   try {
     const { agendaRpc } = await import("./agenda.js");
     const id = await agendaRpc("enregistrer_diagnostic", {
@@ -68,11 +105,11 @@ export async function enregistrerDiagnostic(donnees) {
 }
 
 export async function fetchDiagnostics() {
-  const local = typeof window !== "undefined" && ["localhost", "127.0.0.1", "[::1]"].includes(window.location.hostname);
+  const local = estModeEssai();
   try {
     const { agendaRpc } = await import("./agenda.js");
     const list = await agendaRpc("liste_diagnostics");
-    return list || [];
+    return (Array.isArray(list) ? list : []).map(normaliserDiagnostic);
   } catch (error) {
     if (local) {
       const { lireDiagnosticsEssai } = await import("./diagnosticsEssai.js");
@@ -83,7 +120,7 @@ export async function fetchDiagnostics() {
 }
 
 export async function majStatutDiagnostic(id, statut) {
-  const local = typeof window !== "undefined" && ["localhost", "127.0.0.1", "[::1]"].includes(window.location.hostname);
+  const local = estModeEssai();
   try {
     const { agendaRpc } = await import("./agenda.js");
     return await agendaRpc("maj_statut_diagnostic", { diagnostic_id: id, nouveau_statut: statut });
@@ -97,7 +134,7 @@ export async function majStatutDiagnostic(id, statut) {
 }
 
 export async function supprimerDiagnostic(id) {
-  const local = typeof window !== "undefined" && ["localhost", "127.0.0.1", "[::1]"].includes(window.location.hostname);
+  const local = estModeEssai();
   try {
     const { agendaRpc } = await import("./agenda.js");
     return await agendaRpc("supprimer_diagnostic", { diagnostic_id: id });

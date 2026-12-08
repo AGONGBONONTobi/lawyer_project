@@ -1,5 +1,8 @@
 import { supabase, isSupabaseConfigured } from "./supabase";
-import { SECTIONS_PAR_ID, nettoyerSection } from "./contenuSchema";
+import { SECTIONS_PAR_ID, definirProjetSupabase, nettoyerSection } from "./contenuSchema";
+
+// Seules les images du projet Supabase du cabinet seront acceptées.
+definirProjetSupabase(import.meta.env.VITE_SUPABASE_URL);
 
 /**
  * Lecture / écriture du contenu modifiable (table `contenu_site`).

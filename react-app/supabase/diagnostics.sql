@@ -42,24 +42,40 @@ set search_path = ''
 as $$
 declare
   nouvel_id uuid;
-  creneau_associe uuid;
 begin
   -- Validation stricte des données entrantes
   if coalesce(length(trim(nom_visiteur)), 0) not between 1 and 120
      or length(trim(courriel)) > 254
      or coalesce(trim(courriel), '') !~ '^[^[:space:]@]+@[^[:space:]@]+[.][^[:space:]@]+$'
      or reponses_json is null
-     or pistes_json is null then
+     or pistes_json is null
+     -- Tailles bornées côté serveur (les maxLength du formulaire se contournent)
+     or length(coalesce(telephone_contact, '')) > 30
+     or length(coalesce(commentaire_libre, '')) > 1000
+     -- Types attendus : un objet de réponses texte, une liste d'au plus 3 pistes
+     or jsonb_typeof(reponses_json) <> 'object'
+     or jsonb_typeof(pistes_json) <> 'array'
+     or jsonb_array_length(pistes_json) > 3
+     or octet_length(reponses_json::text) > 2000
+     or octet_length(pistes_json::text) > 4000
+     or exists (
+       select 1 from jsonb_each(reponses_json) e
+       where jsonb_typeof(e.value) <> 'string' or length(e.key) > 20 or length(e.value #>> '{}') > 40
+     ) then
     raise invalid_parameter_value;
   end if;
 
-  -- Recherche d'un éventuel rendez-vous déjà réservé avec ce courriel
-  select a.id into creneau_associe
-  from cabinet_security.agenda a
-  where lower(a.email) = lower(trim(courriel))
-    and lower(a.periode) >= now()
-  order by lower(a.periode) asc
-  limit 1;
+  -- Limitation de débit : protège la liste de l'avocate contre un envoi massif.
+  if (select count(*) from cabinet_security.diagnostics
+      where created_at > now() - interval '10 minutes') >= 30
+     or (select count(*) from cabinet_security.diagnostics
+         where email = lower(trim(courriel)) and created_at > now() - interval '1 day') >= 3 then
+    raise exception 'Trop de demandes, réessayez plus tard.' using errcode = 'P0001';
+  end if;
+
+  -- Pas de rattachement automatique à un rendez-vous par l'e-mail : un
+  -- tiers pourrait saisir l'e-mail d'un vrai client et y accoler un faux
+  -- diagnostic. L'avocate fait le lien elle-même.
 
   insert into cabinet_security.diagnostics (
     nom,
@@ -78,7 +94,7 @@ begin
     reponses_json,
     pistes_json,
     'nouveau',
-    creneau_associe
+    null
   )
   returning id into nouvel_id;
 

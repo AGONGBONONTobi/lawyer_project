@@ -146,7 +146,8 @@ export async function televerserImage(fichier, slug) {
     );
   }
 
-  const extension = fichier.name.split(".").pop()?.toLowerCase() || "jpg";
+  // Extension déduite du format réel, jamais du nom choisi par l'utilisateur.
+  const extension = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/avif": "avif" }[fichier.type];
   const chemin = `${slug || "domaine"}-${Date.now()}.${extension}`;
 
   const { error } = await supabase.storage

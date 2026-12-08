@@ -1,4 +1,4 @@
-import { Routes, Route, Navigate } from "react-router-dom";
+import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { MotionConfig } from "motion/react";
 import { LanguageProvider } from "./lib/i18n";
 import { ContenuProvider } from "./lib/ContenuContext";
@@ -17,15 +17,21 @@ import Domaines from "./pages/admin/Domaines";
 import PagesLegales from "./pages/admin/PagesLegales";
 import Contenu from "./pages/admin/Contenu";
 import TableauDeBord from "./pages/admin/TableauDeBord";
+import PageIntrouvable from "./pages/PageIntrouvable";
+import FiletErreur from "./components/FiletErreur";
 import { RequireAuth } from "./pages/admin/AdminLayout";
 
 function App() {
+  const { pathname } = useLocation();
+  const admin = pathname.startsWith("/admin");
   return (
     <LanguageProvider>
       <ContenuProvider>
       <MotionConfig reducedMotion="user">
         <IconSprite />
         <ScrollToTop />
+        {/* La clé réinitialise le filet à chaque changement de page. */}
+        <FiletErreur key={pathname} retour={admin ? "/admin/tableau-de-bord" : undefined}>
         <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/nationalite" element={<Nationalite />} />
@@ -56,7 +62,9 @@ function App() {
           }
         />
         <Route path="/admin" element={<Navigate to="/admin/tableau-de-bord" replace />} />
+        <Route path="*" element={<PageIntrouvable />} />
       </Routes>
+        </FiletErreur>
       <CookieBanner />
     </MotionConfig>
       </ContenuProvider>

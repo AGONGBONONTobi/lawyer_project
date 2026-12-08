@@ -48,7 +48,10 @@ export default function FAQ({ sectionRef }) {
   const coord = useCoordonnees();
   const { items: faqItems } = useContenu("faq");
   // Identifiant stable par position : les questions saisies au back office n'en ont pas.
-  const allItems = useMemo(() => faqItems.map((item, i) => ({ ...item, value: `q-${i}` })), [faqItems]);
+  const allItems = useMemo(
+    () => (Array.isArray(faqItems) ? faqItems : []).map((item, i) => ({ ...item, value: `q-${i}` })),
+    [faqItems]
+  );
   const jsonLd = useMemo(() => faqJsonLd(allItems), [allItems]);
 
   // Lien « Questions fréquentes sur le séjour » (#faq-sejour) : active le filtre Séjour.

@@ -68,19 +68,22 @@ create policy cabinet_pages_delete_guard on public.pages_legales
   as restrictive for delete to authenticated using (false);
 
 -- Contenu du site (supabase/contenu_site.sql) : mêmes gardes que les domaines.
-drop policy if exists cabinet_contenu_insert_guard on public.contenu_site;
-create policy cabinet_contenu_insert_guard on public.contenu_site
-  as restrictive for insert to authenticated
-  with check ((select public.is_cabinet_admin()));
-drop policy if exists cabinet_contenu_update_guard on public.contenu_site;
-create policy cabinet_contenu_update_guard on public.contenu_site
-  as restrictive for update to authenticated
-  using ((select public.is_cabinet_admin()))
-  with check ((select public.is_cabinet_admin()));
-drop policy if exists cabinet_contenu_delete_guard on public.contenu_site;
-create policy cabinet_contenu_delete_guard on public.contenu_site
-  as restrictive for delete to authenticated
-  using ((select public.is_cabinet_admin()));
+-- Bloc conditionnel : ne fait pas échouer la transaction si contenu_site.sql
+-- n'a pas encore été exécuté (il faudra alors relancer ce fichier ensuite).
+do $garde$
+begin
+  if to_regclass('public.contenu_site') is null then
+    raise notice 'contenu_site absente : relancer admin_hardening.sql après contenu_site.sql';
+    return;
+  end if;
+  execute 'drop policy if exists cabinet_contenu_insert_guard on public.contenu_site';
+  execute 'create policy cabinet_contenu_insert_guard on public.contenu_site as restrictive for insert to authenticated with check ((select public.is_cabinet_admin()))';
+  execute 'drop policy if exists cabinet_contenu_update_guard on public.contenu_site';
+  execute 'create policy cabinet_contenu_update_guard on public.contenu_site as restrictive for update to authenticated using ((select public.is_cabinet_admin())) with check ((select public.is_cabinet_admin()))';
+  execute 'drop policy if exists cabinet_contenu_delete_guard on public.contenu_site';
+  execute 'create policy cabinet_contenu_delete_guard on public.contenu_site as restrictive for delete to authenticated using ((select public.is_cabinet_admin()))';
+end
+$garde$;
 
 -- Ne touche pas aux autres buckets. Les images publiées restent publiques.
 drop policy if exists cabinet_images_insert_guard on storage.objects;

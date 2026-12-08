@@ -13,6 +13,13 @@ const ONGLETS = [
   { to: "/admin/pages-legales", libelle: "Pages légales" },
 ];
 
+// Garde de navigation entre onglets : l'écran Contenu l'active tant qu'il a
+// des modifications non enregistrées (BrowserRouter n'offre pas useBlocker).
+let gardeNavigation = null;
+export function definirGardeNavigation(fonction) {
+  gardeNavigation = fonction;
+}
+
 /** Encadrement commun des écrans d'administration : en-tête, largeur, déconnexion. */
 export function AdminShell({ titre, sousTitre, actions, children }) {
   const { session } = useSession();
@@ -66,6 +73,9 @@ export function AdminShell({ titre, sousTitre, actions, children }) {
               <Link
                 key={o.to}
                 to={o.to}
+                onClick={(e) => {
+                  if (gardeNavigation && !gardeNavigation()) e.preventDefault();
+                }}
                 aria-current={actif ? "page" : undefined}
                 className={`-mb-px whitespace-nowrap border-b-2 px-3 py-2.5 text-sm no-underline ${
                   actif

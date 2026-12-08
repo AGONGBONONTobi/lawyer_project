@@ -64,3 +64,24 @@ test('libelleQuestion et libelleReponse traduisent fidèlement questions et rép
   assert.equal(libelleReponse('inconnu', 'test'), 'test');
 });
 
+
+// Audit sécurité (E2) : un diagnostic piégé ne doit pas casser le back office.
+import { normaliserDiagnostic } from '../src/lib/diagnostic.js';
+test('un diagnostic piégé est neutralisé avant affichage dans le back office', () => {
+  const piege = normaliserDiagnostic({
+    id: 'x', nom: { pwn: 1 }, email: ['a'], statut: 'pirate',
+    reponses: { naissance: { x: 1 }, parent: 'valeur-inconnue' },
+    pistes: [{ title: { x: 1 }, urgent: true }],
+  });
+  assert.equal(piege.nom, '');
+  assert.equal(piege.email, '');
+  assert.equal(piege.statut, 'nouveau');
+  assert.deepEqual(piege.reponses, {});
+  assert.deepEqual(piege.pistes, []);
+  assert.deepEqual(normaliserDiagnostic(null).pistes, []);
+});
+test('les pistes affichées sont recalculées à partir des réponses, pas reprises du visiteur', () => {
+  const d = normaliserDiagnostic({ nom: 'A', reponses: { ...base, demande: 'refus' }, pistes: [{ id: 'faux', title: 'Faux', urgent: false }] });
+  assert.equal(d.pistes[0].id, 'recours');
+  assert.equal(d.pistes[0].urgent, true);
+});

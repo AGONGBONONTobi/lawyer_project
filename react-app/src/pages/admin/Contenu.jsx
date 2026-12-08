@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { AdminShell } from "./AdminLayout";
+import { AdminShell, definirGardeNavigation } from "./AdminLayout";
 import { SECTIONS_CONTENU, SECTIONS_PAR_ID, nettoyerSection } from "../../lib/contenuSchema";
 import { CONTENU_PAR_DEFAUT } from "../../lib/ContenuContext";
 import { enregistrerSection, lireContenu, reinitialiserSection, televerserPortrait } from "../../lib/contenu";
@@ -62,6 +62,14 @@ export default function Contenu() {
   useEffect(() => {
     setValeurs(reference);
   }, [reference]);
+
+  // Prévient avant de changer d'onglet de l'administration sans enregistrer.
+  useEffect(() => {
+    definirGardeNavigation(
+      modifie ? () => window.confirm("Vous avez des modifications non enregistrées. Les abandonner ?") : null
+    );
+    return () => definirGardeNavigation(null);
+  }, [modifie]);
 
   // Prévient avant de quitter la page avec des modifications non enregistrées.
   useEffect(() => {

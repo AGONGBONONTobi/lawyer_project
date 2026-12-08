@@ -54,9 +54,14 @@ export default function Reservation() {
     } finally { setBusy(false); }
   }
 
-  const diagInfo = typeof window !== "undefined"
-    ? JSON.parse(sessionStorage.getItem("cabinet-dernier-diagnostic") || "null")
-    : null;
+  let diagInfo = null;
+  try {
+    diagInfo = typeof window !== "undefined"
+      ? JSON.parse(sessionStorage.getItem("cabinet-dernier-diagnostic") || "null")
+      : null;
+  } catch {
+    diagInfo = null; // valeur corrompue : on ignore plutôt que de planter
+  }
 
   return <div className="booking-panel">
     <h3>Réserver mon Bilan</h3>

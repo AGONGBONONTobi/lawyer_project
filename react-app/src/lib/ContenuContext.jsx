@@ -75,7 +75,9 @@ export function useContenu(section) {
         neutres[champ.cle] = modifs[champ.cle];
       }
     }
-    return { ...traduction, ...fusionnerSection(section, {}, neutres) };
+    // Une clé absente de la traduction (ex. faq.items) reprend le français :
+    // une traduction incomplète ne doit jamais faire planter la page.
+    return { ...defautFr, ...traduction, ...fusionnerSection(section, {}, neutres) };
   }, [lang, modifications, section]);
 }
 
