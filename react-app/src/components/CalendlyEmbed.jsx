@@ -1,5 +1,6 @@
 import { useMemo } from "react";
 import { CalendarDays, ExternalLink, Phone } from "lucide-react";
+import { useCoordonnees } from "../lib/ContenuContext";
 
 const RAW_CALENDLY_URL = (import.meta.env.VITE_CALENDLY_URL || "").trim();
 
@@ -39,6 +40,7 @@ function buildCalendlyUrl(rawUrl, diagInfo) {
  * avec prise de rendez-vous directe par téléphone.
  */
 export default function CalendlyEmbed() {
+  const coord = useCoordonnees();
   const diagInfo = useMemo(() => {
     if (typeof window === "undefined") return null;
     try {
@@ -63,9 +65,9 @@ export default function CalendlyEmbed() {
           <code>.env</code> pour afficher les créneaux Calendly en direct ici.
         </p>
         <div className="kuem-calendly-fallback-actions">
-          <a href="tel:0671429695" className="kuem-cta-pill is-dark-pill">
+          <a href={coord.telHref} className="kuem-cta-pill is-dark-pill">
             <Phone size={16} aria-hidden="true" />
-            <span>Appeler le cabinet · 06 71 42 96 95</span>
+            <span>Appeler le cabinet · {coord.telephone}</span>
           </a>
         </div>
       </div>

@@ -1,10 +1,12 @@
 import { Link } from "react-router-dom";
 import { useI18n } from "../lib/i18n";
+import { useCoordonnees } from "../lib/ContenuContext";
 
 export default function Footer() {
   const year = new Date().getFullYear();
   const { t, openCookieSettings } = useI18n();
   const f = t.footer;
+  const coord = useCoordonnees();
 
   return (
     <footer className="site-footer">
@@ -45,9 +47,9 @@ export default function Footer() {
         <div className="footer-col">
           <p className="fiche-label">{f.col3}</p>
           <ul className="footer-contact">
-            <li>2 Rue Mariotte, 75017 Paris</li>
-            <li><a href="tel:0671429695">06 71 42 96 95</a></li>
-            <li><a href="mailto:moradeke.badirou@avocat.fr">moradeke.badirou@avocat.fr</a></li>
+            <li>{coord.adresse}</li>
+            <li><a href={coord.telHref}>{coord.telephone}</a></li>
+            <li><a href={coord.mailHref}>{coord.email}</a></li>
           </ul>
         </div>
       </div>

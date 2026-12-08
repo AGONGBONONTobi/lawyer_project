@@ -4,6 +4,7 @@ import { Menu, X } from "lucide-react";
 import { motion } from "motion/react";
 import { SPRING_PILL } from "../../lib/motion";
 import { useI18n } from "../../lib/i18n";
+import { useCoordonnees } from "../../lib/ContenuContext";
 
 type AnimatedNavProps = {
   activeSection?: string;
@@ -16,6 +17,7 @@ type AnimatedNavProps = {
  */
 export function AnimatedNavFramer({ activeSection }: AnimatedNavProps) {
   const { t } = useI18n();
+  const coord = useCoordonnees();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const burgerRef = useRef<HTMLButtonElement>(null);
@@ -171,8 +173,8 @@ export function AnimatedNavFramer({ activeSection }: AnimatedNavProps) {
             <a href="#contact" className="mpe-btn mpe-btn-primary" onClick={() => setOpen(false)}>
               {t.nav.prendreRdv}
             </a>
-            <a href="tel:0671429695" className="mpe-btn mpe-btn-outline" onClick={() => setOpen(false)}>
-              {t.nav.appeler}
+            <a href={coord.telHref} className="mpe-btn mpe-btn-outline" onClick={() => setOpen(false)}>
+              {t.nav.appeler.split("·")[0].trim()} · {coord.telephone}
             </a>
           </div>
         </nav>

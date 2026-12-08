@@ -2,7 +2,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { MOTION_EASE, VIEWPORT_ONCE, revealProps } from "../lib/motion";
-import { useI18n } from "../lib/i18n";
+import { useContenu } from "../lib/ContenuContext";
 import { QUESTIONS } from "../lib/diagnostic";
 import { HairlineDraw, Magnetic, TextMaskReveal } from "./motion/MotionPrimitives";
 
@@ -17,8 +17,7 @@ import { HairlineDraw, Magnetic, TextMaskReveal } from "./motion/MotionPrimitive
 export default function DiagnosticNationalite({ sectionRef }) {
   const reduceMotion = Boolean(useReducedMotion());
   const navigate = useNavigate();
-  const { t, lang } = useI18n();
-  const d = t.diag;
+  const d = useContenu("diag");
   const premiere = QUESTIONS[0];
 
   const startWith = (value) => navigate("/diagnostic", { state: { premiere: value } });
@@ -42,14 +41,14 @@ export default function DiagnosticNationalite({ sectionRef }) {
           <ol className="mpe-diag-steps">
             {d.steps.map((s, i) => (
               <motion.li
-                key={s.num}
+                key={`${i}-${s.title}`}
                 className="mpe-diag-step"
                 initial={reduceMotion ? false : { opacity: 0, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={VIEWPORT_ONCE}
                 transition={reduceMotion ? { duration: 0 } : { duration: 0.45, delay: 0.1 + i * 0.08, ease: MOTION_EASE }}
               >
-                <span className="mpe-diag-step-num" aria-hidden="true">{s.num}</span>
+                <span className="mpe-diag-step-num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
                 <div>
                   <h3 className="mpe-diag-step-title">{s.title}</h3>
                   <p className="mpe-diag-step-desc">{s.desc}</p>
@@ -107,17 +106,6 @@ export default function DiagnosticNationalite({ sectionRef }) {
           </div>
 
           <p className="mpe-diag-card-foot">{d.cardFoot}</p>
-
-          <div className="mpe-diag-card-sign">
-            <img
-              src="/assets/img/moradeke-badirou-portrait.jpg"
-              alt=""
-              width="56"
-              height="56"
-              loading="lazy"
-            />
-            <p lang={lang}>{d.cardSign}</p>
-          </div>
         </motion.aside>
       </div>
     </section>

@@ -67,6 +67,21 @@ drop policy if exists cabinet_pages_delete_guard on public.pages_legales;
 create policy cabinet_pages_delete_guard on public.pages_legales
   as restrictive for delete to authenticated using (false);
 
+-- Contenu du site (supabase/contenu_site.sql) : mêmes gardes que les domaines.
+drop policy if exists cabinet_contenu_insert_guard on public.contenu_site;
+create policy cabinet_contenu_insert_guard on public.contenu_site
+  as restrictive for insert to authenticated
+  with check ((select public.is_cabinet_admin()));
+drop policy if exists cabinet_contenu_update_guard on public.contenu_site;
+create policy cabinet_contenu_update_guard on public.contenu_site
+  as restrictive for update to authenticated
+  using ((select public.is_cabinet_admin()))
+  with check ((select public.is_cabinet_admin()));
+drop policy if exists cabinet_contenu_delete_guard on public.contenu_site;
+create policy cabinet_contenu_delete_guard on public.contenu_site
+  as restrictive for delete to authenticated
+  using ((select public.is_cabinet_admin()));
+
 -- Ne touche pas aux autres buckets. Les images publiées restent publiques.
 drop policy if exists cabinet_images_insert_guard on storage.objects;
 create policy cabinet_images_insert_guard on storage.objects

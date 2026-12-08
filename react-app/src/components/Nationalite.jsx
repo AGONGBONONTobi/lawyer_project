@@ -18,6 +18,7 @@ import {
 import { VOIES } from "../lib/nationalite";
 import { MOTION_EASE, SPRING_PILL, revealProps, swapProps } from "../lib/motion";
 import { useI18n } from "../lib/i18n";
+import { useCoordonnees } from "../lib/ContenuContext";
 import { SpotlightCard, TextMaskReveal } from "./motion/MotionPrimitives";
 
 const MotionLink = motion.create(Link);
@@ -272,6 +273,7 @@ const OQTF_STEPS = [
 
 export function SejourOQTF({ sectionRef }) {
   const reduceMotion = Boolean(useReducedMotion());
+  const coord = useCoordonnees();
   const [activeIdx, setActiveIdx] = useState(0);
   const [glossOpen, setGlossOpen] = useState(false);
   const tabRefs = useRef([]);
@@ -303,8 +305,8 @@ export function SejourOQTF({ sectionRef }) {
               </TextMaskReveal>
 
               <div className="oqtf2-cta-group">
-                <a href="tel:0671429695" className="oqtf2-call">
-                  <Phone size={17} aria-hidden="true" /> Appeler le 06 71 42 96 95
+                <a href={coord.telHref} className="oqtf2-call">
+                  <Phone size={17} aria-hidden="true" /> Appeler le {coord.telephone}
                 </a>
                 <a href="#contact" className="oqtf2-textlink">
                   ou prendre rendez-vous

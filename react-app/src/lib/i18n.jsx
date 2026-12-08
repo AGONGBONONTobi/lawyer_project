@@ -69,7 +69,6 @@ export const TRANSLATIONS = {
       cardStep: "Question 1 sur 12",
       cardHint: "Choisissez une réponse pour commencer",
       cardFoot: "Gratuit · Sans engagement · Environ 3 minutes",
-      cardSign: "Vos réponses vous restent : vous choisissez à la fin de les transmettre ou non au cabinet.",
     },
     honoraires: {
       eyebrow: "NOTE D’HONORAIRES",
@@ -175,6 +174,19 @@ export const TRANSLATIONS = {
       title: "Droit des étrangers & droit de la famille.",
       hint: "Sélectionnez un domaine pour afficher le détail.",
       cta: "Consulter",
+    },
+    cabinet: {
+      eyebrow: "LE CABINET · MAÎTRE MORADÉKÉ BADIROU",
+      title: "Avocate au Barreau de Paris, engagée à vos côtés.",
+      bio: "Diplômée de l’EMLYON et d’un Master 2 en droit européen (Cergy), Maître Moradéké Badirou a prêté serment au Barreau de Paris en février 2024. Elle suit personnellement chaque dossier, en français, en anglais ou en italien, au cabinet rue Mariotte ou en visioconférence.",
+      photo: "/assets/img/moradeke-badirou-portrait.jpg",
+      badges: [
+        { label: "Barreau de Paris", sub: "CAPA 2022 · Serment février 2024" },
+        { label: "EMLYON & M2 Cergy", sub: "Juriste Manager International · Droit européen" },
+        { label: "FR · EN · IT", sub: "Consultations en trois langues" },
+        { label: "2 Rue Mariotte, Paris 17e", sub: "Au cabinet ou en visioconférence" },
+      ],
+      ctaRdv: "Prendre rendez-vous",
     },
     presentation: {
       eyebrow: "LE CABINET · MAÎTRE MORADÉKÉ BADIROU",
@@ -302,7 +314,6 @@ export const TRANSLATIONS = {
       cardStep: "Question 1 of 12",
       cardHint: "Pick an answer to begin",
       cardFoot: "Free · No commitment · About 3 minutes",
-      cardSign: "Your answers stay with you: at the end, you choose whether to send them to the firm.",
     },
     honoraires: {
       eyebrow: "FEES",
@@ -408,6 +419,19 @@ export const TRANSLATIONS = {
       title: "Immigration law & family law.",
       hint: "Select a practice area to view details.",
       cta: "Inquire",
+    },
+    cabinet: {
+      eyebrow: "THE FIRM · MAÎTRE MORADÉKÉ BADIROU",
+      title: "Paris Bar attorney, committed to your case.",
+      bio: "A graduate of EMLYON and of a Master’s degree in European law (Cergy), Maître Moradéké Badirou was sworn in at the Paris Bar in February 2024. She personally handles every case, in French, English or Italian, at the rue Mariotte office or by video call.",
+      photo: "/assets/img/moradeke-badirou-portrait.jpg",
+      badges: [
+        { label: "Paris Bar", sub: "CAPA 2022 · Sworn in February 2024" },
+        { label: "EMLYON & Master’s, Cergy", sub: "International Legal Manager · European law" },
+        { label: "FR · EN · IT", sub: "Consultations in three languages" },
+        { label: "2 Rue Mariotte, Paris 17th", sub: "At the office or by video call" },
+      ],
+      ctaRdv: "Book an Appointment",
     },
     presentation: {
       eyebrow: "THE FIRM · MAÎTRE MORADÉKÉ BADIROU",

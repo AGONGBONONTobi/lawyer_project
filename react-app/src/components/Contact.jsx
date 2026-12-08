@@ -4,6 +4,7 @@ import { ArrowDown, Mail, MapPin, Phone, Send, Video } from "lucide-react";
 import CalendlyEmbed from "./CalendlyEmbed";
 import { revealProps } from "../lib/motion";
 import { useI18n } from "../lib/i18n";
+import { useCoordonnees } from "../lib/ContenuContext";
 import { TextMaskReveal } from "./motion/MotionPrimitives";
 
 // ── Configuration EmailJS ─────────────────────────────────────────────────────
@@ -70,6 +71,7 @@ export default function Contact({ sectionRef }) {
   const reduceMotion = Boolean(useReducedMotion());
   const { t, consent } = useI18n();
   const c = t.contact;
+  const coord = useCoordonnees();
   const allowCalendly = CALENDLY_OK && (consent?.thirdParty ?? false);
 
   async function handleSubmit(e) {
@@ -158,7 +160,8 @@ export default function Contact({ sectionRef }) {
                 <p className="v3-calendly-intro">{c.slotIntro}</p>
                 <ul className="v3-rdv-infos">
                   {c.infos.map(({ titre, texte }, idx) => {
-                    const { Icone, href } = RDV_ICONS[idx];
+                    const { Icone } = RDV_ICONS[idx];
+                    const href = idx === 0 ? coord.telHref : idx === 1 ? coord.mailHref : RDV_ICONS[idx].href;
                     return (
                       <motion.li
                         key={titre}
@@ -182,7 +185,7 @@ export default function Contact({ sectionRef }) {
                     );
                   })}
                 </ul>
-                <a href="tel:0671429695" className="mpe-btn-polene-primary">
+                <a href={coord.telHref} className="mpe-btn-polene-primary">
                   <Phone size={15} style={{ marginRight: 8 }} aria-hidden="true" />
                   <span>{c.callCta}</span>
                 </a>
@@ -247,9 +250,9 @@ export default function Contact({ sectionRef }) {
             </form>
 
             <address className="v3-coordonnees">
-              <span>2 rue Mariotte, 75017 Paris</span>
-              <a href="tel:0671429695">06 71 42 96 95</a>
-              <a href={`mailto:${DESTINATAIRE}`}>{DESTINATAIRE}</a>
+              <span>{coord.adresse}</span>
+              <a href={coord.telHref}>{coord.telephone}</a>
+              <a href={coord.mailHref}>{coord.email}</a>
             </address>
           </motion.div>
         </div>

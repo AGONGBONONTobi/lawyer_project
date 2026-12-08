@@ -1,7 +1,10 @@
+import { useCoordonnees } from "../lib/ContenuContext";
+
 export default function MobileBar() {
+  const coord = useCoordonnees();
   return (
     <div className="mobile-bar" role="region" aria-label="Accès rapide mobile">
-      <a href="tel:0671429695" className="mobile-bar-link" id="mobile-call">
+      <a href={coord.telHref} className="mobile-bar-link" id="mobile-call">
         <svg className="icon" aria-hidden="true"><use href="#icon-phone"></use></svg>
         Appeler
       </a>

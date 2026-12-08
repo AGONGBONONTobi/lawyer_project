@@ -2,10 +2,13 @@ import { useEffect } from "react";
 import { Link, Navigate, useLocation } from "react-router-dom";
 import { supabase, isSupabaseConfigured } from "../../lib/supabase";
 import { useSession } from "../../lib/useSession";
+import { MODE_DEMO_LOCAL } from "../../lib/contenu";
 
 const ONGLETS = [
-  { to: "/admin/agenda", libelle: "Agenda" },
+  { to: "/admin/tableau-de-bord", libelle: "Accueil" },
   { to: "/admin/diagnostics", libelle: "Diagnostics" },
+  { to: "/admin/contenu", libelle: "Contenu du site" },
+  { to: "/admin/agenda", libelle: "Agenda" },
   { to: "/admin/domaines", libelle: "Domaines d'expertise" },
   { to: "/admin/pages-legales", libelle: "Pages légales" },
 ];
@@ -17,6 +20,11 @@ export function AdminShell({ titre, sousTitre, actions, children }) {
 
   return (
     <div className="admin min-h-screen bg-[var(--parchment-warm)] text-[var(--text)]">
+      {MODE_DEMO_LOCAL && (
+        <p className="bg-[#FEF0C7] px-6 py-2 text-center text-sm text-[#7A2E0E]" role="note">
+          Mode démonstration locale : les modifications sont enregistrées dans ce navigateur uniquement. Elles seront réelles une fois Supabase activé.
+        </p>
+      )}
       <header className="border-b border-[var(--line)] bg-white">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-4 px-6 py-4">
           <div className="flex items-center gap-3">
@@ -51,7 +59,7 @@ export function AdminShell({ titre, sousTitre, actions, children }) {
           </div>
         </div>
 
-        <nav className="mx-auto flex max-w-5xl gap-1 px-6" aria-label="Sections de l'administration">
+        <nav className="mx-auto flex max-w-5xl gap-1 overflow-x-auto px-6" aria-label="Sections de l'administration">
           {ONGLETS.map((o) => {
             const actif = pathname.startsWith(o.to);
             return (
@@ -59,7 +67,7 @@ export function AdminShell({ titre, sousTitre, actions, children }) {
                 key={o.to}
                 to={o.to}
                 aria-current={actif ? "page" : undefined}
-                className={`-mb-px border-b-2 px-3 py-2.5 text-sm no-underline ${
+                className={`-mb-px whitespace-nowrap border-b-2 px-3 py-2.5 text-sm no-underline ${
                   actif
                     ? "border-[var(--ribbon)] font-medium text-[var(--accent-ink)]"
                     : "border-transparent text-[var(--muted-ink)] hover:text-[var(--text)]"
@@ -125,6 +133,10 @@ export function RequireAuth({ children }) {
       window.removeEventListener("click", resetTimer);
     };
   }, [session]);
+
+  // Sur `npm run dev` uniquement (jamais dans le site publié), le back office
+  // s'ouvre sans compte pour pouvoir être essayé et testé localement.
+  if (MODE_DEMO_LOCAL) return children;
 
   if (!isSupabaseConfigured) {
     return (

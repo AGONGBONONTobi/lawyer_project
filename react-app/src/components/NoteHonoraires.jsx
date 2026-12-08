@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { MOTION_EASE, VIEWPORT_ONCE, revealProps } from "../lib/motion";
-import { useI18n } from "../lib/i18n";
+import { useContenu } from "../lib/ContenuContext";
 import { Magnetic, TextMaskReveal } from "./motion/MotionPrimitives";
 
 /**
@@ -14,8 +14,7 @@ import { Magnetic, TextMaskReveal } from "./motion/MotionPrimitives";
  */
 export default function NoteHonoraires({ sectionRef }) {
   const reduceMotion = Boolean(useReducedMotion());
-  const { t } = useI18n();
-  const h = t.honoraires;
+  const h = useContenu("honoraires");
 
   return (
     <section className="mpe-fees-section" id="honoraires" ref={sectionRef} aria-labelledby="fees-title">
@@ -36,7 +35,7 @@ export default function NoteHonoraires({ sectionRef }) {
             <ul className="mpe-fees-list">
               {h.modes.map((mode, i) => (
                 <motion.li
-                  key={mode.title}
+                  key={`${i}-${mode.title}`}
                   initial={reduceMotion ? false : { opacity: 0, y: 10 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={VIEWPORT_ONCE}
