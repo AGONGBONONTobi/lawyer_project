@@ -133,15 +133,19 @@ export async function enregistrerDiagnostic(donnees) {
   const local = estModeEssai();
   const { isSupabaseConfigured } = await import("./supabase.js");
 
+  const parEmail = async () => {
+    const reference = (globalThis.crypto?.randomUUID?.() || `${Date.now().toString(16)}-${Math.random().toString(16).slice(2)}`);
+    const { envoyerEmail } = await import("./emailjs.js");
+    await envoyerEmail(composerEmailDiagnostic(donnees, reference.slice(0, 8).toUpperCase()));
+    return reference;
+  };
+
   if (!isSupabaseConfigured) {
     if (local) {
       const { enregistrerDiagnosticEssai } = await import("./diagnosticsEssai.js");
       return enregistrerDiagnosticEssai(donnees);
     }
-    const reference = (globalThis.crypto?.randomUUID?.() || `${Date.now().toString(16)}-${Math.random().toString(16).slice(2)}`);
-    const { envoyerEmail } = await import("./emailjs.js");
-    await envoyerEmail(composerEmailDiagnostic(donnees, reference.slice(0, 8).toUpperCase()));
-    return reference;
+    return parEmail();
   }
 
   try {
@@ -160,7 +164,13 @@ export async function enregistrerDiagnostic(donnees) {
       const { enregistrerDiagnosticEssai } = await import("./diagnosticsEssai.js");
       return enregistrerDiagnosticEssai(donnees);
     }
-    throw error;
+    // Refus volontaires de la base : saisie invalide ou trop d'envois. On ne
+    // les contourne pas par e-mail.
+    if (["22023", "P0001"].includes(error?.code)) throw error;
+    // Toute autre panne (fonction pas encore installée, base en pause,
+    // réseau) : le diagnostic part par e-mail pour ne jamais être perdu.
+    console.warn("Diagnostic : enregistrement Supabase impossible, envoi par e-mail.", error?.code || error);
+    return parEmail();
   }
 }
 
