@@ -4,12 +4,6 @@ const CONSENT_KEY = "badirou_consent_v1";
 const LANG_KEY = "badirou_lang_v1";
 const SIX_MONTHS_MS = 180 * 24 * 60 * 60 * 1000;
 
-function detectBrowserLang() {
-  if (typeof navigator === "undefined") return "fr";
-  const raw = (navigator.language || navigator.languages?.[0] || "fr").toLowerCase();
-  return raw.startsWith("en") ? "en" : "fr";
-}
-
 export function readConsent() {
   if (typeof window === "undefined") return null;
   try {
@@ -523,15 +517,7 @@ const I18nContext = createContext(null);
 export function LanguageProvider({ children }) {
   const [consent, setConsent] = useState(() => readConsent());
   const [bannerOpen, setBannerOpen] = useState(() => !readConsent());
-  const [lang, setLangState] = useState(() => {
-    const savedConsent = readConsent();
-    if (savedConsent?.preferences) {
-      const stored = localStorage.getItem(LANG_KEY);
-      if (stored === "en" || stored === "fr") return stored;
-      return detectBrowserLang();
-    }
-    return "fr";
-  });
+  const [lang, setLangState] = useState("fr");
 
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -561,14 +547,8 @@ export function LanguageProvider({ children }) {
     setBannerOpen(false);
     try {
       localStorage.setItem(CONSENT_KEY, JSON.stringify(next));
-      if (next.preferences) {
-        const resolved = detectBrowserLang();
-        setLangState(resolved);
-        localStorage.setItem(LANG_KEY, resolved);
-      } else {
-        setLangState("fr");
-        localStorage.removeItem(LANG_KEY);
-      }
+      setLangState("fr");
+      localStorage.removeItem(LANG_KEY);
     } catch {
       // ignore storage errors
     }

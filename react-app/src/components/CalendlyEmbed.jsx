@@ -18,6 +18,10 @@ function buildCalendlyUrl(rawUrl, diagInfo) {
   }
 
   const embed = new URL(parsed.toString());
+  if (typeof window !== "undefined" && window.location.host) {
+    embed.searchParams.set("embed_domain", window.location.host);
+  }
+  embed.searchParams.set("embed_type", "Inline");
   embed.searchParams.set("hide_gdpr_banner", "1");
   embed.searchParams.set("hide_landing_page_details", "1");
   embed.searchParams.set("background_color", "fdfaf5");
